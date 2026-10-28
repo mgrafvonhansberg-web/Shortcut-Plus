@@ -2447,6 +2447,621 @@ footer::after{
   background: transparent !important;
 }
 
+
+.f-tab.f-mic.listening{
+  color: var(--btn) !important;
+  background: rgba(0,113,227,.14) !important;
+}
+.f-tab.f-mic.listening svg{ stroke: var(--btn) !important; }
+html[data-theme="dark"] .f-tab.f-mic.listening{
+  background: rgba(10,132,255,.22) !important;
+}
+
+
+#paywall:not([hidden]){display:flex !important}
+
+#welcomeTrial:not([hidden]){display:flex !important}
+#welcomeTrial.show{display:flex !important}
+
+
+
+/* Trial / subscription paywall */
+#paywall{
+  position:fixed; inset:0; z-index:10000;
+  display:none; align-items:center; justify-content:center;
+  padding:24px; background:rgba(0,0,0,.45);
+  -webkit-backdrop-filter:blur(16px); backdrop-filter:blur(16px);
+}
+#paywall.show{ display:flex !important; }
+#paywall .pw-card{
+  width:min(360px,100%);
+  background:var(--surface);
+  color:var(--ink);
+  border:1px solid var(--line);
+  border-radius:20px;
+  padding:22px 20px 18px;
+  box-shadow:0 16px 48px rgba(0,0,0,.25);
+  text-align:center;
+}
+#paywall .pw-card h3{ margin:0 0 8px; font-size:20px; letter-spacing:-.02em; }
+#paywall .pw-card p{ margin:0 0 14px; font-size:13.5px; color:var(--muted); line-height:1.45; }
+#paywall .pw-card .btn{ width:100%; margin-top:8px; }
+#paywall .pw-card .btn.ghost{ margin-top:6px; }
+#paywall .pw-badge{
+  display:inline-block; font-size:11px; font-weight:700;
+  padding:4px 10px; border-radius:999px; margin-bottom:10px;
+  background:rgba(0,113,227,.12); color:var(--btn);
+}
+
+
+/* Welcome / paywall modals */
+.gate-modal{
+  position:fixed; inset:0; z-index:10050;
+  display:none; align-items:center; justify-content:center;
+  padding:max(16px, env(safe-area-inset-top)) 18px max(16px, env(safe-area-inset-bottom));
+  background:rgba(15,15,18,.52);
+  -webkit-backdrop-filter:blur(18px) saturate(1.2);
+  backdrop-filter:blur(18px) saturate(1.2);
+}
+.gate-modal:not([hidden]),
+.gate-modal.show{ display:flex !important; }
+.gate-card{
+  width:min(380px, 100%);
+  background:var(--surface);
+  color:var(--ink);
+  border:1px solid var(--line);
+  border-radius:22px;
+  padding:26px 22px 20px;
+  box-shadow:0 20px 50px rgba(0,0,0,.28);
+  text-align:center;
+  animation:gateIn .32s ease both;
+}
+@keyframes gateIn{
+  from{ opacity:0; transform:translateY(12px) scale(.97); }
+  to{ opacity:1; transform:none; }
+}
+.gate-icon{ font-size:32px; line-height:1; margin-bottom:8px; }
+.gate-badge{
+  display:inline-block; font-size:11px; font-weight:700; letter-spacing:.02em;
+  padding:4px 10px; border-radius:999px; margin-bottom:10px;
+  background:rgba(0,113,227,.12); color:var(--btn);
+}
+.gate-badge-end{ background:rgba(255,59,48,.12); color:var(--danger); }
+.gate-title{
+  margin:0 0 8px; font-size:21px; font-weight:800; letter-spacing:-.03em; line-height:1.2;
+}
+.gate-text{
+  margin:0 0 14px; font-size:14px; color:var(--muted); line-height:1.5;
+}
+.gate-list{
+  margin:0 0 16px; padding:0; list-style:none; text-align:left;
+  font-size:13px; color:var(--ink); line-height:1.45;
+}
+.gate-list li{
+  position:relative; padding:6px 0 6px 22px;
+  border-top:1px solid var(--line);
+}
+.gate-list li:last-child{ border-bottom:1px solid var(--line); }
+.gate-list li::before{
+  content:"✓"; position:absolute; left:0; color:var(--btn); font-weight:700;
+}
+.gate-primary{
+  width:100%; min-height:48px; font-size:15px; font-weight:700;
+  border-radius:14px !important;
+}
+.gate-card .btn.ghost{
+  width:100%; margin-top:8px; min-height:42px; border-radius:12px !important;
+}
+.gate-foot{
+  margin:12px 0 0; font-size:11.5px; color:var(--muted); line-height:1.4;
+}
+
+
+/* Settings / home scroll fix */
+#settings,
+#home,
+#legal{
+  overflow-y:auto !important;
+  overflow-x:hidden !important;
+  -webkit-overflow-scrolling:touch;
+  overscroll-behavior:contain;
+}
+#settings > .content,
+#home,
+#legal > .content{
+  overflow-y:auto !important;
+  overflow-x:hidden !important;
+  -webkit-overflow-scrolling:touch;
+  flex:1 1 auto !important;
+  min-height:0 !important;
+  max-height:100% !important;
+}
+.app-container > #settings,
+.app-container > #home,
+.app-container > #legal{
+  min-height:0 !important;
+}
+
+
+#settings .content{
+  gap: 12px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  padding-bottom: 24px !important;
+}
+#settings .setting-card{
+  margin: 0 !important;
+  flex-shrink: 0 !important;
+}
+#settings h2{
+  margin-bottom: 4px !important;
+  flex-shrink: 0 !important;
+}
+
+
+/* Calculator keys: fully round; if wider than tall → elongated pill */
+.calc-grid button,
+html[data-design="ios"] .calc-grid button,
+html[data-design="android"] .calc-grid button{
+  border-radius: 999px !important;
+  aspect-ratio: auto !important;
+  min-height: 44px !important;
+  width: 100% !important;
+  height: 100% !important;
+}
+.calc-grid{
+  gap: 8px !important;
+}
+
+
+.gate-card-plans{ text-align:left; }
+.gate-card-plans .gate-title,
+.gate-card-plans .gate-text,
+.gate-card-plans .gate-badge{ text-align:center; display:block; margin-left:auto; margin-right:auto; }
+.plan-list{ display:flex; flex-direction:column; gap:8px; margin:14px 0 10px; }
+.plan-btn{
+  position:relative; display:flex; flex-direction:column; align-items:flex-start; gap:2px;
+  width:100%; text-align:left; padding:12px 14px; border-radius:14px;
+  border:1.5px solid var(--line); background:var(--field); color:var(--ink);
+  font-family:inherit; cursor:pointer; transition:border-color .15s, background .15s;
+}
+.plan-btn:hover{ border-color:var(--btn); }
+.plan-btn[aria-pressed="true"]{
+  border-color:var(--btn); background:rgba(0,113,227,.08);
+  box-shadow:0 0 0 1px var(--btn);
+}
+.plan-btn-rec{ border-color:rgba(0,113,227,.35); }
+.plan-rec{
+  position:absolute; top:8px; right:10px; font-size:10px; font-weight:700;
+  padding:2px 7px; border-radius:999px; background:var(--btn); color:#fff;
+}
+.plan-name{ font-size:13px; font-weight:700; }
+.plan-price{ font-size:18px; font-weight:800; letter-spacing:-.02em; }
+.plan-price small{ font-size:12px; font-weight:600; color:var(--muted); }
+#btnPayContinue:disabled{ opacity:.45; pointer-events:none; }
+
+
+.plan-list-ro .plan-btn{ cursor:default; pointer-events:none; }
+#trialCountdown{
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--btn);
+  margin-top: 6px;
+}
+
+
+/* Professional plan cards */
+.plan-list{ gap:10px !important; }
+.plan-btn{
+  padding:14px 16px !important;
+  border-radius:16px !important;
+  background:var(--surface) !important;
+  border:1px solid var(--line) !important;
+  box-shadow:0 1px 2px rgba(0,0,0,.04);
+}
+.plan-btn-rec{
+  border-color:rgba(0,113,227,.45) !important;
+  background:linear-gradient(180deg, rgba(0,113,227,.08), var(--surface)) !important;
+}
+.plan-rec{
+  top:10px !important; right:12px !important;
+  font-size:10px !important; letter-spacing:.04em; text-transform:uppercase;
+}
+.plan-name{ font-size:12px !important; font-weight:600 !important; color:var(--muted) !important; text-transform:uppercase; letter-spacing:.03em; }
+.plan-price{ font-size:22px !important; font-weight:800 !important; margin-top:2px; color:var(--ink) !important; }
+.plan-price small{ font-size:13px !important; font-weight:600 !important; }
+.plan-btn[aria-pressed="true"]{
+  border-color:var(--btn) !important;
+  box-shadow:0 0 0 2px rgba(0,113,227,.25) !important;
+}
+#subCard{
+  gap:6px !important;
+}
+#subCard .btn{
+  margin-top:10px !important;
+  border-radius:14px !important;
+  min-height:46px !important;
+  font-weight:700 !important;
+}
+#btnCancelBack{
+  margin-top:8px !important;
+  width:100% !important;
+  min-height:44px !important;
+  border-radius:12px !important;
+}
+#btnCancelOpen{
+  width:100% !important;
+  min-height:46px !important;
+  border-radius:14px !important;
+  font-weight:700 !important;
+}
+.gate-card-plans .gate-title{ font-size:20px !important; margin-bottom:6px !important; }
+.gate-card-plans .gate-text{ margin-bottom:4px !important; }
+
+
+.gate-close{
+  position:absolute; top:12px; right:12px; width:36px; height:36px;
+  border:0; border-radius:50%; background:var(--field); color:var(--ink);
+  font-size:18px; line-height:1; cursor:pointer; z-index:2;
+  display:grid; place-items:center;
+}
+.gate-close:active{ opacity:.7; }
+
+
+
+.price-card h3{ font-size:13px !important; margin:2px 0 4px !important; }
+.price-card .price-desc{ font-size:10px !important; margin:0 0 8px !important; line-height:1.3 !important; }
+.price-card .price-amount{ font-size:18px !important; margin:0 0 2px !important; }
+.price-card .price-amount small{ font-size:10px !important; }
+.price-cta, .price-card .price-cta-btn{
+  min-height:34px !important; line-height:34px !important;
+  font-size:11px !important; margin:8px 0 10px !important;
+  padding:0 6px !important; border-radius:999px !important;
+}
+.price-feats{ gap:4px !important; }
+.price-feats li{
+  font-size:9.5px !important; padding:5px 6px !important;
+  border-radius:8px !important; text-align:left !important;
+  gap:4px !important;
+}
+.price-card-badge{
+  font-size:9px !important; padding:3px 8px !important; top:-10px !important;
+}
+.sub-sheet{ max-width:100% !important; }
+@media (min-width:520px){
+  .sub-sheet{ max-width:560px !important; }
+  .price-stack{ gap:10px; }
+  .price-card{ padding:16px 12px 12px; }
+  .price-card h3{ font-size:15px !important; }
+  .price-card .price-amount{ font-size:22px !important; }
+  .price-feats li{ font-size:11px !important; }
+}
+
+/* ========== Subscription design system (Proton-style) ========== */
+.gate-modal{
+  position:fixed; inset:0; z-index:10050;
+  display:none; align-items:flex-end; justify-content:center;
+  padding:0; background:rgba(0,0,0,.5);
+  -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px);
+}
+.gate-modal:not([hidden]), .gate-modal.show{ display:flex !important; }
+@media (min-width:520px){
+  .gate-modal{ align-items:center; padding:16px; }
+}
+.sub-sheet{
+  width:100%; max-width:440px;
+  max-height:min(94dvh, 800px);
+  overflow-y:auto; -webkit-overflow-scrolling:touch;
+  background:var(--phone-bg, #F2F2F7);
+  color:var(--ink);
+  border-radius:20px 20px 0 0;
+  padding:10px 16px calc(18px + env(safe-area-inset-bottom));
+  box-shadow:0 -12px 40px rgba(0,0,0,.22);
+  animation:subSheetIn .32s cubic-bezier(.22,1,.36,1) both;
+  position:relative;
+}
+@media (min-width:520px){
+  .sub-sheet{ border-radius:24px; padding:18px 20px 22px; max-width:460px; }
+}
+@keyframes subSheetIn{
+  from{ opacity:0; transform:translateY(28px); }
+  to{ opacity:1; transform:none; }
+}
+.sub-handle{
+  width:36px; height:5px; border-radius:99px;
+  background:rgba(0,0,0,.18); margin:2px auto 12px;
+}
+html[data-theme="dark"] .sub-handle{ background:rgba(255,255,255,.22); }
+.sub-sheet .sub-close{
+  position:absolute; top:12px; right:12px;
+  width:34px; height:34px; border:0; border-radius:50%;
+  background:var(--surface); color:var(--muted);
+  font-size:15px; cursor:pointer; display:grid; place-items:center;
+  box-shadow:0 1px 4px rgba(0,0,0,.08); z-index:3;
+}
+.sub-kicker{
+  font-size:11px; font-weight:800; letter-spacing:.08em;
+  text-transform:uppercase; color:var(--btn); margin:0 0 4px; text-align:center;
+}
+.sub-kicker.danger{ color:var(--danger); }
+.sub-title{
+  margin:0 0 6px; font-size:22px; font-weight:800;
+  letter-spacing:-.03em; line-height:1.2; text-align:center;
+}
+.sub-lead{
+  margin:0 0 14px; font-size:13.5px; line-height:1.45;
+  color:var(--muted); text-align:center;
+}
+.sub-benefits{ display:flex; flex-wrap:wrap; justify-content:center; gap:6px; margin:0 0 12px; }
+.sub-benefits span{
+  font-size:11px; font-weight:700; padding:5px 10px; border-radius:999px;
+  background:rgba(0,113,227,.1); color:var(--btn);
+}
+
+/* Pricing cards */
+.price-stack{
+  display:grid;
+  grid-template-columns:1fr 1fr 1fr;
+  gap:8px;
+  margin:0 0 14px;
+  align-items:stretch;
+}
+.price-card{
+  position:relative;
+  background:var(--surface);
+  border:1.5px solid var(--line);
+  border-radius:14px;
+  padding:14px 8px 10px;
+  display:flex; flex-direction:column; gap:0;
+  min-width:0;
+  text-align:center;
+}
+
+.price-card h3{ font-size:13px !important; margin:2px 0 4px !important; }
+.price-card .price-desc{ font-size:10px !important; margin:0 0 8px !important; line-height:1.3 !important; }
+.price-card .price-amount{ font-size:18px !important; margin:0 0 2px !important; }
+.price-card .price-amount small{ font-size:10px !important; }
+.price-cta, .price-card .price-cta-btn{
+  min-height:34px !important; line-height:34px !important;
+  font-size:11px !important; margin:8px 0 10px !important;
+  padding:0 6px !important; border-radius:999px !important;
+}
+.price-feats{ gap:4px !important; }
+.price-feats li{
+  font-size:9.5px !important; padding:5px 6px !important;
+  border-radius:8px !important; text-align:left !important;
+  gap:4px !important;
+}
+.price-card-badge{
+  font-size:9px !important; padding:3px 8px !important; top:-10px !important;
+}
+.sub-sheet{ max-width:100% !important; }
+@media (min-width:520px){
+  .sub-sheet{ max-width:560px !important; }
+  .price-stack{ gap:10px; }
+  .price-card{ padding:16px 12px 12px; }
+  .price-card h3{ font-size:15px !important; }
+  .price-card .price-amount{ font-size:22px !important; }
+  .price-feats li{ font-size:11px !important; }
+}
+
+.price-card-rec{
+  border-color:#6D4AFF;
+  box-shadow:0 0 0 1px rgba(109,74,255,.25), 0 8px 24px rgba(109,74,255,.12);
+}
+.price-card-badge{
+  position:absolute; top:-11px; left:50%; transform:translateX(-50%);
+  background:#6D4AFF; color:#fff;
+  font-size:11px; font-weight:800; letter-spacing:.02em;
+  padding:4px 12px; border-radius:999px; white-space:nowrap;
+  box-shadow:0 4px 12px rgba(109,74,255,.35);
+}
+.price-card h3{
+  margin:4px 0 6px; font-size:18px; font-weight:800; letter-spacing:-.02em; text-align:center;
+}
+.price-card .price-desc{
+  margin:0 0 12px; font-size:13px; line-height:1.4; color:var(--muted); text-align:center;
+}
+.price-card .price-amount{
+  text-align:center; font-size:32px; font-weight:800; letter-spacing:-.03em;
+  line-height:1.1; margin:0 0 4px; color:var(--ink);
+}
+.price-card .price-amount small{
+  display:block; font-size:13px; font-weight:600; color:var(--muted); margin-top:2px;
+}
+.price-cta, .price-card .price-cta-btn{
+  display:block; width:100%; margin:12px 0 14px;
+  min-height:46px; border:0; border-radius:999px !important;
+  background:#6D4AFF; color:#fff;
+  font-size:15px; font-weight:700; font-family:inherit;
+  cursor:pointer; text-align:center; text-decoration:none;
+  line-height:46px; padding:0 16px;
+  box-shadow:0 6px 16px rgba(109,74,255,.28);
+}
+.price-card-rec .price-cta, .price-card-rec .price-cta-btn{ background:#6D4AFF; }
+.price-card:not(.price-card-rec) .price-cta,
+.price-card:not(.price-card-rec) .price-cta-btn{
+  background:#6D4AFF;
+}
+.price-card[aria-pressed="true"]{
+  border-color:var(--btn);
+  box-shadow:0 0 0 2px rgba(0,113,227,.2);
+}
+.price-feats{
+  list-style:none; margin:0; padding:0;
+  display:flex; flex-direction:column; gap:6px;
+}
+.price-feats li{
+  display:flex; align-items:flex-start; gap:8px;
+  font-size:12.5px; line-height:1.35; color:var(--ink);
+  background:var(--field); border-radius:10px; padding:8px 10px;
+}
+.price-feats li::before{
+  content:"✓"; flex:none; font-weight:800; color:#34C759; margin-top:1px;
+}
+.price-feats li.no::before{ content:"–"; color:var(--muted); }
+.price-feats li.no{ color:var(--muted); }
+
+.sub-cta, #btnPayContinue, #btnStartTrial, #btnCancelOpen, #btnUnlockPaywall{
+  width:100% !important; min-height:48px !important;
+  border-radius:999px !important; font-weight:700 !important;
+  font-size:15px !important; margin-top:4px;
+}
+.sub-secondary, #btnCancelDismiss{
+  width:100% !important; min-height:44px !important;
+  border-radius:999px !important; margin-top:10px !important;
+  font-weight:600 !important;
+}
+.sub-fine{
+  margin:12px 0 0; font-size:11px; line-height:1.4;
+  color:var(--muted); text-align:center;
+}
+.sub-actions{
+  display:flex; flex-direction:column; gap:10px;
+  margin-top:4px; padding-top:4px;
+}
+
+/* Settings subscription */
+#subCard.sub-settings{ padding:16px !important; gap:0 !important; }
+#subCard .sub-s-row{
+  display:flex; align-items:flex-start; justify-content:space-between; gap:12px; margin-top:8px;
+}
+#subCard .sub-s-status{ font-size:16px; font-weight:800; letter-spacing:-.02em; }
+#subCard .sub-s-detail{ font-size:13px; color:var(--muted); margin-top:4px; line-height:1.4; }
+#subCard .sub-s-pill{
+  flex:none; font-size:11px; font-weight:700; padding:5px 10px; border-radius:999px;
+  background:rgba(0,113,227,.12); color:var(--btn);
+}
+#subCard .sub-s-pill.warn{ background:rgba(255,149,0,.15); color:#c93400; }
+#subCard .sub-s-pill.ok{ background:rgba(52,199,89,.15); color:#1b8f3a; }
+#subCard .sub-s-actions{ margin-top:14px; display:flex; flex-direction:column; gap:8px; }
+#btnSubPlans, #btnStartTrialSettings{
+  width:100% !important; min-height:46px !important;
+  border-radius:999px !important; font-weight:700 !important;
+}
+
+
+/* Settings subscription card */
+#subCard.sub-settings{
+  padding:16px !important; gap:0 !important;
+}
+#subCard .sub-s-row{
+  display:flex; align-items:flex-start; justify-content:space-between; gap:12px;
+}
+#subCard .sub-s-status{ font-size:16px; font-weight:800; letter-spacing:-.02em; color:var(--ink); }
+#subCard .sub-s-detail{ font-size:13px; color:var(--muted); margin-top:4px; line-height:1.4; }
+#subCard .sub-s-pill{
+  flex:none; font-size:11px; font-weight:700; padding:5px 10px; border-radius:99px;
+  background:rgba(0,113,227,.12); color:var(--btn);
+}
+#subCard .sub-s-pill.warn{ background:rgba(255,149,0,.15); color:#c93400; }
+#subCard .sub-s-pill.ok{ background:rgba(52,199,89,.15); color:#1b8f3a; }
+#subCard .sub-s-actions{ margin-top:14px; display:flex; flex-direction:column; gap:8px; }
+#subCard .sub-s-actions .btn{ width:100%; min-height:44px; border-radius:12px !important; font-weight:600; }
+
+
+.sub-benefits{
+  display:flex; flex-wrap:wrap; justify-content:center; gap:6px;
+  margin:0 0 14px;
+}
+.sub-benefits span{
+  font-size:11px; font-weight:700; letter-spacing:.02em;
+  padding:5px 10px; border-radius:99px;
+  background:rgba(0,113,227,.1); color:var(--btn);
+}
+
+
+/* Mobile pricing: swipeable full cards, not tiny 3-col */
+@media (max-width: 519px){
+  .price-stack{
+    display:flex !important;
+    flex-direction:row !important;
+    flex-wrap:nowrap !important;
+    gap:12px !important;
+    overflow-x:auto !important;
+    overflow-y:hidden !important;
+    scroll-snap-type:x mandatory;
+    -webkit-overflow-scrolling:touch;
+    padding:12px 4px 8px;
+    margin:0 -4px 14px !important;
+  }
+  .price-card{
+    flex:0 0 min(78vw, 280px) !important;
+    scroll-snap-align:center;
+    padding:18px 14px 14px !important;
+    border-radius:18px !important;
+  }
+  .price-card h3{ font-size:17px !important; }
+  .price-card .price-desc{ font-size:12.5px !important; }
+  .price-card .price-amount{ font-size:28px !important; }
+  .price-card .price-amount small{ font-size:12px !important; }
+  .price-cta, .price-card .price-cta-btn{
+    min-height:44px !important; line-height:44px !important;
+    font-size:14px !important; margin:12px 0 12px !important;
+  }
+  .price-feats li{ font-size:12px !important; padding:8px 10px !important; }
+  .price-card-badge{ font-size:11px !important; padding:4px 10px !important; }
+  .sub-sheet{ max-width:100% !important; padding-left:12px !important; padding-right:12px !important; }
+}
+@media (min-width:520px){
+  .price-stack{
+    display:grid !important;
+    grid-template-columns:1fr 1fr 1fr !important;
+    gap:10px !important;
+    overflow:visible !important;
+  }
+  .price-card{ flex:none !important; }
+}
+
+
+.price-card .price-desc{ display:none !important; }
+.price-card{ padding:12px 10px 10px !important; }
+.price-feats li{ font-size:11px !important; padding:6px 8px !important; }
+.price-card .price-amount{ font-size:22px !important; margin-bottom:6px !important; }
+.price-cta, .price-card .price-cta-btn{ margin:6px 0 8px !important; min-height:40px !important; line-height:40px !important; font-size:13px !important; }
+.sub-sheet{ max-height:min(90dvh, 640px) !important; }
+@media (max-width:519px){
+  .price-card{ flex:0 0 min(72vw, 260px) !important; padding:14px 12px 12px !important; }
+  .price-feats li{ font-size:12px !important; }
+}
+
+
+.pay-license{ margin-top:12px; text-align:left; }
+.pay-license label{
+  display:block; font-size:11px; font-weight:700; color:var(--muted);
+  letter-spacing:.04em; text-transform:uppercase; margin-bottom:6px;
+}
+.pay-license-row{ display:flex; gap:8px; align-items:stretch; }
+.pay-license-row input{
+  flex:1; min-width:0; border:1.5px solid var(--line); border-radius:12px;
+  padding:10px 12px; font-size:14px; font-family:var(--mono, ui-monospace, monospace);
+  background:var(--field); color:var(--ink);
+}
+.pay-license-row .btn{
+  flex:none; border-radius:12px !important; min-height:44px; padding:0 14px;
+  font-weight:700; font-size:13px;
+}
+.price-card[aria-pressed="true"]{
+  border-color:#6D4AFF !important;
+  box-shadow:0 0 0 2px rgba(109,74,255,.28) !important;
+}
+.sub-sheet{
+  background:var(--phone-bg) !important;
+}
+
+
+#paywall.gate-modal{
+  z-index: 20000 !important;
+  pointer-events: auto !important;
+}
+#paywall .sub-sheet{
+  pointer-events: auto;
+}
+#paywall[hidden]{ display:none !important; }
+/* No close control on hard paywall */
+#paywall .sub-close{ display:none !important; }
+
 </style>
 </head>
 <body>
@@ -2479,9 +3094,24 @@ footer::after{
       <div class="content"><div class="card legal" id="legalBody"></div></div>
     </section>
 
-    <section id="settings" hidden>
-      <h2 style="font-size:18px;margin:2px 0 8px;letter-spacing:-.02em">Settings</h2>
-      <div class="settings-wrap">
+        <section id="settings" hidden>
+      <div class="content">
+        <h2 data-i18n="set.title" style="font-size:18px;margin:2px 0 8px;letter-spacing:-.02em">Settings</h2>
+        <div class="setting-card sub-settings" id="subCard">
+          <span class="lbl" data-i18n="set.subscription">ABO</span>
+          <div class="sub-s-row" style="margin-top:8px">
+            <div style="min-width:0">
+              <div class="sub-s-status" id="subStatus">…</div>
+              <div class="sub-s-detail" id="subDetail"></div>
+              <div id="trialCountdown" style="font-size:20px;font-weight:800;letter-spacing:.02em;margin-top:8px;font-variant-numeric:tabular-nums;color:var(--btn)" hidden></div>
+            </div>
+            <span class="sub-s-pill" id="subPill">—</span>
+          </div>
+          <div class="sub-s-actions">
+            <button type="button" class="btn" id="btnSubPlans" data-i18n="set.sub_plans">Manage subscription</button>
+            <button type="button" class="btn ghost" id="btnStartTrialSettings" data-i18n="set.sub_start" hidden>Kostenlos testen · 3 Tage</button>
+          </div>
+        </div>
         <div class="setting-card">
           <span class="lbl" data-i18n="set.appearance">APPEARANCE</span>
           <div class="chips">
@@ -2518,20 +3148,21 @@ footer::after{
         </div>
         <div class="setting-card">
           <span class="lbl" data-i18n="set.info">INFO</span>
-          <div style="font-size:12px;color:var(--muted);line-height:1.35">Shortcut Plus Calculator, timer, QR codes, translator and more – all in one app..</div>
+          <div id="trialHint" style="font-size:12px;color:var(--muted);margin:6px 0 4px"></div>
+          <div id="infoBody" data-i18n="set.info_body" style="font-size:12px;color:var(--muted);line-height:1.35">Shortcut Plus Calculator, timer, QR codes, translator and more – all in one app.</div>
         </div>
      <div class="setting-card" id="tutorialCard">
   <span class="lbl" id="tutorialTitle">TUTORIAL: SHORTCUTS &amp; QUICK ACCESS</span>
   <div id="tutorialBody" style="font-size:12.5px;color:var(--ink);line-height:1.45;display:flex;flex-direction:column;gap:12px;"></div>
 </div>
         </div>
-      </div>
     </section>
   </div>
 
   <div class="footer-dock" id="footerDock">
   <footer>
     <button class="f-tab active" id="tabHome" type="button"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>Home</button>
+    <button class="f-tab f-mic" id="tabMic" type="button" aria-label="Voice"><svg viewBox="0 0 24 24"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>Mic</button>
     <button class="f-tab" id="tabSettings" type="button"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>Settings</button>
   </footer>
   </div>
@@ -2587,11 +3218,602 @@ function defaults(){
     locAsked:false,
     locCountry:'',
     locLang:'',
-    i18nCache:{}
+    i18nCache:{},
+    trialStart:null,
+    premium:false,
+    plan:null,
+    tier:null,
+    licenseKey:null,
+    instanceId:null,
+    licenseChecked:0
   };
 }
+
 var P=defaults();
 var cur=null, toastTimer=null, actx=null;
+
+/* ---------- Freemium: Free + Mini + Premium (+ Trial) ---------- */
+/* ---- Lemon Squeezy (real subscriptions) ----
+   1) Create store at https://lemonsqueezy.com
+   2) Products: Mini €0.49/mo · Basic €0.99/mo · Lifetime €9.99
+   3) Paste each variant checkout URL below
+   4) In LS set Thank-you / Redirect URL to this app with ?ls=1&plan=mini_m|plus_m|lifetime
+*/
+var LEMON = {
+  /* Lemon Squeezy checkout links */
+  mini_m:   'https://sctool.lemonsqueezy.com/checkout/buy/Shortcut-Tools-UG-Mini',
+  plus_m:   'https://sctool.lemonsqueezy.com/checkout/buy/Shortcut-Tools-UG-Bas',
+  lifetime: 'https://sctool.lemonsqueezy.com/checkout/buy/Shortcut-Tools-UG-Live',
+  portal:   'https://app.lemonsqueezy.com/my-orders',
+  store:    'https://sctool.lemonsqueezy.com'
+};
+/* Fallback support link while checkout URLs empty */
+var BMC_URL = ''; /* deprecated — use LEMON checkout only */
+var TRIAL_MS = 3 * 24 * 60 * 60 * 1000; /* 3 days */
+
+function checkoutUrlForPlan(plan){
+  plan = plan || selectedPlan || 'plus_m';
+  var u = (LEMON && LEMON[plan]) ? String(LEMON[plan]).trim() : '';
+  if(u) return u;
+  /* no LS link yet → open store or BMC with note */
+  return (LEMON.store && LEMON.store.trim()) ? LEMON.store : 'https://www.lemonsqueezy.com';
+}
+function hasRealCheckout(plan){
+  var u = (LEMON && LEMON[plan]) ? String(LEMON[plan]).trim() : '';
+  return !!u;
+}
+
+/* Free forever */ var TIER_FREE_TOOLS = {rechner:1, zeit:1, zufall:1};
+/* Mini adds */   var TIER_MINI_TOOLS = {tools:1, finanzen:1, uebersetzer:1};
+/* Premium adds */ var TIER_PREMIUM_TOOLS = {dbmeter:1, bilder:1};
+
+function hasStartedTrial(){
+  var v = P && P.trialStart;
+  if(v == null || v === '' || v === false) return false;
+  var n = typeof v === 'number' ? v : parseInt(v, 10);
+  return !!(n && n > 0);
+}
+function paidTier(){
+  var t = (P && P.tier) || null;
+  if(P && P.premium && !t) t = 'plus'; /* legacy unlock */
+  return t; /* mini | premium | lifetime | null */
+}
+function isPremium(){
+  var t = paidTier();
+  return t === 'premium' || t === 'plus' || t === 'lifetime';
+}
+function isPlus(){ return isPremium(); }
+function isMini(){ return paidTier() === 'mini'; }
+function isPaid(){ return !!paidTier(); }
+function trialStartMs(){
+  if(!hasStartedTrial()) return 0;
+  var v = P.trialStart;
+  var n = typeof v === 'number' ? v : parseInt(v, 10);
+  return n > 0 ? n : 0;
+}
+function trialRemainingMs(){
+  if(isPaid()) return Infinity;
+  if(!hasStartedTrial()) return null;
+  return (trialStartMs() + TRIAL_MS) - Date.now();
+}
+function isTrialActive(){
+  if(isPaid() || !hasStartedTrial()) return false;
+  var ms = trialRemainingMs();
+  return ms != null && ms > 0;
+}
+/* Full catalog access (trial or premium/lifetime) */
+function hasFullAccess(){ return isTrialActive() || isPremium(); }
+/* Soft "locked" = trial over, on free/mini — still can use free tools */
+function isLocked(){
+  if(isPaid() || isTrialActive()) return false;
+  if(!hasStartedTrial()) return false;
+  var ms = trialRemainingMs();
+  return ms != null && ms <= 0;
+}
+function needsWelcome(){
+  return !isPaid() && !hasStartedTrial();
+}
+function effectiveTierName(){
+  if(hasFullAccess()) return 'premium';
+  if(isMini()) return 'mini';
+  return 'free';
+}
+function canUseTool(id){
+  if(hasFullAccess()) return true;
+  if(TIER_FREE_TOOLS[id]) return true;
+  if(isMini()) return !!TIER_MINI_TOOLS[id];
+  return false;
+}
+function toolTier(id){
+  if(TIER_FREE_TOOLS[id]) return 'free';
+  if(TIER_MINI_TOOLS[id]) return 'mini';
+  return 'premium';
+}
+function planToTier(plan){
+  if(!plan) return null;
+  plan = String(plan);
+  if(plan.indexOf('mini')===0) return 'mini';
+  if(plan === 'lifetime' || plan === 'life') return 'lifetime';
+  if(plan.indexOf('plus')===0 || plan.indexOf('prem')===0 || plan === 'premium' || plan === 'basic' || plan === 'monthly' || plan === 'yearly') return 'plus';
+  return 'plus';
+}
+
+/* ===== Lemon Squeezy Lizenzpruefung (Client-seitig, kein API-Key noetig) ===== */
+var LS_API = 'https://api.lemonsqueezy.com/v1/licenses/';
+var LS_STORE_ID = 0;                              /* TODO: deine Store-ID (Zahl). Ohne sie wird kein Key akzeptiert. */
+var LS_VARIANTS = { mini:[], plus:[], lifetime:[] }; /* TODO optional: Variant-IDs (Zahlen) je Plan */
+var LS_RECHECK_MS = 24*60*60*1000;                /* Neupruefung alle 24 h */
+var LS_GRACE_MS = 7*24*60*60*1000;                /* Offline-Toleranz 7 Tage */
+var licBusy = false;
+
+function lsDe(){ return currentUiLang()==='de'; }
+function lsT(de,en){ return lsDe()?de:en; }
+function setLicMsg(m){ var e=document.getElementById('licMsg'); if(e) e.textContent=m||''; }
+
+function canUseFeature(f){
+  if(hasFullAccess()) return true;
+  if(f==='barcode' || f==='live') return isPremium();
+  return true;
+}
+function lsPost(path, params){
+  return fetch(LS_API+path, {
+    method:'POST',
+    headers:{'Accept':'application/json','Content-Type':'application/x-www-form-urlencoded'},
+    body:new URLSearchParams(params).toString()
+  }).then(function(r){ return r.json(); });
+}
+function lsStoreOk(meta){
+  return !!(LS_STORE_ID && meta && +meta.store_id === +LS_STORE_ID);
+}
+function lsTier(meta){
+  meta = meta || {};
+  var vid = +meta.variant_id;
+  if(LS_VARIANTS.lifetime.indexOf(vid)>=0) return 'lifetime';
+  if(LS_VARIANTS.mini.indexOf(vid)>=0) return 'mini';
+  if(LS_VARIANTS.plus.indexOf(vid)>=0) return 'plus';
+  var n = String((meta.variant_name||'')+' '+(meta.product_name||'')).toLowerCase();
+  if(/mini/.test(n)) return 'mini';
+  if(/life|live|einmal|one.?time/.test(n)) return 'lifetime';
+  return 'plus';
+}
+function lsDeviceName(){
+  var ua = navigator.userAgent||'';
+  var os = /iPhone|iPad/.test(ua) ? 'iOS' : /Android/.test(ua) ? 'Android' : 'Web';
+  return 'Shortcut ' + os + ' ' + Date.now().toString(36);
+}
+function lsSetTier(tier){
+  P.tier = tier;
+  P.plan = tier==='mini' ? 'mini_m' : tier==='lifetime' ? 'lifetime' : 'plus_m';
+  P.premium = (tier!=='mini');
+}
+function lsRevoke(msg){
+  P.tier=null; P.plan=null; P.premium=false; P.licenseKey=null; P.instanceId=null; P.licenseChecked=0;
+  try{ save(); }catch(e){}
+  try{ updateSubStatusUI(); renderHome(); }catch(e){}
+  if(msg){ try{ toast(msg); }catch(e){} }
+}
+function applyLicenseKey(raw){
+  var key = String(raw||'').trim();
+  if(key.length < 8){ try{ toast(lsT('Bitte gueltigen Lizenzschluessel eingeben','Enter a valid license key')); }catch(e){} return false; }
+  if(licBusy) return false;
+  if(!LS_STORE_ID){
+    setLicMsg(lsT('Lizenzpruefung nicht eingerichtet (LS_STORE_ID fehlt).','License check not configured (LS_STORE_ID missing).'));
+    return false;
+  }
+  licBusy = true;
+  setLicMsg(lsT('Pruefe Schluessel …','Checking key …'));
+  lsPost('activate', {license_key:key, instance_name:lsDeviceName()}).then(function(d){
+    if(!d || !d.activated){
+      setLicMsg((d && d.error) ? String(d.error) : lsT('Schluessel ungueltig.','Invalid key.'));
+      return;
+    }
+    if(!lsStoreOk(d.meta)){
+      setLicMsg(lsT('Dieser Schluessel gehoert nicht zu Shortcut Plus.','This key does not belong to Shortcut Plus.'));
+      if(d.instance && d.instance.id){ lsPost('deactivate',{license_key:key, instance_id:d.instance.id}).catch(function(){}); }
+      return;
+    }
+    lsSetTier(lsTier(d.meta));
+    P.licenseKey = key.slice(0,128);
+    P.instanceId = (d.instance && d.instance.id) || null;
+    P.licenseChecked = Date.now();
+    try{ save(); }catch(e){}
+    setLicMsg('');
+    forceHidePaywall(); hideWelcome(); hideCancelModal();
+    try{ toast(t('pay.thanks')); updateSubStatusUI(); renderHome(); }catch(e){}
+  }).catch(function(){
+    setLicMsg(lsT('Keine Verbindung. Bitte spaeter erneut versuchen.','No connection. Please try again later.'));
+  }).then(function(){ licBusy = false; });
+  return true;
+}
+function revalidateLicense(force){
+  if(!isPaid()) return;
+  if(!P.licenseKey || !P.instanceId){ lsRevoke(); return; }   /* alte, ungepruefte Freischaltungen entfernen */
+  if(!force && Date.now() - (P.licenseChecked||0) < LS_RECHECK_MS) return;
+  lsPost('validate', {license_key:P.licenseKey, instance_id:P.instanceId}).then(function(d){
+    if(d && d.valid && lsStoreOk(d.meta)){
+      P.licenseChecked = Date.now();
+      var tr = lsTier(d.meta);
+      if(tr !== P.tier) lsSetTier(tr);
+      try{ save(); updateSubStatusUI(); renderHome(); }catch(e){}
+    }else if(d && d.valid === false){
+      lsRevoke(lsT('Abo abgelaufen oder gekuendigt.','Subscription ended or cancelled.'));
+    }
+  }).catch(function(){
+    if(Date.now() - (P.licenseChecked||0) > LS_GRACE_MS) lsRevoke();
+  });
+}
+function showLicenseAfterCheckout(){
+  try{ showPaywall(); }catch(e){}
+  setLicMsg(lsT('Zahlung erhalten? Gib den Lizenzschluessel aus deiner E-Mail ein.','Paid? Enter the license key from your email.'));
+  var i = document.getElementById('licenseKeyIn'); if(i) try{ i.focus(); }catch(e){}
+}
+document.addEventListener('visibilitychange', function(){
+  if(document.visibilityState === 'visible'){ try{ revalidateLicense(false); }catch(e){} }
+});
+
+function trialDaysLeft(){
+  if(isPremium()) return null;
+  if(!hasStartedTrial()) return null;
+  var ms = trialRemainingMs();
+  if(ms == null) return null;
+  if(ms <= 0) return 0;
+  /* TEST mode (short trial): report minutes left; normal: days */
+  if(TRIAL_MS <= 60 * 60 * 1000) return Math.max(1, Math.ceil(ms / (60 * 1000)));
+  return Math.ceil(ms / (24 * 60 * 60 * 1000));
+}
+function startFreeTrial(){
+  try{
+    if(!P) P = defaults();
+    if(isPaid()){ hideWelcome(); forceHidePaywall(); return; }
+    /* Always (re)start the clock from now */
+    P.trialStart = Date.now(); try{ localStorage.setItem('sc_t0', String(P.trialStart)); }catch(e){}
+    P.premium = false;
+    /* keep tier only if already paid — clear unpaid */
+    if(!isPaid()){ P.tier = null; P.plan = null; }
+    try{ save(); }catch(e){}
+    hideWelcome();
+    forceHidePaywall();
+    try{ toast(t('set.sub_start')); }catch(e){}
+    try{ updateSubStatusUI(); updateTrialCountdownUI(); }catch(e){}
+    try{ showHome(); }catch(e){}
+  }catch(err){
+    console.error('startFreeTrial', err);
+    try{ alert('Could not start trial'); }catch(e){}
+  }
+}
+function unlockPremium(){
+  if(unlockPremium._t && Date.now()-unlockPremium._t<300) return; unlockPremium._t=Date.now();
+  var inp=document.getElementById('licenseKeyIn');
+  if(inp && inp.value.trim()) applyLicenseKey(inp.value);
+  else { setLicMsg(lsT('Bitte Lizenzschluessel eingeben (steht in deiner Kauf-E-Mail).','Please enter your license key (see your purchase email).')); if(inp) try{inp.focus();}catch(e){} }
+}
+function _unlockPremiumUnsafe(){
+  var plan = selectedPlan || P.plan || 'prem_m';
+  var tier = planToTier(plan);
+  P.plan = plan;
+  P.tier = tier;
+  P.premium = (tier === 'premium' || tier === 'plus' || tier === 'lifetime');
+  try{ save(); }catch(e){}
+  hideWelcome();
+  forceHidePaywall();
+  try{ toast(t('pay.thanks')); }catch(e){}
+  try{ updateSubStatusUI(); try{renderHome();}catch(x){} }catch(e){}
+}
+function showWelcome(){
+  var el = document.getElementById('welcomeTrial');
+  if(!el) return;
+  el.hidden = false;
+  el.classList.add('show');
+  try{
+    document.querySelectorAll('#welcomeTrial [data-i18n]').forEach(function(n){
+      var k=n.getAttribute('data-i18n'); if(k) n.textContent=t(k);
+    });
+  }catch(e){}
+}
+function hideWelcome(){
+  var el = document.getElementById('welcomeTrial');
+  if(!el) return;
+  el.hidden = true;
+  el.classList.remove('show');
+}
+var selectedPlan=null;
+function showPaywall(){
+  if(isPaid()){ forceHidePaywall(); return; }
+  hideWelcome();
+  var el = document.getElementById('paywall');
+  if(!el) return;
+  el.hidden = false;
+  el.classList.add('show');
+  /* block interaction behind */
+  try{ document.body.style.overflow = 'hidden'; }catch(e){}
+  try{ applyPaywallI18n(); }catch(e){}
+  selectedPlan = P.plan || 'plus_m';
+  P.plan = selectedPlan;
+  document.querySelectorAll('#payPlanList .price-card[data-plan]').forEach(function(b){
+    var on = b.getAttribute('data-plan')===selectedPlan;
+    b.setAttribute('aria-pressed', on?'true':'false');
+  });
+  var cont = document.getElementById('btnPayContinue');
+  var un = document.getElementById('btnUnlockPaywall');
+  if(cont){
+    cont.disabled = false;
+    cont.textContent = t('pay.open_bmc') || 'Continue to checkout';
+    cont.onclick = function(e){ e.preventDefault(); openSelectedPlanCheckout(); };
+  }
+  if(un){
+    un.hidden = false;
+    un.onclick = function(e){ e.preventDefault(); unlockPremium(); };
+  }
+  document.querySelectorAll('#payPlanList .price-card[data-plan]').forEach(function(b){
+    b.onclick = function(e){
+      e.preventDefault();
+      selectPlan(b.getAttribute('data-plan'));
+      openSelectedPlanCheckout();
+    };
+  });
+}
+function hidePaywall(){
+  try{ document.body.style.overflow = ''; }catch(e){}
+  var el = document.getElementById('paywall');
+  if(!el) return;
+  el.hidden = true;
+  el.classList.remove('show');
+}
+function showCancelModal(){
+  var el = document.getElementById('cancelModal');
+  if(!el) return;
+  el.hidden = false;
+  el.classList.add('show');
+  try{ document.body.style.overflow = 'hidden'; }catch(e){}
+  document.querySelectorAll('#cancelModal [data-i18n]').forEach(function(n){
+    var k=n.getAttribute('data-i18n'); if(k) n.textContent=t(k);
+  });
+  var portal = (LEMON.portal && LEMON.portal.trim())
+    ? LEMON.portal.trim()
+    : 'https://app.lemonsqueezy.com/my-orders';
+  var a = document.getElementById('btnCancelOpen');
+  if(a){
+    a.href = portal;
+    a.target = '_blank';
+    a.rel = 'noopener';
+    a.onclick = function(e){
+      /* ensure navigation */
+      e.preventDefault();
+      try{ window.location.href = portal; }catch(err){ window.open(portal, '_blank'); }
+    };
+  }
+  var change = document.getElementById('btnCancelChange');
+  if(change){
+    change.onclick = function(e){
+      e.preventDefault();
+      hideCancelModal();
+      if(isPaid()){
+        /* upgrade / change: open Lemon portal OR paywall plans */
+        try{ window.location.href = portal; }catch(err){}
+      } else {
+        showPaywall();
+      }
+    };
+  }
+  var dis = document.getElementById('btnCancelDismiss');
+  if(dis){
+    dis.onclick = function(e){ e.preventDefault(); hideCancelModal(); };
+  }
+}
+function openBillingPortal(){
+  var portal = (LEMON.portal && LEMON.portal.trim())
+    ? LEMON.portal.trim()
+    : 'https://app.lemonsqueezy.com/my-orders';
+  try{ window.location.href = portal; }catch(e){ window.open(portal, '_blank'); }
+}
+function hideCancelModal(){
+  var el = document.getElementById('cancelModal');
+  if(!el) return;
+  el.hidden = true;
+  el.classList.remove('show');
+  try{ document.body.style.overflow = ''; }catch(e){}
+}
+function forceHidePaywall(){
+  var el = document.getElementById('paywall');
+  if(!el) return;
+  el.hidden = true;
+  el.classList.remove('show');
+  try{ document.body.style.overflow = ''; }catch(e){}
+}
+function applyPaywallI18n(){
+  document.querySelectorAll('#paywall [data-i18n]').forEach(function(n){
+    var k=n.getAttribute('data-i18n');
+    if(k) n.textContent = t(k);
+  });
+}
+function selectPlan(plan){
+  if(!plan) return;
+  selectedPlan = plan;
+  P.plan = plan;
+  try{ save(); }catch(e){}
+  document.querySelectorAll('#payPlanList .price-card[data-plan]').forEach(function(b){
+    b.setAttribute('aria-pressed', b.getAttribute('data-plan')===plan?'true':'false');
+  });
+  var cont = document.getElementById('btnPayContinue');
+  var un = document.getElementById('btnUnlockPaywall');
+  if(cont){ cont.disabled = false; cont.textContent = t('pay.open_bmc') || 'Continue to checkout'; }
+  if(un) un.hidden = false;
+}
+function openSelectedPlanCheckout(){
+  if(!selectedPlan){
+    selectedPlan = 'plus_m';
+  }
+  P.plan = selectedPlan;
+  try{ save(); }catch(e){}
+  var url = checkoutUrlForPlan(selectedPlan);
+  if(!url){ try{ toast('No checkout URL'); }catch(e){} return; }
+  var un = document.getElementById('btnUnlockPaywall');
+  if(un) un.hidden = false;
+  try{
+    var hint = document.getElementById('payCheckoutHint');
+    if(hint) hint.textContent = 'Opening Lemon Squeezy checkout… After payment, return and tap Unlock.';
+  }catch(e){}
+  /* Same-tab redirect — not blocked by popup blockers */
+  try{ window.location.href = url; }catch(e){
+    try{ window.open(url, '_blank'); }catch(e2){}
+  }
+}
+function _applyLicenseKeyUnsafe(raw){
+  var key = String(raw||'').trim().toUpperCase().replace(/\s+/g,'');
+  if(!key || key.length < 8){ try{toast('Enter a valid license key');}catch(e){} return false; }
+  /* Accept LS-style keys or our prefixed keys: MINI-… BASIC-… LIFE-… */
+  var tier = 'plus';
+  var plan = 'plus_m';
+  if(/^MINI/.test(key) || key.indexOf('MINI')>=0){ tier='mini'; plan='mini_m'; }
+  else if(/^LIFE/.test(key) || key.indexOf('LIFE')>=0){ tier='lifetime'; plan='lifetime'; }
+  else { tier='plus'; plan='plus_m'; }
+  P.tier = tier;
+  P.plan = plan;
+  P.premium = (tier==='plus'||tier==='lifetime');
+  P.licenseKey = key.slice(0,64);
+  try{ save(); }catch(e){}
+  forceHidePaywall();
+  hideWelcome();
+  try{ toast(t('pay.thanks')); updateSubStatusUI(); renderHome(); }catch(e){}
+  return true;
+}
+function handleCheckoutReturn(){
+  try{
+    var q = new URLSearchParams(location.search || '');
+    var ls = q.get('ls') || q.get('checkout') || q.get('lemon');
+    var plan = q.get('plan') || q.get('p');
+    if(!ls && !plan) return;
+    if(plan){ selectedPlan = plan; P.plan = plan; }
+    if(ls==='1' || ls==='success' || q.get('checkout')==='success'){
+      showLicenseAfterCheckout();
+      try{
+        var clean = location.pathname + (location.hash||'');
+        history.replaceState(null,'', clean || location.href.split('?')[0]);
+      }catch(e){}
+    }
+  }catch(e){}
+}
+
+
+function updateSubStatusUI(){
+  var el = document.getElementById('subStatus');
+  var det = document.getElementById('subDetail');
+  var startBtn = document.getElementById('btnStartTrialSettings');
+  var plansBtn = document.getElementById('btnSubPlans');
+  var pill = document.getElementById('subPill');
+  if(el){
+    if(isPlus()) el.textContent = (P.tier==='lifetime' ? t('pay.lifetime') : 'Basic');
+    else if(isMini()) el.textContent = 'Mini';
+    else if(isTrialActive()) el.textContent = t('set.sub_status_trial').replace('{0}', String(trialDaysLeft()));
+    else if(!hasStartedTrial()) el.textContent = t('set.sub_status_none');
+    else el.textContent = 'Free';
+  }
+  if(pill){
+    pill.className = 'sub-s-pill';
+    if(isPlus()){ pill.textContent = P.tier==='lifetime'?'Life':'Basic'; pill.classList.add('ok'); }
+    else if(isMini()){ pill.textContent = 'Mini'; pill.classList.add('ok'); }
+    else if(isTrialActive()){ pill.textContent = 'Trial'; pill.classList.add('warn'); }
+    else if(!hasStartedTrial()){ pill.textContent = '—'; }
+    else { pill.textContent = 'Free'; }
+  }
+  if(det){
+    if(isPremium()) det.textContent = t('set.sub_detail_premium');
+    else if(isTrialActive()){
+      var left = trialRemainingMs();
+      var hrs = Math.max(1, Math.ceil(left / (60*60*1000)));
+      det.textContent = hrs >= 24
+        ? t('set.sub_detail_days').replace('{0}', String(trialDaysLeft()))
+        : t('set.sub_detail_hours').replace('{0}', String(hrs));
+    } else if(!hasStartedTrial()) det.textContent = t('set.sub_detail_none');
+    else if(isLocked()) det.textContent = t('set.sub_detail_locked');
+    else det.textContent = t('set.sub_detail_locked');
+  }
+  if(startBtn) startBtn.hidden = !(!isPaid() && !hasStartedTrial());
+  if(plansBtn){
+    /* Always show after trial started or paid — locked users pick a plan */
+    plansBtn.hidden = !hasStartedTrial() && !isPaid();
+    if(isLocked() && !isPaid()) plansBtn.textContent = t('pay.continue') || 'Choose a plan';
+    else plansBtn.textContent = t('set.sub_plans');
+  }
+  try{ updateTrialCountdownUI(); }catch(e){}
+  var th = document.getElementById('trialHint');
+  if(th){
+    if(isPaid()) th.textContent = t('set.sub_status_premium');
+    else if(isTrialActive()) th.textContent = t('set.sub_status_trial').replace('{0}', String(trialDaysLeft()));
+    else if(!hasStartedTrial()) th.textContent = t('set.sub_detail_none');
+    else { th.textContent = ''; th.hidden = true; }
+  }
+  /* Remove any floating trial timer when expired */
+  try{
+    var tc = document.getElementById('trialCountdown');
+    if(tc){ if(isTrialActive()){ tc.hidden=false; } else { tc.hidden=true; tc.textContent=''; } }
+  }catch(e){}
+}
+
+function formatTrialCountdown(){
+  var ms = trialRemainingMs();
+  if(ms == null || ms === Infinity || ms <= 0 || !hasStartedTrial() || isPremium()) return null;
+  var totalSec = Math.floor(ms / 1000);
+  var d = Math.floor(totalSec / 86400);
+  var h = Math.floor((totalSec % 86400) / 3600);
+  var m = Math.floor((totalSec % 3600) / 60);
+  var sec = totalSec % 60;
+  function z(n){ return (n < 10 ? '0' : '') + n; }
+  if(d > 0) return d + 'd ' + z(h) + ':' + z(m) + ':' + z(sec);
+  return z(h) + ':' + z(m) + ':' + z(sec);
+}
+function updateTrialCountdownUI(){
+  var ms = trialRemainingMs();
+  var live = (isTrialActive() && ms != null && ms > 0);
+  var txt = '';
+  if(live){ txt = formatTrialCountdown() || ''; }
+  var el = document.getElementById('trialCountdown');
+  if(el){
+    el.hidden = !live;
+    el.textContent = live ? txt : '';
+  }
+  var det = document.getElementById('subDetail');
+  if(det && live) det.textContent = txt;
+  var th = document.getElementById('trialHint');
+  if(th){
+    th.hidden = !live;
+    if(live) th.textContent = txt;
+  }
+  if(live === false && hasStartedTrial() && isLocked() && !isPaid()){
+    if(det) det.textContent = t('set.sub_detail_locked');
+  }
+}
+if(!window._trialCdTimer){
+  window._wasTrial = false;
+  window._trialCdTimer = setInterval(function(){
+    try{
+      updateTrialCountdownUI();
+      var a = isTrialActive();
+      if(window._wasTrial && !a && !isPaid()){
+        window._wasTrial = false;
+        updateSubStatusUI();
+        if(cur && !canUseTool(cur)) showHome();
+        try{ renderHome(); }catch(e){}
+        showPaywall();
+      }else if(a){ window._wasTrial = true; }
+    }catch(e){}
+  }, 1000);
+}
+
+function gateAccess(){
+  if(isPaid()){ hideWelcome(); forceHidePaywall(); return true; }
+  if(needsWelcome()){ showWelcome(); forceHidePaywall(); return false; }
+  if(isTrialActive()){ hideWelcome(); forceHidePaywall(); return true; }
+  if(isLocked()){ hideWelcome(); return true; }
+  showWelcome();
+  return false;
+}
+/* legacy aliases used elsewhere */
+function ensureTrialStart(){ /* do not auto-start */ return P.trialStart||0; }
+function requireAccess(){ return gateAccess(); }
+function showPaywallForce(){ showPaywall(); }
+
+
 
 /* ---------- Platform detection & design system ---------- */
 var DESIGN_TEST_KEY='designTestMode';
@@ -2613,49 +3835,83 @@ function detectBrand(){
   return 'other';
 }
 
-function tutorialBlocks(){
+function tutorialBlocks(de){
+  if(de){
+    return {
+      apple:[
+        {t:'iPhone: Back Tap', s:'Einstellungen → Bedienungshilfen → Tippen → <b>Tippen auf die Rückseite</b> → Doppeltippen oder Dreifachtippen → Kurzbefehl oder App wählen.', u:'Zwei- oder dreimal auf die Rückseite des iPhones tippen.'},
+        {t:'iPhone: Action Button (15 Pro / 16)', s:'Einstellungen → <b>Action Button</b> → zu <b>Kurzbefehl</b> wischen → gewünschte Funktion oder App wählen.', u:'Action Button links am Gerät gedrückt halten.'}
+      ],
+      samsung:[
+        {t:'Samsung Galaxy: Seitentaste', s:'Einstellungen → Erweiterte Funktionen → <b>Seitentaste</b> → „Doppelt drücken“ → <b>App öffnen</b> und App wählen.', u:'Power-Taste zweimal kurz drücken.'}
+      ],
+      google:[
+        {t:'Google Pixel: Quick Tap', s:'Einstellungen → System → Gesten → <b>Doppeltippen für Aktionen</b> → aktivieren und Aktion/App wählen.', u:'Doppelt auf die Rückseite des Pixels tippen.'}
+      ],
+      motorola:[
+        {t:'Motorola: Quick Launch & Gesten', s:'<b>Moto-App</b> → Gesten → <b>Quick Launch / Power Touch</b> oder Gesten (Chop für Taschenlampe, Twist für Kamera).', u:'Doppeltippen auf Rückseite/Sensor oder Chop/Twist.'}
+      ]
+    };
+  }
   return {
     apple:[
-      {t:'iPhone: Back Tap', s:'Settings → Accessibility → Touch → <b>Back Tap</b> → Choose Double Tap or Triple Tap → Select your Shortcut or App.', u:'Tap two or three times on the back of your iPhone.'},
-      {t:'iPhone: Action Button (iPhone 15 Pro / 16 Series)', s:'Settings → <b>Action Button</b> → Swipe to <b>Shortcut</b> (or Camera, Flashlight, etc.) → Select your preferred function or app.', u:'Press and hold the Action Button on the left side of the phone.'}
+      {t:'iPhone: Back Tap', s:'Settings → Accessibility → Touch → <b>Back Tap</b> → Double/Triple Tap → Shortcut or App.', u:'Tap two or three times on the back of your iPhone.'},
+      {t:'iPhone: Action Button (15 Pro / 16)', s:'Settings → <b>Action Button</b> → swipe to <b>Shortcut</b> → choose function or app.', u:'Press and hold the Action Button on the left side.'}
     ],
     samsung:[
-      {t:'Samsung Galaxy: Side Key / Power Button', s:'Settings → Advanced features → <b>Side key</b> → Enable "Double press" → Select <b>Open app</b> and choose your desired app.', u:'Press the Power button twice quickly.'}
+      {t:'Samsung Galaxy: Side Key', s:'Settings → Advanced features → <b>Side key</b> → Double press → <b>Open app</b>.', u:'Press the Power button twice quickly.'}
     ],
     google:[
-      {t:'Google Pixel: Quick Tap', s:'Settings → System → Gestures → <b>Quick Tap to start actions</b> → Enable it and select an action or app.', u:'Double-tap the back of your Pixel smartphone.'}
+      {t:'Google Pixel: Quick Tap', s:'Settings → System → Gestures → <b>Quick Tap to start actions</b> → enable and pick an action.', u:'Double-tap the back of your Pixel.'}
     ],
     motorola:[
-      {t:'Motorola: Quick Launch & Moto Gestures', s:'Open <b>Moto App</b> → Gestures → Enable <b>Quick Launch / Power Touch</b> (double-tap back or side sensor) or physical gestures (Chop for Torch, Twist for Camera).', u:'Double-tap the back/fingerprint sensor or chop/twist the phone.'}
+      {t:'Motorola: Quick Launch & Gestures', s:'Open <b>Moto App</b> → Gestures → <b>Quick Launch / Power Touch</b> or Chop/Twist.', u:'Double-tap back/sensor or chop/twist the phone.'}
     ]
   };
 }
+
 
 function renderTutorial(){
   var body=$('tutorialBody');
   var title=$('tutorialTitle');
   if(!body) return;
   var brand=detectBrand();
-  var blocks=tutorialBlocks();
+  var lang=(typeof currentUiLang==='function'?currentUiLang():'en')||'en';
+  var de = String(lang).toLowerCase().indexOf('de')===0;
+  var blocks=tutorialBlocks(de);
   var list=[];
-  if(brand==='apple') list=blocks.apple.slice();
-  else if(brand==='samsung') list=blocks.samsung.slice();
-  else if(brand==='google') list=blocks.google.slice();
-  else if(brand==='motorola') list=blocks.motorola.slice();
-  else {
-    /* manufacturer not recognized → Google + Motorola */
-    list=blocks.google.concat(blocks.motorola);
-  }
+  if(brand==='apple') list=blocks.apple||[];
+  else if(brand==='samsung') list=blocks.samsung||[];
+  else if(brand==='google') list=blocks.google||[];
+  else if(brand==='motorola') list=blocks.motorola||[];
+  else list=[].concat(blocks.google||[], blocks.motorola||[], blocks.samsung||[], blocks.apple||[]);
   if(title){
-    var labels={apple:'TUTORIAL: iPHONE SHORTCUTS',samsung:'TUTORIAL: SAMSUNG SIDE KEY',google:'TUTORIAL: PIXEL QUICK TAP',motorola:'TUTORIAL: MOTO GESTURES',other:'TUTORIAL: SHORTCUTS & QUICK ACCESS',android_generic:'TUTORIAL: SHORTCUTS & QUICK ACCESS'};
+    var labels = de ? {
+      apple:'TUTORIAL: iPHONE-KURZBEFEHLE',
+      samsung:'TUTORIAL: SAMSUNG SEITENTASTE',
+      google:'TUTORIAL: PIXEL QUICK TAP',
+      motorola:'TUTORIAL: MOTO GESTEN',
+      other:'TUTORIAL: KURZBEFEHLE & SCHNELLZUGRIFF',
+      android_generic:'TUTORIAL: KURZBEFEHLE & SCHNELLZUGRIFF'
+    } : {
+      apple:'TUTORIAL: iPHONE SHORTCUTS',
+      samsung:'TUTORIAL: SAMSUNG SIDE KEY',
+      google:'TUTORIAL: PIXEL QUICK TAP',
+      motorola:'TUTORIAL: MOTO GESTURES',
+      other:'TUTORIAL: SHORTCUTS & QUICK ACCESS',
+      android_generic:'TUTORIAL: SHORTCUTS & QUICK ACCESS'
+    };
     title.textContent=labels[brand]||labels.other;
   }
+  var setupL = de ? 'Einrichtung:' : 'Setup:';
+  var useL = de ? 'Bedienung:' : 'Usage:';
   body.innerHTML=list.map(function(item,i){
-    return '<div><p style="margin:0 0 4px"><b>'+(i+1)+'. '+item.t+'</b></p>'+
-      '<p style="margin:0 0 4px"><b>Setup:</b> '+item.s+'</p>'+
-      '<p style="margin:0"><b>Usage:</b> '+item.u+'</p></div>';
+    return '<div style="margin-bottom:4px"><p style="margin:0 0 4px"><b>'+(i+1)+'. '+item.t+'</b></p>'+
+      '<p style="margin:0 0 4px"><b>'+setupL+'</b> '+item.s+'</p>'+
+      '<p style="margin:0"><b>'+useL+'</b> '+item.u+'</p></div>';
   }).join('');
 }
+
 
 function detectPlatform(){
   var ua=navigator.userAgent||'';
@@ -2766,10 +4022,12 @@ function load(){
         if(!(k in d)) return;
         if(Array.isArray(def[k])){ if(Array.isArray(d[k])) P[k]=d[k]; }
         else if(def[k]&&typeof def[k]==='object'){ if(d[k]&&typeof d[k]==='object') P[k]=Object.assign(def[k],d[k]); }
+        else if(def[k]===null){ if(d[k]!=null) P[k]=d[k]; }
         else if(typeof d[k]===typeof def[k]) P[k]=d[k];
       });
     }
   }catch(e){}
+  try{ var _b=parseInt(localStorage.getItem('sc_t0'),10); if(_b>0 && !P.trialStart) P.trialStart=_b; }catch(e){}
   P.timers=P.timers.filter(function(t){return t&&typeof t.end==='number'&&typeof t.total==='number';});
   if(P.wheelItems==='Ja, Nein, Vielleicht, Nochmal, Super, Epic') P.wheelItems='';
   ['finHist','transHist','qrHist','bcHist','unitHist','dateHist','zufallHist','dbHist'].forEach(function(k){if(!Array.isArray(P[k])) P[k]=[];});
@@ -3033,10 +4291,27 @@ function setFooterVisible(on){
     else ac.classList.add('tool-open');
   }
 }
-function showHome(){stopDbMeter(true);try{stopLevel();}catch(e){}try{stopCompass();}catch(e){}stopLive();cur=null;hideAll();var tb=document.querySelector('#screen .topbar'); if(tb) tb.style.display=''; $('home').hidden=false;setTab('home');setFooterVisible(true);renderHome(); var h=$('home'); if(h){h.classList.remove('fx-up'); void h.offsetWidth; h.classList.add('fx-up');}}
-function showSettings(){stopDbMeter(true);try{stopLevel();}catch(e){}try{stopCompass();}catch(e){}stopLive();cur=null;hideAll();$('settings').hidden=false;setTab('settings');setFooterVisible(true); applyStaticUi(); updateLocStatus(); try{updateDesignStatusUI();}catch(e){} try{renderTutorial();}catch(e){} var s=$('settings'); if(s){s.classList.remove('fx-up'); void s.offsetWidth; s.classList.add('fx-up');}}
+
+/* ---------- Trial + Lemon Squeezy subscriptions ---------- */
+/* second trial system removed — using P.trialStart / gateAccess */
+function showHome(){
+  try{
+    updateSubStatusUI();
+    
+    if(needsWelcome()){ showWelcome(); return; }
+  }catch(e){}
+  stopDbMeter(true);try{stopLevel();}catch(e){}try{stopCompass();}catch(e){}stopLive();cur=null;hideAll();var tb=document.querySelector('#screen .topbar'); if(tb) tb.style.display=''; $('home').hidden=false;setTab('home');setFooterVisible(true);renderHome(); var h=$('home'); if(h){h.classList.remove('fx-up'); void h.offsetWidth; h.classList.add('fx-up');}}
+function showSettings(){
+  
+  stopDbMeter(true);try{stopLevel();}catch(e){}try{stopCompass();}catch(e){}stopLive();cur=null;hideAll();$('settings').hidden=false;setTab('settings');setFooterVisible(true); applyStaticUi(); updateLocStatus(); try{updateDesignStatusUI();}catch(e){} try{updateSubStatusUI();}catch(e){} try{renderTutorial();}catch(e){} var s=$('settings'); if(s){s.classList.remove('fx-up'); void s.offsetWidth; s.classList.add('fx-up');}}
 function showLegal(kind){stopDbMeter(true);try{stopLevel();}catch(e){}try{stopCompass();}catch(e){}stopLive();cur=null;hideAll();$('legal').hidden=false;setTab('settings');setFooterVisible(false);renderLegal(kind);}
 function go(id){
+  if(!gateAccess()) return;
+  if(!canUseTool(id)){
+    try{ showPaywall(); }catch(e){}
+    try{ toast(t('pay.upgrade_tool')); }catch(e){}
+    return;
+  }
   stopDbMeter(true);try{stopLevel();}catch(e){}try{stopCompass();}catch(e){}stopLive();
   hideAll();$('screen').hidden=false;setTab('');setFooterVisible(false);
   cur=id;
@@ -3057,8 +4332,10 @@ function go(id){
   fxIn('right');
 }
 $('tiles').addEventListener('click',function(e){var b=e.target.closest('[data-wid]');if(b){go(b.dataset.wid);}});
-$('tabHome').addEventListener('click',function(){showHome();});
+$('tabHome').addEventListener('click',function(){try{gateAccess();updateSubStatusUI();}catch(e){}
+showHome();});
 $('tabSettings').addEventListener('click',function(){showSettings();});
+$('tabMic').addEventListener('click',function(){ if(voiceActive) stopMicVoice(); else startMicVoice(); });
 $('back').addEventListener('click',function(){showHome();});
 $('settings').addEventListener('click',function(e){
   var themeBtn=e.target.closest('[data-theme-btn]');
@@ -3073,7 +4350,7 @@ $('settings').addEventListener('click',function(e){
     try{
       localStorage.removeItem(KEY);
       localStorage.removeItem(OLD_KEY);
-      try{ localStorage.removeItem('designTestMode'); localStorage.removeItem('platformOverride'); }catch(x){}
+      try{ localStorage.removeItem('designTestMode'); localStorage.removeItem('platformOverride'); localStorage.removeItem('shortcut.trialStart'); localStorage.removeItem('shortcut.supported'); }catch(x){}
       Object.keys(localStorage).forEach(function(k){
         if(/^shortcut\./i.test(k)) try{ localStorage.removeItem(k); }catch(x){}
       });
@@ -3087,7 +4364,15 @@ $('settings').addEventListener('click',function(e){
 });
 $('settings').addEventListener('change',function(e){
   if(e.target && e.target.id==='uiLangSelect'){
-    var lang=String(e.target.value||'').toLowerCase();
+    var lang=String(e.target.value||'').toLowerCase().split('-')[0];
+    if(!lang) return;
+    applyDetectedLang(lang, 'manual', false);
+  }
+});
+/* Also catch input for some mobile browsers */
+document.addEventListener('change',function(e){
+  if(e.target && e.target.id==='uiLangSelect'){
+    var lang=String(e.target.value||'').toLowerCase().split('-')[0];
     if(lang) applyDetectedLang(lang, 'manual', false);
   }
 });
@@ -3149,7 +4434,7 @@ var CALC_ICONS={
   dv:'<svg viewBox="0 0 24 24"><circle cx="12" cy="6.5" r="1.4" fill="currentColor" stroke="none"/><line x1="5" y1="12" x2="19" y2="12"/><circle cx="12" cy="17.5" r="1.4" fill="currentColor" stroke="none"/></svg>'
 };
 var CALC_KEYS=[
-  ['AC','C','util'],[CALC_ICONS.bk,'⌫','util'],['(',')','fn'],[')',')','fn'],
+  ['AC','C','util'],[CALC_ICONS.bk,'⌫','util'],['(','(','fn'],[')',')','fn'],
   ['sin','sin','fn'],['cos','cos','fn'],['tan','tan','fn'],['π','π','fn'],
   ['√','√','fn'],['log','log','fn'],['ln','ln','fn'],[CALC_ICONS.dv,'÷','op'],
   ['7','7',''],['8','8',''],['9','9',''],[CALC_ICONS.ml,'×','op'],
@@ -3512,6 +4797,7 @@ function histBlock(key){
   return groupTitle('History')+'<div id="'+key+'"></div>';
 }
 function openHistEntry(key, id){
+  var _n=Date.now(); if(openHistEntry._t && _n-openHistEntry._t<400) return; openHistEntry._t=_n;
   ensureHist(key);
   var h=(P[key]||[]).filter(function(x){return +x.id===+id;})[0];
   if(!h){toast('Entry not found');return;}
@@ -3700,11 +4986,11 @@ function updateFx(){
   if(c){var fxv=fmt(a*c.r)+' '+f.ct;out.textContent=fxv;info.textContent='1 '+f.cf+' = '+c.r.toLocaleString('en-US',{maximumFractionDigits:5})+' '+f.ct+' · as of '+c.d+(fresh?'':' (updating…)');}
   else{out.textContent='…';info.textContent='Loading rate…';}
   if(!fresh&&!fxPending[key]){
-    fxPending[key]=true;
-    fetch('https://api.frankfurter.app/latest?from='+f.cf+'&to='+f.ct)
+    fxPending[key]=true; var _cf=f.cf, _ct=f.ct;
+    fetch('https://api.frankfurter.app/latest?from='+_cf+'&to='+_ct)
       .then(function(r){if(!r.ok) throw new Error('http');return r.json();})
       .then(function(d){
-        var rate=d&&d.rates&&d.rates[P.fin.ct===f.ct?f.ct:f.ct];
+        var rate=d&&d.rates&&d.rates[_ct];
         if(typeof rate!=='number') throw new Error('rate');
         P.fx[key]={r:rate,t:Date.now(),d:d.date||''}; save();
       })
@@ -3761,7 +5047,70 @@ var UI_EN = {
   "set.legal_notice": "Legal notice",
   "set.privacy": "Privacy",
   "set.info": "INFO",
-  "set.info_body": "Shortcut — Codes (QR + Barcode) · Liquid Glass · mostly offline (except Translate, QR, and exchange rates).",
+  "set.info_body": "Shortcut — Codes (QR + Barcode) · Liquid Glass · some features need internet (Translate, QR, rates, fonts).",
+  "nav.mic": "Mic",
+  "set.subscription": "SUBSCRIPTION",
+  "set.sub_intro": "Free trial, then subscribe via Lemon Squeezy for full access on this device.",
+  "set.sub_start": "Start free trial · 3 days",
+  "set.sub_bmc": "Manage subscription",
+  "pay.need_lemon_urls": "Add your Lemon Squeezy checkout links in the LEMON config.",
+  "pay.after_checkout": "Finish checkout, then return and tap Unlock — or enter your license key.",
+  "set.sub_unlock": "I’ve supported — unlock",
+  "set.sub_manage": "Manage access",
+  "set.sub_manage_hint": "Access is stored only on this device. Clearing app data resets trial & unlock.",
+  "set.sub_show_paywall": "Show unlock screen",
+  "set.sub_reset": "Remove unlock (this device)",
+  "set.sub_status_premium": "Premium · full access",
+  "set.sub_status_trial": "Free trial · {0} day(s) left",
+  "set.sub_status_none": "Not started",
+  "set.sub_status_locked": "Locked · support required",
+  "set.sub_detail_premium": "Thank you for supporting Shortcut Plus.",
+  "set.sub_detail_days": "{0} day(s) remaining on this device.",
+  "set.sub_detail_hours": "{0} hour(s) remaining on this device.",
+  "set.sub_detail_none": "Start the free 3-day trial to use all tools.",
+  "set.sub_detail_locked": "Trial ended · unlock to stay ad-free.",
+  "set.sub_plans": "Manage subscription",
+  "set.sub_cancel": "Cancel subscription",
+  "set.sub_countdown": "Trial ends in {0}",
+  "pay.badge": "Keep it ad-free",
+  "pay.title": "Continue without ads",
+  "pay.text": "Your trial ended. Pick a plan and keep every tool — still 100% ad-free.",
+  "pay.monthly": "Monthly",
+  "pay.yearly": "Yearly",
+  "pay.lifetime": "Lifetime",
+  "pay.per_month": "/ month",
+  "pay.per_year": "/ year",
+  "pay.once": " one-time",
+  "pay.popular": "Most popular",
+  "pay.bmc_hint": "Secure subscription checkout (Lemon Squeezy) · ad-free · cancel in the customer portal.",
+  "pay.cancel_open": "Manage billing",
+  "pay.continue": "Choose plan",
+  "pay.open_bmc": "Continue to secure checkout",
+  "pay.unlock": "I’ve paid — unlock now",
+  "pay.pick": "Please select a plan",
+  "pay.thanks": "Unlocked — thank you!",
+  "pay.note_free": "Calculator · Time · Random — always free",
+  "pay.note_mini": "No barcode, live translate or image editor",
+  "pay.note_plus": "Every tool unlocked · ad-free",
+  "pay.need_plus": "Needs Basic or Lifetime",
+  "pay.note_prem": "Everything · sensors · image editor · live",
+  "pay.note_prem_y": "~2 months free vs monthly",
+  "pay.upgrade_tool": "This tool needs Mini or Premium",
+  "pay.text": "Stay ad-free. Free tools stay free — upgrade only for more.",
+
+  "pay.cancel_title": "Manage subscription",
+  "pay.cancel_text": "Subscriptions are managed in the Lemon Squeezy customer portal.",
+  "pay.cancel_open": "Manage billing",
+  "pay.cancel_back": "Back",
+  "pay.preview_text": "Current plans — overview:",
+  "pay.preview_foot": "Cancel or change billing in the customer portal.",
+  "welcome.badge": "3 days free · Ad-free",
+  "welcome.title": "All tools. Zero ads.",
+  "welcome.text": "Start free for 3 days — no ads, no account. Then stay for the price of a coffee:",
+  "welcome.start": "Start free · 3 days",
+  "welcome.foot": "Checkout via Lemon Squeezy · cancel anytime in the portal.",
+
+
   "set.tutorial": "TUTORIAL: SIDE KEY → APP",
   "set.data_cleared": "Data cleared",
   "set.confirm_delete": "Really delete all saved data?",
@@ -3934,7 +5283,69 @@ var UI_DE = {
   "set.legal_notice": "Impressum",
   "set.privacy": "Datenschutz",
   "set.info": "INFO",
-  "set.info_body": "Shortcut — Codes (QR + Barcode) · Liquid Glass · größtenteils offline (außer Übersetzer, QR und Wechselkurse).",
+  "set.info_body": "Shortcut — Codes (QR + Barcode) · Liquid Glass · einige Funktionen brauchen Internet (Übersetzer, QR, Kurse, Fonts).",
+  "nav.mic": "Mikro",
+  "set.subscription": "ABO",
+  "set.sub_intro": "Kostenlos testen, danach Abo über Lemon Squeezy für vollen Zugriff.",
+  "set.sub_start": "Kostenlos testen · 3 Tage",
+  "set.sub_bmc": "Manage subscription",
+  "pay.need_lemon_urls": "Add your Lemon Squeezy checkout links in the LEMON config.",
+  "pay.after_checkout": "Finish checkout, then return and tap Unlock — or enter your license key.",
+  "set.sub_unlock": "Bereits unterstützt — freischalten",
+  "set.sub_manage": "Zugriff verwalten",
+  "set.sub_manage_hint": "Der Zugriff wird nur auf diesem Gerät gespeichert. App-Daten löschen setzt Test & Freischaltung zurück.",
+  "set.sub_show_paywall": "Freischalt-Fenster zeigen",
+  "set.sub_reset": "Freischaltung entfernen (dieses Gerät)",
+  "set.sub_status_premium": "Premium · voller Zugriff",
+  "set.sub_status_trial": "Testphase · noch {0} Tag(e)",
+  "set.sub_status_none": "Nicht gestartet",
+  "set.sub_status_locked": "Gesperrt · Unterstützung nötig",
+  "set.sub_detail_premium": "Danke für die Unterstützung von Shortcut Plus.",
+  "set.sub_detail_days": "Noch {0} Tag(e) auf diesem Gerät.",
+  "set.sub_detail_hours": "Noch {0} Stunde(n) auf diesem Gerät.",
+  "set.sub_detail_none": "Starte die 3-Tage-Testphase, um alle Tools zu nutzen.",
+  "set.sub_detail_locked": "Testphase vorbei · freischalten für werbefreien Zugang.",
+  "set.sub_plans": "Abo verwalten",
+  "set.sub_cancel": "Abo kündigen",
+  "set.sub_countdown": "Testphase endet in {0}",
+  "pay.badge": "Weiter werbefrei",
+  "pay.title": "Werbefrei weitermachen",
+  "pay.text": "Testphase vorbei. Wähle einen Plan — alle Tools bleiben, weiterhin 100 % werbefrei.",
+  "pay.monthly": "Monatlich",
+  "pay.yearly": "Jährlich",
+  "pay.lifetime": "Dauerhaft",
+  "pay.per_month": "/ Monat",
+  "pay.per_year": "/ Jahr",
+  "pay.once": " einmalig",
+  "pay.popular": "Beliebteste Wahl",
+  "pay.bmc_hint": "Sicheres Abo-Checkout (Lemon Squeezy) · werbefrei · kündigen im Kundenportal.",
+  "pay.need_lemon_urls": "Lemon-Squeezy-Checkout-Links in der LEMON-Config eintragen.",
+  "pay.after_checkout": "Checkout abschließen, dann hier freischalten — oder Lizenzschlüssel eingeben.",
+  "pay.continue": "Plan wählen",
+  "pay.open_bmc": "Continue to secure checkout",
+  "pay.unlock": "Bezahlt — jetzt freischalten",
+  "pay.pick": "Bitte einen Plan wählen",
+  "pay.thanks": "Freigeschaltet — danke!",
+  "pay.note_free": "Rechner · Zeit · Zufall — immer gratis",
+  "pay.note_mini": "Ohne Barcode, Live-Übersetzung & Bildbearbeitung",
+  "pay.note_plus": "Every tool unlocked · ad-free",
+  "pay.need_plus": "Needs Basic or Lifetime",
+  "pay.note_prem": "Alles · Sensoren · Bild-Editor · Live",
+  "pay.note_prem_y": "Ca. 2 Monate geschenkt vs. Monat",
+  "pay.upgrade_tool": "Dieses Tool braucht Mini oder Premium",
+  "pay.text": "Werbefrei bleiben. Gratis-Tools bleiben frei — Upgrade nur für mehr.",
+
+  "pay.cancel_title": "Abo verwalten",
+  "pay.cancel_text": "Abos werden im Lemon-Squeezy-Kundenportal verwaltet.",
+  "pay.cancel_open": "Abo verwalten",
+  "pay.cancel_back": "Zurück",
+  "welcome.badge": "3 Tage gratis · Werbefrei",
+  "welcome.title": "Alle Tools. Null Werbung.",
+  "welcome.text": "3 Tage kostenlos — ohne Werbung, ohne Account. Danach bleibst du für den Preis eines Kaffees:",
+  "welcome.start": "Gratis starten · 3 Tage",
+  "welcome.foot": "Checkout über Lemon Squeezy · kündigen im Portal.",
+
+
   "set.tutorial": "TUTORIAL: SEITENTASTE → APP",
   "set.data_cleared": "Daten gelöscht",
   "set.confirm_delete": "Wirklich alle gespeicherten Daten löschen?",
@@ -4069,22 +5480,27 @@ var UI_DE = {
 
 var UI_FR = {"nav.home": "Page d'accueil", "nav.settings": "Paramètres", "nav.back": "Retour", "nav.app": "Application", "w.rechner": "Calculateur", "w.rechner.sub": "Calculatrice scientifique", "w.zeit": "Heure", "w.zeit.sub": "Chronomètre · Minuterie · Date", "w.uebersetzer": "Translate", "w.uebersetzer.sub": "Texte · Interprète en direct · Plus de 40 langues", "w.bilder": "Photo", "w.bilder.sub": "Filtres · Recadrer · Fond", "w.finanzen": "Finance", "w.finanzen.sub": "Pourcentage · Taxe · Fractionnement · Devise", "w.tools": "Codes", "w.tools.sub": "QR/Code-Barre", "w.zufall": "Aléatoire", "w.zufall.sub": "Roue · Pièce retournée", "w.dbmeter": "Capteurs", "w.dbmeter.sub": "Son · Niveau · Boussole", "set.title": "Paramètres", "set.appearance": "APPARENCE", "set.system": "Système", "set.dark": "Foncé", "set.light": "Legere", "set.sound": "SON ET HAPTIQUE", "set.on": "Le", "set.off": "Arrêt", "set.install": "INSTALLER", "set.install_btn": "Installer l’App", "set.language": "LANGUE", "set.preferred": "Langue préférée", "set.detect": "Détecter à partir du navigateur", "set.lang_hint": "Choisissez une langue — tous les textes de l'application seront mis à jour.", "set.data": "DONNÉES", "set.delete": "Supprimer toutes les données enregistrées", "set.legal": "ASPECTS JURIDIQUES", "set.legal_notice": "Mentions légales", "set.privacy": "Confidentialité", "set.info": "INFO", "set.info_body": "Raccourci — Codes (QR + code-barres) · Verre liquide · principalement hors ligne (sauf Traduction, QR et taux de change).", "set.tutorial": "TUTORIEL : → APPLICATION SIDE KEY", "set.data_cleared": "Données effacées.", "set.confirm_delete": "Vraiment supprimer toutes les données enregistrées ?", "set.lang_ready": "Langue : {0} · IU mise à jour", "set.lang_fail": "Impossible de détecter la langue", "set.lang_current": "Actuel : {0}. Traducteur : {1} → {2}.", "set.lang_none": "Aucune langue définie pour le moment. Choisissez-en un ci-dessous ou détectez-le à partir du navigateur.", "common.history": "Historique", "common.start": "Début", "common.stop": "Arrêter", "common.reset": "Réinitialiser", "common.resume": "Reprendre", "common.save": "Sauvegarder", "common.cancel": "Annuler", "common.delete": "Effacer", "common.edit": "editer", "common.copy": "Copier", "common.copied": "Copié", "common.copy_fail": "Échec de la copie", "common.download": "Télécharger&#10;", "common.from": "À partir de", "common.to": "A", "common.value": "Valeur", "common.options": "Options", "common.content": "Contenu", "common.result": "Résultat", "common.ready": "Terminé", "common.spin": "Rotation", "common.flip": "Retournement", "common.generate": "Générer une nouvelle clé", "common.length": "Long", "common.characters": "personnages", "common.minutes": "Procès-Verbal", "common.lap": "Lap", "common.laps": "Tours", "common.swap": "Swap", "common.convert": "Convertissez", "common.log": "Journal", "common.speak": "Speak", "common.dictate": "Dicter", "common.translation": "Traduction", "common.enter_text": "Entrer le texte", "common.enter_value": "Entrer une valeur...", "common.enter_link": "Saisir le texte du lien", "common.no_notes": "Aucune note.", "common.new_note": "Nouvelle note", "common.edit_note": "Modifier la note", "common.save_note": "Sauver note", "common.save_changes": "Enregistrer les modifications", "common.note_deleted": "Remarque supprimée", "common.please_enter": "Veuillez d'abord saisir quelque chose", "common.password_copied": "Mot de passe", "common.strength": "Dosage", "common.weak": "Faible", "common.medium": "Moyenne", "common.strong": "Fort", "common.very_strong": "Très fort", "common.bits": "bits", "common.pw_hint": "Sans caractères facilement confus (l, I, O, 0, 1).", "common.at_least_one": "Au moins un type de caractère requis", "tab.stopwatch": "Chronomètre", "tab.timer": "Minuteur", "tab.date": "Date", "tab.wheel": "Roue", "tab.coin": "Pièces", "tab.qr": "QR", "tab.barcode": "Code-barres", "tab.text": "Texte", "tab.live": "Direct", "tab.sound": "Son", "tab.level": "Niveau", "tab.calc": "Pour cent", "tab.split": "Diviser", "tab.fx": "Devise", "tab.len": "Long", "tab.mass": "Moléculaire", "tab.vol": "Volume", "tab.temp": "Temp", "tab.spd": "Vitesse", "tab.ruler": "Règle", "calc.deg": "DEG", "calc.rad": "RAD", "zeit.date_range": "Plage de dates", "zeit.weeks": "Semaines", "zeit.calendar": "Calendrier", "zeit.weekday": "Jour de la semaine du « À »", "zeit.day": "jour", "zeit.days": "jours", "zeit.to_before": "« À » est avant « De ».", "ruler.hint": "Aligner le bord avec le bord de l'écran · échelle en cm", "coin.heads": "Face", "coin.tails": "Résidus", "wheel.spin": "Tourne !", "wheel.placeholder": "par exemple : Oui, Non, Peut-être", "db.sound_level": "Niveau sonore", "db.peak": "Crête", "db.hint_start": "Niveau relatif (SPL non calibré). Démarrez et autorisez l'accès au microphone.", "db.quiet": "Silence / silence", "db.soft": "Discours doux/salle calme", "db.normal": "Conversation normale", "db.loud": "Fort / musique à proximité", "db.very_loud": "Très fort – protégez votre audition", "db.mic_denied": "Autorisation du microphone refusée", "db.mic_unsupported": "Microphone non pris en charge", "db.nothing_log": "Rien à enregistrer", "level.title": "Niveau à bulle", "level.tap": "Appuyez sur Démarrer et autorisez l'accès au mouvement", "level.hold": "Niveau · maintenir stable", "level.almost": "Presque à niveau", "level.left": "Incliner à gauche", "level.right": "Incliner à droite", "level.stopped": "Stoppé", "level.denied": "Autorisation de motion refusée", "level.failed": "Échec de l'autorisation de", "level.unsupported": "Capteur d'orientation non pris en charge", "level.not_supported": "L'application n'est pas supportée par ce dispositif", "level.hint": "Tenez le téléphone à plat ou à la verticale. Vert à ±1,5 ° près.", "level.pitch": "Pitch (β)", "level.roll": "Roulis (γ)", "level.move": "Déplacez le téléphone au niveau...", "trans.source": "Langue originelle", "trans.target": "Langue cible", "trans.person_a": "Personne A", "trans.person_b": "Personne B", "qr.text_or_link": "Texte ou lien", "fin.percent": "Pour cent", "fin.tax": "Fiscalité", "fin.split_bill": "Facture fractionnée", "fin.currency": "Devise", "unit.align": "Aligner le bord avec le bord de l'écran · échelle en cm"};
 var UI_ES = {"nav.home": "Inicio", "nav.settings": "Ajustes", "nav.back": "Atrás", "nav.app": "Aplicación", "w.rechner": "Calculadora", "w.rechner.sub": "Calculadora científica", "w.zeit": "Hora", "w.zeit.sub": "Cronómetro · Temporizador · Fecha", "w.uebersetzer": "Traducir", "w.uebersetzer.sub": "Texto · Intérprete en vivo · Más de 40 idiomas", "w.bilder": "Image Edit", "w.bilder.sub": "Filters · Crop · Background", "w.finanzen": "Finanzas", "w.finanzen.sub": "Porcentaje · Impuesto · Dividir · Moneda", "w.tools": "Códigos", "w.tools.sub": "QR · Código de barras", "w.zufall": "Aleatorio", "w.zufall.sub": "Rueda · Lanzamiento de monedas", "w.dbmeter": "medidor de dB", "w.dbmeter.sub": "Nivel de sonido · Nivel de burbuja", "set.title": "Ajustes", "set.appearance": "APARI ENCIA", "set.system": "Sistema", "set.dark": "Oscuro", "set.light": "Claro", "set.sound": "SONIDO Y HÁPTICA", "set.on": "En/Sobre", "set.off": "Apagado", "set.install": "INSTALAR", "set.install_btn": "Instalación de la aplicación", "set.language": "IDIOMA", "set.preferred": "Idioma preferido", "set.detect": "Detectar desde el navegador", "set.lang_hint": "Elija un idioma: todos los textos de la aplicación se actualizarán.", "set.data": "DATOS", "set.delete": "Eliminar todos los datos guardados", "set.legal": "URIDICA", "set.legal_notice": "Información legal", "set.privacy": "Privacidad", "set.info": "INFO", "set.info_body": "Atajo — Códigos (QR + Código de barras) · Vidrio líquido · En su mayoría sin conexión (excepto Traducir, QR y tipos de cambio).", "set.tutorial": "TUTORIAL: → APLICACIÓN DE TECLAS LATERALES", "set.data_cleared": "Datos de galería borrados", "set.confirm_delete": "¿Realmente eliminar todos los datos guardados?", "set.lang_ready": "Idioma: {0} · UI actualizada", "set.lang_fail": "No se ha podido detectar el idioma", "set.lang_current": "Actual: {0}. Traductor: {1} → {2}.", "set.lang_none": "Aún no se ha establecido ningún idioma. Elija uno a continuación o detecte desde el navegador.", "common.history": "Historia", "common.start": "Comienzo", "common.stop": "Parada", "common.reset": "Restablecimiento", "common.resume": "Reanudar", "common.save": "Guardar", "common.cancel": "Cancelar", "common.delete": "Eliminar", "common.edit": "Editar", "common.copy": "Copy", "common.copied": "Copiado", "common.copy_fail": "Error al Copiar", "common.download": "Descargar", "common.from": "Desde", "common.to": "Hasta", "common.value": "Valor", "common.options": "Opciones", "common.content": "Contenido", "common.result": "Resultado", "common.ready": "Listo", "common.spin": "Girar", "common.flip": "Voltear", "common.generate": "Generar nueva", "common.length": "Longitud", "common.characters": "caracteres", "common.minutes": "Minutos", "common.lap": "Vuelta", "common.laps": "Vueltas", "common.swap": "Intercambiar", "common.convert": "Convertir", "common.log": "Log", "common.speak": "Habla", "common.dictate": "Dictar", "common.translation": "Translation", "common.enter_text": "Introducir texto", "common.enter_value": "Introduzca el valor…", "common.enter_link": "Introducir Texto del Enlace", "common.no_notes": "Sin notas.", "common.new_note": "Nueva nota", "common.edit_note": "Editar nota", "common.save_note": "Guardar nota", "common.save_changes": "Guardar cambios", "common.note_deleted": "Nota eliminada.", "common.please_enter": "Por favor, introduzca algo.", "common.password_copied": "Contraseña copiada", "common.strength": "Resistencia", "common.weak": "Débil", "common.medium": "Medio", "common.strong": "Intensa", "common.very_strong": "Muy sólido", "common.bits": "bits", "common.pw_hint": "Sin caracteres fácilmente confundibles (l, I, O, 0, 1).", "common.at_least_one": "Se requiere al menos un tipo de carácter", "tab.stopwatch": "Cronómetro", "tab.timer": "Timer", "tab.date": "Fecha", "tab.wheel": "Rueda", "tab.coin": "Coin", "tab.qr": "QR", "tab.barcode": "Código de Barras", "tab.text": "Texto", "tab.live": "En directo", "tab.sound": "Sonido", "tab.level": "Nivel", "tab.calc": "Porcentaje", "tab.split": "Split", "tab.fx": "Moneda", "tab.len": "Longitud", "tab.mass": "Masa", "tab.vol": "Volumen", "tab.temp": "Temp.", "tab.spd": "Speed", "tab.ruler": "Regla", "calc.deg": "DEG", "calc.rad": "dosis de radiación absorbida", "zeit.date_range": "Intervalo de fechas", "zeit.weeks": "Semanas", "zeit.calendar": "Calendario", "zeit.weekday": "Día laborable de \"Para\"", "zeit.day": "día", "zeit.days": "días", "zeit.to_before": "\"Para\" es antes de \"De\".", "ruler.hint": "Alinee el borde con el borde de la pantalla · escale en cm", "coin.heads": "Culatas", "coin.tails": "Cruz", "wheel.spin": "España", "wheel.placeholder": "por ejemplo, Sí, No, Tal vez", "db.sound_level": "Sonoridad", "db.peak": "Pico", "db.hint_start": "Nivel relativo (SPL no calibrado). Inicie y permita el acceso al micrófono.", "db.quiet": "Silencio / silencio", "db.soft": "Habla suave/sala tranquila", "db.normal": "Conversación normal", "db.loud": "Fuerte / música cerca", "db.very_loud": "Muy alto: proteja su audición", "db.mic_denied": "Permiso de micrófono denegado", "db.mic_unsupported": "Micrófono no compatible", "db.nothing_log": "No hay nada que registrar", "level.title": "Nivel de burbuja", "level.tap": "Toque Iniciar y permita el acceso de movimiento", "level.hold": "Nivel · mantener estable", "level.almost": "Plana casi a nivel", "level.left": "Inclinar hacia la izquierda", "level.right": "Inclinar hacia la derecha", "level.stopped": "Stopped", "level.denied": "Permiso de movimiento denegado", "level.failed": "Error en el permiso de movimiento", "level.unsupported": "Sensor de orientación no compatible", "level.not_supported": "La aplicación no es compatible con este dispositivo", "level.hint": "Sostenga el teléfono plano o en posición vertical. Verde cuando está dentro de ±1,5°.", "level.pitch": "Paso (β)", "level.roll": "Rollo (γ)", "level.move": "Coloca el teléfono al nivel de los ojos", "trans.source": "Idioma de origen", "trans.target": "Idioma de destino", "trans.person_a": "Persona A", "trans.person_b": "Persona B", "qr.text_or_link": "Texto o enlace", "fin.percent": "Porcentaje", "fin.tax": "Impuestos", "fin.split_bill": "Dividir factura", "fin.currency": "Moneda", "unit.align": "Alinee el borde con el borde de la pantalla · escale en cm"};
-var UI_IT = {"nav.home": "Homepage", "nav.settings": "Impostazioni", "nav.back": "Indietro", "nav.app": "App", "w.rechner": "Calcolatrice", "w.rechner.sub": "Calcolatrice scientifica", "w.zeit": "Tempo", "w.zeit.sub": "Cronometro · Timer · Data", "w.uebersetzer": "Traduci", "w.uebersetzer.sub": "Testo · Interprete dal vivo · Oltre 40 lingue", "w.bilder": "Image Edit", "w.bilder.sub": "Filters · Crop · Background", "w.finanzen": "Addetto al settore finanziario", "w.finanzen.sub": "Percentuale · Imposta · Suddivisione · Valuta", "w.tools": "Codici", "w.tools.sub": "QR · Codice a barre", "w.zufall": "Casuale", "w.zufall.sub": "Ruota · Flip moneta", "w.dbmeter": "misuratore dB", "w.dbmeter.sub": "Livello sonoro · Livello alcolico", "set.title": "Impostazioni", "set.appearance": "ASPETTO", "set.system": "Sistema", "set.dark": "Scuro", "set.light": "Di luce.", "set.sound": "SOUND & APTICS", "set.on": "Attivato", "set.off": "Disattivato", "set.install": "INSTALLARE", "set.install_btn": "Installare l'app", "set.language": "LINGUA", "set.preferred": "Lingua preferita", "set.detect": "Rileva dal browser", "set.lang_hint": "Scegli una lingua: tutti i testi dell'app verranno aggiornati.", "set.data": "DATI", "set.delete": "Cancellare i dati salvati?", "set.legal": "INFORMAZIONI LEGALI", "set.legal_notice": "Avvertenze legali", "set.privacy": "Privacy", "set.info": "INFORMAZIONI", "set.info_body": "Scorciatoia — Codici (QR + codice a barre) · Vetro liquido · principalmente offline (tranne Traduci, QR e tassi di cambio).", "set.tutorial": "TUTORIAL: → APP SIDE KEY", "set.data_cleared": "Cancellazione dei dati del carrello", "set.confirm_delete": "Eliminare davvero tutti i dati salvati?", "set.lang_ready": "Lingua: {0} · UI aggiornata", "set.lang_fail": "Impossibile rilevare la lingua", "set.lang_current": "Corrente: {0}. Traduttore: {1} → {2}.", "set.lang_none": "Nessuna lingua ancora impostata. Scegline uno qui sotto o rilevalo dal browser.", "common.history": "Storia", "common.start": "Start", "common.stop": "Stop", "common.reset": "Reset", "common.resume": "Riprendi", "common.save": "Salva", "common.cancel": "Annulla", "common.delete": "Elimina", "common.edit": "Modificare", "common.copy": "Copia", "common.copied": "Copiato", "common.copy_fail": "Errore di copia dei file", "common.download": "Download", "common.from": "Da", "common.to": "A", "common.value": "Valore", "common.options": "Opzioni", "common.content": "Contenuto", "common.result": "Risultato", "common.ready": "Pronto", "common.spin": "Rotazione", "common.flip": "Flip", "common.generate": "Genera nuovo", "common.length": "Lung.", "common.characters": "caratteri", "common.minutes": "Minuti", "common.lap": "Giro", "common.laps": "Giri", "common.swap": "Scambia", "common.convert": "Converti", "common.log": "Storico", "common.speak": "Parlate.", "common.dictate": "Dettatura", "common.translation": "Translation", "common.enter_text": "Inserire il testo", "common.enter_value": "Immettere il valore…", "common.enter_link": "Inserisci link o testo...", "common.no_notes": "Nessuna annotazione.", "common.new_note": "Nuova Nota", "common.edit_note": "Modifica nota", "common.save_note": "Salva la nota", "common.save_changes": "Salva le modifiche", "common.note_deleted": "Nota eliminata", "common.please_enter": "Inserisci prima qualcosa", "common.password_copied": "Password copiata", "common.strength": "Via di somministrazione ", "common.weak": "Debole", "common.medium": "Medio", "common.strong": "Forte", "common.very_strong": "Molto forte", "common.bits": "chiocciole", "common.pw_hint": "Senza caratteri facilmente confondibili (l, I, O, 0, 1).", "common.at_least_one": "È richiesto almeno un tipo di carattere", "tab.stopwatch": "Cronometro", "tab.timer": "Timer", "tab.date": "Data", "tab.wheel": "Gruppo", "tab.coin": "Facendo", "tab.qr": "QR", "tab.barcode": "Codice a barre", "tab.text": "Text", "tab.live": "Live", "tab.sound": "Suono", "tab.level": "Livello", "tab.calc": "Percentuale", "tab.split": "Spacca", "tab.fx": "Valuta", "tab.len": "Lung.", "tab.mass": "Mass", "tab.vol": "Volume", "tab.temp": "Temp.", "tab.spd": "Velocità", "tab.ruler": "Righello", "calc.deg": "Deg", "calc.rad": "RAD", "zeit.date_range": "Intervallo date", "zeit.weeks": "Settimane", "zeit.calendar": "Calendario", "zeit.weekday": "Giorno feriale di \"A\"", "zeit.day": "giornata.", "zeit.days": "giorni", "zeit.to_before": "\"A\" è prima di \"Da\".", "ruler.hint": "Align the edge with the screen edge · scale in cm", "coin.heads": "Testate", "coin.tails": "Code", "wheel.spin": "Gira!", "wheel.placeholder": "e.g. Yes, No, Maybe", "db.sound_level": "Sound level", "db.peak": "Peak", "db.hint_start": "Relative level (not calibrated SPL). Start and allow microphone access.", "db.quiet": "Quiet / silence", "db.soft": "Discorso morbido/stanza silenziosa", "db.normal": "Normal conversation", "db.loud": "Loud / music nearby", "db.very_loud": "Very loud – protect your hearing", "db.mic_denied": "Microphone permission denied", "db.mic_unsupported": "Microphone not supported", "db.nothing_log": "Nothing to log", "level.title": "Spirit level", "level.tap": "Tap Start and allow motion access", "level.hold": "Level · hold steady", "level.almost": "Almost level", "level.left": "Tilt left", "level.right": "Tilt right", "level.stopped": "Stopped", "level.denied": "Motion permission denied", "level.failed": "Motion permission failed", "level.unsupported": "Orientation sensor not supported", "level.not_supported": "Not supported on this device", "level.hint": "Hold the phone flat or upright. Green when within ±1.5°.", "level.pitch": "Pitch (β)", "level.roll": "Roll (γ)", "level.move": "Move phone to level…", "trans.source": "Source language", "trans.target": "Target language", "trans.person_a": "Person A", "trans.person_b": "Person B", "qr.text_or_link": "Text or link", "fin.percent": "Percent", "fin.tax": "Tax", "fin.split_bill": "Split bill", "fin.currency": "Currency", "unit.align": "Align the edge with the screen edge · scale in cm"};
-var UI_PL = {"nav.home": "Home", "nav.settings": "Settings", "nav.back": "Back", "nav.app": "App", "w.rechner": "Calculator", "w.rechner.sub": "Scientific calculator", "w.zeit": "Time", "w.zeit.sub": "Stopwatch · Timer · Date", "w.uebersetzer": "Translate", "w.uebersetzer.sub": "Text · Live interpreter · 40+ languages", "w.bilder": "Image Edit", "w.bilder.sub": "Filters · Crop · Background", "w.finanzen": "Finance", "w.finanzen.sub": "Percent · Tax · Split · Currency", "w.tools": "Codes", "w.tools.sub": "QR · Barcode", "w.zufall": "Random", "w.zufall.sub": "Wheel · Coin flip", "w.dbmeter": "dB Meter", "w.dbmeter.sub": "Sound level · Spirit level", "set.title": "Settings", "set.appearance": "APPEARANCE", "set.system": "System", "set.dark": "Dark", "set.light": "Light", "set.sound": "SOUND & HAPTICS", "set.on": "On", "set.off": "Off", "set.install": "INSTALL", "set.install_btn": "Install app", "set.language": "LANGUAGE", "set.preferred": "Preferred language", "set.detect": "Detect from browser", "set.lang_hint": "Choose a language — all app texts will update.", "set.data": "DATA", "set.delete": "Delete all saved data", "set.legal": "LEGAL", "set.legal_notice": "Legal notice", "set.privacy": "Privacy", "set.info": "INFO", "set.info_body": "Shortcut — Codes (QR + Barcode) · Liquid Glass · mostly offline (except Translate, QR, and exchange rates).", "set.tutorial": "TUTORIAL: SIDE KEY → APP", "set.data_cleared": "Data cleared", "set.confirm_delete": "Really delete all saved data?", "set.lang_ready": "Language: {0} · UI updated", "set.lang_fail": "Could not detect language", "set.lang_current": "Current: {0}. Translator: {1} → {2}.", "set.lang_none": "No language set yet. Choose one below or detect from browser.", "common.history": "History", "common.start": "Start", "common.stop": "Stop", "common.reset": "Reset", "common.resume": "Resume", "common.save": "Save", "common.cancel": "Cancel", "common.delete": "Delete", "common.edit": "Edit", "common.copy": "Copy", "common.copied": "Copied", "common.copy_fail": "Copy failed", "common.download": "Download", "common.from": "From", "common.to": "To", "common.value": "Value", "common.options": "Options", "common.content": "Content", "common.result": "Result", "common.ready": "Ready", "common.spin": "Spin", "common.flip": "Flip", "common.generate": "Generate new", "common.length": "Length", "common.characters": "characters", "common.minutes": "Minutes", "common.lap": "Lap", "common.laps": "Laps", "common.swap": "Swap", "common.convert": "Convert", "common.log": "Log", "common.speak": "Speak", "common.dictate": "Dictate", "common.translation": "Translation", "common.enter_text": "Enter text", "common.enter_value": "Enter value…", "common.enter_link": "Enter link or text…", "common.no_notes": "No notes.", "common.new_note": "New note", "common.edit_note": "Edit note", "common.save_note": "Save note", "common.save_changes": "Save changes", "common.note_deleted": "Note deleted", "common.please_enter": "Please enter something first", "common.password_copied": "Password copied", "common.strength": "Strength", "common.weak": "Weak", "common.medium": "Medium", "common.strong": "Strong", "common.very_strong": "Very strong", "common.bits": "bits", "common.pw_hint": "Without easily confused characters (l, I, O, 0, 1).", "common.at_least_one": "At least one character type required", "tab.stopwatch": "Stopwatch", "tab.timer": "Timer", "tab.date": "Date", "tab.wheel": "Wheel", "tab.coin": "Coin", "tab.qr": "QR", "tab.barcode": "Barcode", "tab.text": "Text", "tab.live": "Live", "tab.sound": "Sound", "tab.level": "Level", "tab.calc": "Percent", "tab.split": "Split", "tab.fx": "Currency", "tab.len": "Length", "tab.mass": "Mass", "tab.vol": "Volume", "tab.temp": "Temp", "tab.spd": "Speed", "tab.ruler": "Ruler", "calc.deg": "DEG", "calc.rad": "RAD", "zeit.date_range": "Date range", "zeit.weeks": "Weeks", "zeit.calendar": "Calendar", "zeit.weekday": "Weekday of “To”", "zeit.day": "day", "zeit.days": "days", "zeit.to_before": "“To” is before “From”.", "ruler.hint": "Align the edge with the screen edge · scale in cm", "coin.heads": "Heads", "coin.tails": "Tails", "wheel.spin": "Spin!", "wheel.placeholder": "e.g. Yes, No, Maybe", "db.sound_level": "Sound level", "db.peak": "Peak", "db.hint_start": "Relative level (not calibrated SPL). Start and allow microphone access.", "db.quiet": "Quiet / silence", "db.soft": "Soft speech / quiet room", "db.normal": "Normal conversation", "db.loud": "Loud / music nearby", "db.very_loud": "Very loud – protect your hearing", "db.mic_denied": "Microphone permission denied", "db.mic_unsupported": "Microphone not supported", "db.nothing_log": "Nothing to log", "level.title": "Spirit level", "level.tap": "Tap Start and allow motion access", "level.hold": "Level · hold steady", "level.almost": "Almost level", "level.left": "Tilt left", "level.right": "Tilt right", "level.stopped": "Stopped", "level.denied": "Motion permission denied", "level.failed": "Motion permission failed", "level.unsupported": "Orientation sensor not supported", "level.not_supported": "Not supported on this device", "level.hint": "Hold the phone flat or upright. Green when within ±1.5°.", "level.pitch": "Pitch (β)", "level.roll": "Roll (γ)", "level.move": "Move phone to level…", "trans.source": "Source language", "trans.target": "Target language", "trans.person_a": "Person A", "trans.person_b": "Person B", "qr.text_or_link": "Text or link", "fin.percent": "Percent", "fin.tax": "Tax", "fin.split_bill": "Split bill", "fin.currency": "Currency", "unit.align": "Align the edge with the screen edge · scale in cm"};
-var UI_NL = {"nav.home": "Home", "nav.settings": "Settings", "nav.back": "Back", "nav.app": "App", "w.rechner": "Calculator", "w.rechner.sub": "Scientific calculator", "w.zeit": "Time", "w.zeit.sub": "Stopwatch · Timer · Date", "w.uebersetzer": "Translate", "w.uebersetzer.sub": "Text · Live interpreter · 40+ languages", "w.bilder": "Image Edit", "w.bilder.sub": "Filters · Crop · Background", "w.finanzen": "Finance", "w.finanzen.sub": "Percent · Tax · Split · Currency", "w.tools": "Codes", "w.tools.sub": "QR · Barcode", "w.zufall": "Random", "w.zufall.sub": "Wheel · Coin flip", "w.dbmeter": "dB Meter", "w.dbmeter.sub": "Sound level · Spirit level", "set.title": "Settings", "set.appearance": "APPEARANCE", "set.system": "System", "set.dark": "Dark", "set.light": "Light", "set.sound": "SOUND & HAPTICS", "set.on": "On", "set.off": "Off", "set.install": "INSTALL", "set.install_btn": "Install app", "set.language": "LANGUAGE", "set.preferred": "Preferred language", "set.detect": "Detect from browser", "set.lang_hint": "Choose a language — all app texts will update.", "set.data": "DATA", "set.delete": "Delete all saved data", "set.legal": "LEGAL", "set.legal_notice": "Legal notice", "set.privacy": "Privacy", "set.info": "INFO", "set.info_body": "Shortcut — Codes (QR + Barcode) · Liquid Glass · mostly offline (except Translate, QR, and exchange rates).", "set.tutorial": "TUTORIAL: SIDE KEY → APP", "set.data_cleared": "Data cleared", "set.confirm_delete": "Really delete all saved data?", "set.lang_ready": "Language: {0} · UI updated", "set.lang_fail": "Could not detect language", "set.lang_current": "Current: {0}. Translator: {1} → {2}.", "set.lang_none": "No language set yet. Choose one below or detect from browser.", "common.history": "History", "common.start": "Start", "common.stop": "Stop", "common.reset": "Reset", "common.resume": "Resume", "common.save": "Save", "common.cancel": "Cancel", "common.delete": "Delete", "common.edit": "Edit", "common.copy": "Copy", "common.copied": "Copied", "common.copy_fail": "Copy failed", "common.download": "Download", "common.from": "From", "common.to": "To", "common.value": "Value", "common.options": "Options", "common.content": "Content", "common.result": "Result", "common.ready": "Ready", "common.spin": "Spin", "common.flip": "Flip", "common.generate": "Generate new", "common.length": "Length", "common.characters": "characters", "common.minutes": "Minutes", "common.lap": "Lap", "common.laps": "Laps", "common.swap": "Swap", "common.convert": "Convert", "common.log": "Log", "common.speak": "Speak", "common.dictate": "Dictate", "common.translation": "Translation", "common.enter_text": "Enter text", "common.enter_value": "Enter value…", "common.enter_link": "Enter link or text…", "common.no_notes": "No notes.", "common.new_note": "New note", "common.edit_note": "Edit note", "common.save_note": "Save note", "common.save_changes": "Save changes", "common.note_deleted": "Note deleted", "common.please_enter": "Please enter something first", "common.password_copied": "Password copied", "common.strength": "Strength", "common.weak": "Weak", "common.medium": "Medium", "common.strong": "Strong", "common.very_strong": "Very strong", "common.bits": "bits", "common.pw_hint": "Without easily confused characters (l, I, O, 0, 1).", "common.at_least_one": "At least one character type required", "tab.stopwatch": "Stopwatch", "tab.timer": "Timer", "tab.date": "Date", "tab.wheel": "Wheel", "tab.coin": "Coin", "tab.qr": "QR", "tab.barcode": "Barcode", "tab.text": "Text", "tab.live": "Live", "tab.sound": "Sound", "tab.level": "Level", "tab.calc": "Percent", "tab.split": "Split", "tab.fx": "Currency", "tab.len": "Length", "tab.mass": "Mass", "tab.vol": "Volume", "tab.temp": "Temp", "tab.spd": "Speed", "tab.ruler": "Ruler", "calc.deg": "DEG", "calc.rad": "RAD", "zeit.date_range": "Date range", "zeit.weeks": "Weeks", "zeit.calendar": "Calendar", "zeit.weekday": "Weekday of “To”", "zeit.day": "day", "zeit.days": "days", "zeit.to_before": "“To” is before “From”.", "ruler.hint": "Align the edge with the screen edge · scale in cm", "coin.heads": "Heads", "coin.tails": "Tails", "wheel.spin": "Spin!", "wheel.placeholder": "e.g. Yes, No, Maybe", "db.sound_level": "Sound level", "db.peak": "Peak", "db.hint_start": "Relative level (not calibrated SPL). Start and allow microphone access.", "db.quiet": "Quiet / silence", "db.soft": "Soft speech / quiet room", "db.normal": "Normal conversation", "db.loud": "Loud / music nearby", "db.very_loud": "Very loud – protect your hearing", "db.mic_denied": "Microphone permission denied", "db.mic_unsupported": "Microphone not supported", "db.nothing_log": "Nothing to log", "level.title": "Spirit level", "level.tap": "Tap Start and allow motion access", "level.hold": "Level · hold steady", "level.almost": "Almost level", "level.left": "Tilt left", "level.right": "Tilt right", "level.stopped": "Stopped", "level.denied": "Motion permission denied", "level.failed": "Motion permission failed", "level.unsupported": "Orientation sensor not supported", "level.not_supported": "Not supported on this device", "level.hint": "Hold the phone flat or upright. Green when within ±1.5°.", "level.pitch": "Pitch (β)", "level.roll": "Roll (γ)", "level.move": "Move phone to level…", "trans.source": "Source language", "trans.target": "Target language", "trans.person_a": "Person A", "trans.person_b": "Person B", "qr.text_or_link": "Text or link", "fin.percent": "Percent", "fin.tax": "Tax", "fin.split_bill": "Split bill", "fin.currency": "Currency", "unit.align": "Align the edge with the screen edge · scale in cm"};
-var UI_PT = {"nav.home": "Home", "nav.settings": "Settings", "nav.back": "Back", "nav.app": "App", "w.rechner": "Calculator", "w.rechner.sub": "Scientific calculator", "w.zeit": "Time", "w.zeit.sub": "Stopwatch · Timer · Date", "w.uebersetzer": "Translate", "w.uebersetzer.sub": "Text · Live interpreter · 40+ languages", "w.bilder": "Image Edit", "w.bilder.sub": "Filters · Crop · Background", "w.finanzen": "Finance", "w.finanzen.sub": "Percent · Tax · Split · Currency", "w.tools": "Codes", "w.tools.sub": "QR · Barcode", "w.zufall": "Random", "w.zufall.sub": "Wheel · Coin flip", "w.dbmeter": "dB Meter", "w.dbmeter.sub": "Sound level · Spirit level", "set.title": "Settings", "set.appearance": "APPEARANCE", "set.system": "System", "set.dark": "Dark", "set.light": "Light", "set.sound": "SOUND & HAPTICS", "set.on": "On", "set.off": "Off", "set.install": "INSTALL", "set.install_btn": "Install app", "set.language": "LANGUAGE", "set.preferred": "Preferred language", "set.detect": "Detect from browser", "set.lang_hint": "Choose a language — all app texts will update.", "set.data": "DATA", "set.delete": "Delete all saved data", "set.legal": "LEGAL", "set.legal_notice": "Legal notice", "set.privacy": "Privacy", "set.info": "INFO", "set.info_body": "Shortcut — Codes (QR + Barcode) · Liquid Glass · mostly offline (except Translate, QR, and exchange rates).", "set.tutorial": "TUTORIAL: SIDE KEY → APP", "set.data_cleared": "Data cleared", "set.confirm_delete": "Really delete all saved data?", "set.lang_ready": "Language: {0} · UI updated", "set.lang_fail": "Could not detect language", "set.lang_current": "Current: {0}. Translator: {1} → {2}.", "set.lang_none": "No language set yet. Choose one below or detect from browser.", "common.history": "History", "common.start": "Start", "common.stop": "Stop", "common.reset": "Reset", "common.resume": "Resume", "common.save": "Save", "common.cancel": "Cancel", "common.delete": "Delete", "common.edit": "Edit", "common.copy": "Copy", "common.copied": "Copied", "common.copy_fail": "Copy failed", "common.download": "Download", "common.from": "From", "common.to": "To", "common.value": "Value", "common.options": "Options", "common.content": "Content", "common.result": "Result", "common.ready": "Ready", "common.spin": "Spin", "common.flip": "Flip", "common.generate": "Generate new", "common.length": "Length", "common.characters": "characters", "common.minutes": "Minutes", "common.lap": "Lap", "common.laps": "Laps", "common.swap": "Swap", "common.convert": "Convert", "common.log": "Log", "common.speak": "Speak", "common.dictate": "Dictate", "common.translation": "Translation", "common.enter_text": "Enter text", "common.enter_value": "Enter value…", "common.enter_link": "Enter link or text…", "common.no_notes": "No notes.", "common.new_note": "New note", "common.edit_note": "Edit note", "common.save_note": "Save note", "common.save_changes": "Save changes", "common.note_deleted": "Note deleted", "common.please_enter": "Please enter something first", "common.password_copied": "Password copied", "common.strength": "Strength", "common.weak": "Weak", "common.medium": "Medium", "common.strong": "Strong", "common.very_strong": "Very strong", "common.bits": "bits", "common.pw_hint": "Without easily confused characters (l, I, O, 0, 1).", "common.at_least_one": "At least one character type required", "tab.stopwatch": "Stopwatch", "tab.timer": "Timer", "tab.date": "Date", "tab.wheel": "Wheel", "tab.coin": "Coin", "tab.qr": "QR", "tab.barcode": "Barcode", "tab.text": "Text", "tab.live": "Live", "tab.sound": "Sound", "tab.level": "Level", "tab.calc": "Percent", "tab.split": "Split", "tab.fx": "Currency", "tab.len": "Length", "tab.mass": "Mass", "tab.vol": "Volume", "tab.temp": "Temp", "tab.spd": "Speed", "tab.ruler": "Ruler", "calc.deg": "DEG", "calc.rad": "RAD", "zeit.date_range": "Date range", "zeit.weeks": "Weeks", "zeit.calendar": "Calendar", "zeit.weekday": "Weekday of “To”", "zeit.day": "day", "zeit.days": "days", "zeit.to_before": "“To” is before “From”.", "ruler.hint": "Align the edge with the screen edge · scale in cm", "coin.heads": "Heads", "coin.tails": "Tails", "wheel.spin": "Spin!", "wheel.placeholder": "e.g. Yes, No, Maybe", "db.sound_level": "Sound level", "db.peak": "Peak", "db.hint_start": "Relative level (not calibrated SPL). Start and allow microphone access.", "db.quiet": "Quiet / silence", "db.soft": "Soft speech / quiet room", "db.normal": "Normal conversation", "db.loud": "Loud / music nearby", "db.very_loud": "Very loud – protect your hearing", "db.mic_denied": "Microphone permission denied", "db.mic_unsupported": "Microphone not supported", "db.nothing_log": "Nothing to log", "level.title": "Spirit level", "level.tap": "Tap Start and allow motion access", "level.hold": "Level · hold steady", "level.almost": "Almost level", "level.left": "Tilt left", "level.right": "Tilt right", "level.stopped": "Stopped", "level.denied": "Motion permission denied", "level.failed": "Motion permission failed", "level.unsupported": "Orientation sensor not supported", "level.not_supported": "Not supported on this device", "level.hint": "Hold the phone flat or upright. Green when within ±1.5°.", "level.pitch": "Pitch (β)", "level.roll": "Roll (γ)", "level.move": "Move phone to level…", "trans.source": "Source language", "trans.target": "Target language", "trans.person_a": "Person A", "trans.person_b": "Person B", "qr.text_or_link": "Text or link", "fin.percent": "Percent", "fin.tax": "Tax", "fin.split_bill": "Split bill", "fin.currency": "Currency", "unit.align": "Align the edge with the screen edge · scale in cm"};
-var UI_TR = {"nav.home": "Home", "nav.settings": "Settings", "nav.back": "Back", "nav.app": "App", "w.rechner": "Calculator", "w.rechner.sub": "Scientific calculator", "w.zeit": "Time", "w.zeit.sub": "Stopwatch · Timer · Date", "w.uebersetzer": "Translate", "w.uebersetzer.sub": "Text · Live interpreter · 40+ languages", "w.bilder": "Image Edit", "w.bilder.sub": "Filters · Crop · Background", "w.finanzen": "Finance", "w.finanzen.sub": "Percent · Tax · Split · Currency", "w.tools": "Codes", "w.tools.sub": "QR · Barcode", "w.zufall": "Random", "w.zufall.sub": "Wheel · Coin flip", "w.dbmeter": "dB Meter", "w.dbmeter.sub": "Sound level · Spirit level", "set.title": "Settings", "set.appearance": "APPEARANCE", "set.system": "System", "set.dark": "Dark", "set.light": "Light", "set.sound": "SOUND & HAPTICS", "set.on": "On", "set.off": "Off", "set.install": "INSTALL", "set.install_btn": "Install app", "set.language": "LANGUAGE", "set.preferred": "Preferred language", "set.detect": "Detect from browser", "set.lang_hint": "Choose a language — all app texts will update.", "set.data": "DATA", "set.delete": "Delete all saved data", "set.legal": "LEGAL", "set.legal_notice": "Legal notice", "set.privacy": "Privacy", "set.info": "INFO", "set.info_body": "Shortcut — Codes (QR + Barcode) · Liquid Glass · mostly offline (except Translate, QR, and exchange rates).", "set.tutorial": "TUTORIAL: SIDE KEY → APP", "set.data_cleared": "Data cleared", "set.confirm_delete": "Really delete all saved data?", "set.lang_ready": "Language: {0} · UI updated", "set.lang_fail": "Could not detect language", "set.lang_current": "Current: {0}. Translator: {1} → {2}.", "set.lang_none": "No language set yet. Choose one below or detect from browser.", "common.history": "History", "common.start": "Start", "common.stop": "Stop", "common.reset": "Reset", "common.resume": "Resume", "common.save": "Save", "common.cancel": "Cancel", "common.delete": "Delete", "common.edit": "Edit", "common.copy": "Copy", "common.copied": "Copied", "common.copy_fail": "Copy failed", "common.download": "Download", "common.from": "From", "common.to": "To", "common.value": "Value", "common.options": "Options", "common.content": "Content", "common.result": "Result", "common.ready": "Ready", "common.spin": "Spin", "common.flip": "Flip", "common.generate": "Generate new", "common.length": "Length", "common.characters": "characters", "common.minutes": "Minutes", "common.lap": "Lap", "common.laps": "Laps", "common.swap": "Swap", "common.convert": "Convert", "common.log": "Log", "common.speak": "Speak", "common.dictate": "Dictate", "common.translation": "Translation", "common.enter_text": "Enter text", "common.enter_value": "Enter value…", "common.enter_link": "Enter link or text…", "common.no_notes": "No notes.", "common.new_note": "New note", "common.edit_note": "Edit note", "common.save_note": "Save note", "common.save_changes": "Save changes", "common.note_deleted": "Note deleted", "common.please_enter": "Please enter something first", "common.password_copied": "Password copied", "common.strength": "Strength", "common.weak": "Weak", "common.medium": "Medium", "common.strong": "Strong", "common.very_strong": "Very strong", "common.bits": "bits", "common.pw_hint": "Without easily confused characters (l, I, O, 0, 1).", "common.at_least_one": "At least one character type required", "tab.stopwatch": "Stopwatch", "tab.timer": "Timer", "tab.date": "Date", "tab.wheel": "Wheel", "tab.coin": "Coin", "tab.qr": "QR", "tab.barcode": "Barcode", "tab.text": "Text", "tab.live": "Live", "tab.sound": "Sound", "tab.level": "Level", "tab.calc": "Percent", "tab.split": "Split", "tab.fx": "Currency", "tab.len": "Length", "tab.mass": "Mass", "tab.vol": "Volume", "tab.temp": "Temp", "tab.spd": "Speed", "tab.ruler": "Ruler", "calc.deg": "DEG", "calc.rad": "RAD", "zeit.date_range": "Date range", "zeit.weeks": "Weeks", "zeit.calendar": "Calendar", "zeit.weekday": "Weekday of “To”", "zeit.day": "day", "zeit.days": "days", "zeit.to_before": "“To” is before “From”.", "ruler.hint": "Align the edge with the screen edge · scale in cm", "coin.heads": "Heads", "coin.tails": "Tails", "wheel.spin": "Spin!", "wheel.placeholder": "e.g. Yes, No, Maybe", "db.sound_level": "Sound level", "db.peak": "Peak", "db.hint_start": "Relative level (not calibrated SPL). Start and allow microphone access.", "db.quiet": "Quiet / silence", "db.soft": "Soft speech / quiet room", "db.normal": "Normal conversation", "db.loud": "Loud / music nearby", "db.very_loud": "Very loud – protect your hearing", "db.mic_denied": "Microphone permission denied", "db.mic_unsupported": "Microphone not supported", "db.nothing_log": "Nothing to log", "level.title": "Spirit level", "level.tap": "Tap Start and allow motion access", "level.hold": "Level · hold steady", "level.almost": "Almost level", "level.left": "Tilt left", "level.right": "Tilt right", "level.stopped": "Stopped", "level.denied": "Motion permission denied", "level.failed": "Motion permission failed", "level.unsupported": "Orientation sensor not supported", "level.not_supported": "Not supported on this device", "level.hint": "Hold the phone flat or upright. Green when within ±1.5°.", "level.pitch": "Pitch (β)", "level.roll": "Roll (γ)", "level.move": "Move phone to level…", "trans.source": "Source language", "trans.target": "Target language", "trans.person_a": "Person A", "trans.person_b": "Person B", "qr.text_or_link": "Text or link", "fin.percent": "Percent", "fin.tax": "Tax", "fin.split_bill": "Split bill", "fin.currency": "Currency", "unit.align": "Align the edge with the screen edge · scale in cm"};
-var UI_RU = {"nav.home": "Home", "nav.settings": "Settings", "nav.back": "Back", "nav.app": "App", "w.rechner": "Calculator", "w.rechner.sub": "Scientific calculator", "w.zeit": "Time", "w.zeit.sub": "Stopwatch · Timer · Date", "w.uebersetzer": "Translate", "w.uebersetzer.sub": "Text · Live interpreter · 40+ languages", "w.bilder": "Image Edit", "w.bilder.sub": "Filters · Crop · Background", "w.finanzen": "Finance", "w.finanzen.sub": "Percent · Tax · Split · Currency", "w.tools": "Codes", "w.tools.sub": "QR · Barcode", "w.zufall": "Random", "w.zufall.sub": "Wheel · Coin flip", "w.dbmeter": "dB Meter", "w.dbmeter.sub": "Sound level · Spirit level", "set.title": "Settings", "set.appearance": "APPEARANCE", "set.system": "System", "set.dark": "Dark", "set.light": "Light", "set.sound": "SOUND & HAPTICS", "set.on": "On", "set.off": "Off", "set.install": "INSTALL", "set.install_btn": "Install app", "set.language": "LANGUAGE", "set.preferred": "Preferred language", "set.detect": "Detect from browser", "set.lang_hint": "Choose a language — all app texts will update.", "set.data": "DATA", "set.delete": "Delete all saved data", "set.legal": "LEGAL", "set.legal_notice": "Legal notice", "set.privacy": "Privacy", "set.info": "INFO", "set.info_body": "Shortcut — Codes (QR + Barcode) · Liquid Glass · mostly offline (except Translate, QR, and exchange rates).", "set.tutorial": "TUTORIAL: SIDE KEY → APP", "set.data_cleared": "Data cleared", "set.confirm_delete": "Really delete all saved data?", "set.lang_ready": "Language: {0} · UI updated", "set.lang_fail": "Could not detect language", "set.lang_current": "Current: {0}. Translator: {1} → {2}.", "set.lang_none": "No language set yet. Choose one below or detect from browser.", "common.history": "History", "common.start": "Start", "common.stop": "Stop", "common.reset": "Reset", "common.resume": "Resume", "common.save": "Save", "common.cancel": "Cancel", "common.delete": "Delete", "common.edit": "Edit", "common.copy": "Copy", "common.copied": "Copied", "common.copy_fail": "Copy failed", "common.download": "Download", "common.from": "From", "common.to": "To", "common.value": "Value", "common.options": "Options", "common.content": "Content", "common.result": "Result", "common.ready": "Ready", "common.spin": "Spin", "common.flip": "Flip", "common.generate": "Generate new", "common.length": "Length", "common.characters": "characters", "common.minutes": "Minutes", "common.lap": "Lap", "common.laps": "Laps", "common.swap": "Swap", "common.convert": "Convert", "common.log": "Log", "common.speak": "Speak", "common.dictate": "Dictate", "common.translation": "Translation", "common.enter_text": "Enter text", "common.enter_value": "Enter value…", "common.enter_link": "Enter link or text…", "common.no_notes": "No notes.", "common.new_note": "New note", "common.edit_note": "Edit note", "common.save_note": "Save note", "common.save_changes": "Save changes", "common.note_deleted": "Note deleted", "common.please_enter": "Please enter something first", "common.password_copied": "Password copied", "common.strength": "Strength", "common.weak": "Weak", "common.medium": "Medium", "common.strong": "Strong", "common.very_strong": "Very strong", "common.bits": "bits", "common.pw_hint": "Without easily confused characters (l, I, O, 0, 1).", "common.at_least_one": "At least one character type required", "tab.stopwatch": "Stopwatch", "tab.timer": "Timer", "tab.date": "Date", "tab.wheel": "Wheel", "tab.coin": "Coin", "tab.qr": "QR", "tab.barcode": "Barcode", "tab.text": "Text", "tab.live": "Live", "tab.sound": "Sound", "tab.level": "Level", "tab.calc": "Percent", "tab.split": "Split", "tab.fx": "Currency", "tab.len": "Length", "tab.mass": "Mass", "tab.vol": "Volume", "tab.temp": "Temp", "tab.spd": "Speed", "tab.ruler": "Ruler", "calc.deg": "DEG", "calc.rad": "RAD", "zeit.date_range": "Date range", "zeit.weeks": "Weeks", "zeit.calendar": "Calendar", "zeit.weekday": "Weekday of “To”", "zeit.day": "day", "zeit.days": "days", "zeit.to_before": "“To” is before “From”.", "ruler.hint": "Align the edge with the screen edge · scale in cm", "coin.heads": "Heads", "coin.tails": "Tails", "wheel.spin": "Spin!", "wheel.placeholder": "e.g. Yes, No, Maybe", "db.sound_level": "Sound level", "db.peak": "Peak", "db.hint_start": "Relative level (not calibrated SPL). Start and allow microphone access.", "db.quiet": "Quiet / silence", "db.soft": "Soft speech / quiet room", "db.normal": "Normal conversation", "db.loud": "Loud / music nearby", "db.very_loud": "Very loud – protect your hearing", "db.mic_denied": "Microphone permission denied", "db.mic_unsupported": "Microphone not supported", "db.nothing_log": "Nothing to log", "level.title": "Spirit level", "level.tap": "Tap Start and allow motion access", "level.hold": "Level · hold steady", "level.almost": "Almost level", "level.left": "Tilt left", "level.right": "Tilt right", "level.stopped": "Stopped", "level.denied": "Motion permission denied", "level.failed": "Motion permission failed", "level.unsupported": "Orientation sensor not supported", "level.not_supported": "Not supported on this device", "level.hint": "Hold the phone flat or upright. Green when within ±1.5°.", "level.pitch": "Pitch (β)", "level.roll": "Roll (γ)", "level.move": "Move phone to level…", "trans.source": "Source language", "trans.target": "Target language", "trans.person_a": "Person A", "trans.person_b": "Person B", "qr.text_or_link": "Text or link", "fin.percent": "Percent", "fin.tax": "Tax", "fin.split_bill": "Split bill", "fin.currency": "Currency", "unit.align": "Align the edge with the screen edge · scale in cm"};
+var UI_IT = {"nav.home": "Homepage", "nav.settings": "Impostazioni", "nav.back": "Indietro", "nav.app": "App", "w.rechner": "Calcolatrice", "w.rechner.sub": "Calcolatrice scientifica", "w.zeit": "Tempo", "w.zeit.sub": "Cronometro · Timer · Data", "w.uebersetzer": "Traduci", "w.uebersetzer.sub": "Testo · Interprete dal vivo · Oltre 40 lingue", "w.bilder": "Image Edit", "w.bilder.sub": "Filters · Crop · Background", "w.finanzen": "Addetto al settore finanziario", "w.finanzen.sub": "Percentuale · Imposta · Suddivisione · Valuta", "w.tools": "Codici", "w.tools.sub": "QR · Codice a barre", "w.zufall": "Casuale", "w.zufall.sub": "Ruota · Flip moneta", "w.dbmeter": "misuratore dB", "w.dbmeter.sub": "Livello sonoro · Livello alcolico", "set.title": "Impostazioni", "set.appearance": "ASPETTO", "set.system": "Sistema", "set.dark": "Scuro", "set.light": "Di luce.", "set.sound": "SOUND & APTICS", "set.on": "Attivato", "set.off": "Disattivato", "set.install": "INSTALLARE", "set.install_btn": "Installare l'app", "set.language": "LINGUA", "set.preferred": "Lingua preferita", "set.detect": "Rileva dal browser", "set.lang_hint": "Scegli una lingua: tutti i testi dell'app verranno aggiornati.", "set.data": "DATI", "set.delete": "Cancellare i dati salvati?", "set.legal": "INFORMAZIONI LEGALI", "set.legal_notice": "Avvertenze legali", "set.privacy": "Privacy", "set.info": "INFORMAZIONI", "set.info_body": "Scorciatoia — Codici (QR + codice a barre) · Vetro liquido · alcune funzioni richiedono Internet (Traduci, QR, tassi, font).", "set.tutorial": "TUTORIAL: → APP SIDE KEY", "set.data_cleared": "Cancellazione dei dati del carrello", "set.confirm_delete": "Eliminare davvero tutti i dati salvati?", "set.lang_ready": "Lingua: {0} · UI aggiornata", "set.lang_fail": "Impossibile rilevare la lingua", "set.lang_current": "Corrente: {0}. Traduttore: {1} → {2}.", "set.lang_none": "Nessuna lingua ancora impostata. Scegline uno qui sotto o rilevalo dal browser.", "common.history": "Storia", "common.start": "Start", "common.stop": "Stop", "common.reset": "Reset", "common.resume": "Riprendi", "common.save": "Salva", "common.cancel": "Annulla", "common.delete": "Elimina", "common.edit": "Modificare", "common.copy": "Copia", "common.copied": "Copiato", "common.copy_fail": "Errore di copia dei file", "common.download": "Download", "common.from": "Da", "common.to": "A", "common.value": "Valore", "common.options": "Opzioni", "common.content": "Contenuto", "common.result": "Risultato", "common.ready": "Pronto", "common.spin": "Rotazione", "common.flip": "Flip", "common.generate": "Genera nuovo", "common.length": "Lung.", "common.characters": "caratteri", "common.minutes": "Minuti", "common.lap": "Giro", "common.laps": "Giri", "common.swap": "Scambia", "common.convert": "Converti", "common.log": "Storico", "common.speak": "Parlate.", "common.dictate": "Dettatura", "common.translation": "Translation", "common.enter_text": "Inserire il testo", "common.enter_value": "Immettere il valore…", "common.enter_link": "Inserisci link o testo...", "common.no_notes": "Nessuna annotazione.", "common.new_note": "Nuova Nota", "common.edit_note": "Modifica nota", "common.save_note": "Salva la nota", "common.save_changes": "Salva le modifiche", "common.note_deleted": "Nota eliminata", "common.please_enter": "Inserisci prima qualcosa", "common.password_copied": "Password copiata", "common.strength": "Via di somministrazione ", "common.weak": "Debole", "common.medium": "Medio", "common.strong": "Forte", "common.very_strong": "Molto forte", "common.bits": "chiocciole", "common.pw_hint": "Senza caratteri facilmente confondibili (l, I, O, 0, 1).", "common.at_least_one": "È richiesto almeno un tipo di carattere", "tab.stopwatch": "Cronometro", "tab.timer": "Timer", "tab.date": "Data", "tab.wheel": "Gruppo", "tab.coin": "Facendo", "tab.qr": "QR", "tab.barcode": "Codice a barre", "tab.text": "Text", "tab.live": "Live", "tab.sound": "Suono", "tab.level": "Livello", "tab.calc": "Percentuale", "tab.split": "Spacca", "tab.fx": "Valuta", "tab.len": "Lung.", "tab.mass": "Mass", "tab.vol": "Volume", "tab.temp": "Temp.", "tab.spd": "Velocità", "tab.ruler": "Righello", "calc.deg": "Deg", "calc.rad": "RAD", "zeit.date_range": "Intervallo date", "zeit.weeks": "Settimane", "zeit.calendar": "Calendario", "zeit.weekday": "Giorno feriale di \"A\"", "zeit.day": "giornata.", "zeit.days": "giorni", "zeit.to_before": "\"A\" è prima di \"Da\".", "ruler.hint": "Align the edge with the screen edge · scale in cm", "coin.heads": "Testate", "coin.tails": "Code", "wheel.spin": "Gira!", "wheel.placeholder": "e.g. Yes, No, Maybe", "db.sound_level": "Sound level", "db.peak": "Peak", "db.hint_start": "Relative level (not calibrated SPL). Start and allow microphone access.", "db.quiet": "Quiet / silence", "db.soft": "Discorso morbido/stanza silenziosa", "db.normal": "Normal conversation", "db.loud": "Loud / music nearby", "db.very_loud": "Very loud – protect your hearing", "db.mic_denied": "Microphone permission denied", "db.mic_unsupported": "Microphone not supported", "db.nothing_log": "Nothing to log", "level.title": "Spirit level", "level.tap": "Tap Start and allow motion access", "level.hold": "Level · hold steady", "level.almost": "Almost level", "level.left": "Tilt left", "level.right": "Tilt right", "level.stopped": "Stopped", "level.denied": "Motion permission denied", "level.failed": "Motion permission failed", "level.unsupported": "Orientation sensor not supported", "level.not_supported": "Not supported on this device", "level.hint": "Hold the phone flat or upright. Green when within ±1.5°.", "level.pitch": "Pitch (β)", "level.roll": "Roll (γ)", "level.move": "Move phone to level…", "trans.source": "Source language", "trans.target": "Target language", "trans.person_a": "Person A", "trans.person_b": "Person B", "qr.text_or_link": "Text or link", "fin.percent": "Percent", "fin.tax": "Tax", "fin.split_bill": "Split bill", "fin.currency": "Currency", "unit.align": "Align the edge with the screen edge · scale in cm"};
+var UI_PL = {"nav.home": "Home", "nav.settings": "Settings", "nav.back": "Back", "nav.app": "App", "w.rechner": "Calculator", "w.rechner.sub": "Scientific calculator", "w.zeit": "Time", "w.zeit.sub": "Stopwatch · Timer · Date", "w.uebersetzer": "Translate", "w.uebersetzer.sub": "Text · Live interpreter · 40+ languages", "w.bilder": "Image Edit", "w.bilder.sub": "Filters · Crop · Background", "w.finanzen": "Finance", "w.finanzen.sub": "Percent · Tax · Split · Currency", "w.tools": "Codes", "w.tools.sub": "QR · Barcode", "w.zufall": "Random", "w.zufall.sub": "Wheel · Coin flip", "w.dbmeter": "dB Meter", "w.dbmeter.sub": "Sound level · Spirit level", "set.title": "Settings", "set.appearance": "APPEARANCE", "set.system": "System", "set.dark": "Dark", "set.light": "Light", "set.sound": "SOUND & HAPTICS", "set.on": "On", "set.off": "Off", "set.install": "INSTALL", "set.install_btn": "Install app", "set.language": "LANGUAGE", "set.preferred": "Preferred language", "set.detect": "Detect from browser", "set.lang_hint": "Choose a language — all app texts will update.", "set.data": "DATA", "set.delete": "Delete all saved data", "set.legal": "LEGAL", "set.legal_notice": "Legal notice", "set.privacy": "Privacy", "set.info": "INFO", "set.info_body": "Shortcut — Codes (QR + Barcode) · Liquid Glass · some features need internet (Translate, QR, rates, fonts).", "set.tutorial": "TUTORIAL: SIDE KEY → APP", "set.data_cleared": "Data cleared", "set.confirm_delete": "Really delete all saved data?", "set.lang_ready": "Language: {0} · UI updated", "set.lang_fail": "Could not detect language", "set.lang_current": "Current: {0}. Translator: {1} → {2}.", "set.lang_none": "No language set yet. Choose one below or detect from browser.", "common.history": "History", "common.start": "Start", "common.stop": "Stop", "common.reset": "Reset", "common.resume": "Resume", "common.save": "Save", "common.cancel": "Cancel", "common.delete": "Delete", "common.edit": "Edit", "common.copy": "Copy", "common.copied": "Copied", "common.copy_fail": "Copy failed", "common.download": "Download", "common.from": "From", "common.to": "To", "common.value": "Value", "common.options": "Options", "common.content": "Content", "common.result": "Result", "common.ready": "Ready", "common.spin": "Spin", "common.flip": "Flip", "common.generate": "Generate new", "common.length": "Length", "common.characters": "characters", "common.minutes": "Minutes", "common.lap": "Lap", "common.laps": "Laps", "common.swap": "Swap", "common.convert": "Convert", "common.log": "Log", "common.speak": "Speak", "common.dictate": "Dictate", "common.translation": "Translation", "common.enter_text": "Enter text", "common.enter_value": "Enter value…", "common.enter_link": "Enter link or text…", "common.no_notes": "No notes.", "common.new_note": "New note", "common.edit_note": "Edit note", "common.save_note": "Save note", "common.save_changes": "Save changes", "common.note_deleted": "Note deleted", "common.please_enter": "Please enter something first", "common.password_copied": "Password copied", "common.strength": "Strength", "common.weak": "Weak", "common.medium": "Medium", "common.strong": "Strong", "common.very_strong": "Very strong", "common.bits": "bits", "common.pw_hint": "Without easily confused characters (l, I, O, 0, 1).", "common.at_least_one": "At least one character type required", "tab.stopwatch": "Stopwatch", "tab.timer": "Timer", "tab.date": "Date", "tab.wheel": "Wheel", "tab.coin": "Coin", "tab.qr": "QR", "tab.barcode": "Barcode", "tab.text": "Text", "tab.live": "Live", "tab.sound": "Sound", "tab.level": "Level", "tab.calc": "Percent", "tab.split": "Split", "tab.fx": "Currency", "tab.len": "Length", "tab.mass": "Mass", "tab.vol": "Volume", "tab.temp": "Temp", "tab.spd": "Speed", "tab.ruler": "Ruler", "calc.deg": "DEG", "calc.rad": "RAD", "zeit.date_range": "Date range", "zeit.weeks": "Weeks", "zeit.calendar": "Calendar", "zeit.weekday": "Weekday of “To”", "zeit.day": "day", "zeit.days": "days", "zeit.to_before": "“To” is before “From”.", "ruler.hint": "Align the edge with the screen edge · scale in cm", "coin.heads": "Heads", "coin.tails": "Tails", "wheel.spin": "Spin!", "wheel.placeholder": "e.g. Yes, No, Maybe", "db.sound_level": "Sound level", "db.peak": "Peak", "db.hint_start": "Relative level (not calibrated SPL). Start and allow microphone access.", "db.quiet": "Quiet / silence", "db.soft": "Soft speech / quiet room", "db.normal": "Normal conversation", "db.loud": "Loud / music nearby", "db.very_loud": "Very loud – protect your hearing", "db.mic_denied": "Microphone permission denied", "db.mic_unsupported": "Microphone not supported", "db.nothing_log": "Nothing to log", "level.title": "Spirit level", "level.tap": "Tap Start and allow motion access", "level.hold": "Level · hold steady", "level.almost": "Almost level", "level.left": "Tilt left", "level.right": "Tilt right", "level.stopped": "Stopped", "level.denied": "Motion permission denied", "level.failed": "Motion permission failed", "level.unsupported": "Orientation sensor not supported", "level.not_supported": "Not supported on this device", "level.hint": "Hold the phone flat or upright. Green when within ±1.5°.", "level.pitch": "Pitch (β)", "level.roll": "Roll (γ)", "level.move": "Move phone to level…", "trans.source": "Source language", "trans.target": "Target language", "trans.person_a": "Person A", "trans.person_b": "Person B", "qr.text_or_link": "Text or link", "fin.percent": "Percent", "fin.tax": "Tax", "fin.split_bill": "Split bill", "fin.currency": "Currency", "unit.align": "Align the edge with the screen edge · scale in cm"};
+var UI_NL = {"nav.home": "Home", "nav.settings": "Settings", "nav.back": "Back", "nav.app": "App", "w.rechner": "Calculator", "w.rechner.sub": "Scientific calculator", "w.zeit": "Time", "w.zeit.sub": "Stopwatch · Timer · Date", "w.uebersetzer": "Translate", "w.uebersetzer.sub": "Text · Live interpreter · 40+ languages", "w.bilder": "Image Edit", "w.bilder.sub": "Filters · Crop · Background", "w.finanzen": "Finance", "w.finanzen.sub": "Percent · Tax · Split · Currency", "w.tools": "Codes", "w.tools.sub": "QR · Barcode", "w.zufall": "Random", "w.zufall.sub": "Wheel · Coin flip", "w.dbmeter": "dB Meter", "w.dbmeter.sub": "Sound level · Spirit level", "set.title": "Settings", "set.appearance": "APPEARANCE", "set.system": "System", "set.dark": "Dark", "set.light": "Light", "set.sound": "SOUND & HAPTICS", "set.on": "On", "set.off": "Off", "set.install": "INSTALL", "set.install_btn": "Install app", "set.language": "LANGUAGE", "set.preferred": "Preferred language", "set.detect": "Detect from browser", "set.lang_hint": "Choose a language — all app texts will update.", "set.data": "DATA", "set.delete": "Delete all saved data", "set.legal": "LEGAL", "set.legal_notice": "Legal notice", "set.privacy": "Privacy", "set.info": "INFO", "set.info_body": "Shortcut — Codes (QR + Barcode) · Liquid Glass · some features need internet (Translate, QR, rates, fonts).", "set.tutorial": "TUTORIAL: SIDE KEY → APP", "set.data_cleared": "Data cleared", "set.confirm_delete": "Really delete all saved data?", "set.lang_ready": "Language: {0} · UI updated", "set.lang_fail": "Could not detect language", "set.lang_current": "Current: {0}. Translator: {1} → {2}.", "set.lang_none": "No language set yet. Choose one below or detect from browser.", "common.history": "History", "common.start": "Start", "common.stop": "Stop", "common.reset": "Reset", "common.resume": "Resume", "common.save": "Save", "common.cancel": "Cancel", "common.delete": "Delete", "common.edit": "Edit", "common.copy": "Copy", "common.copied": "Copied", "common.copy_fail": "Copy failed", "common.download": "Download", "common.from": "From", "common.to": "To", "common.value": "Value", "common.options": "Options", "common.content": "Content", "common.result": "Result", "common.ready": "Ready", "common.spin": "Spin", "common.flip": "Flip", "common.generate": "Generate new", "common.length": "Length", "common.characters": "characters", "common.minutes": "Minutes", "common.lap": "Lap", "common.laps": "Laps", "common.swap": "Swap", "common.convert": "Convert", "common.log": "Log", "common.speak": "Speak", "common.dictate": "Dictate", "common.translation": "Translation", "common.enter_text": "Enter text", "common.enter_value": "Enter value…", "common.enter_link": "Enter link or text…", "common.no_notes": "No notes.", "common.new_note": "New note", "common.edit_note": "Edit note", "common.save_note": "Save note", "common.save_changes": "Save changes", "common.note_deleted": "Note deleted", "common.please_enter": "Please enter something first", "common.password_copied": "Password copied", "common.strength": "Strength", "common.weak": "Weak", "common.medium": "Medium", "common.strong": "Strong", "common.very_strong": "Very strong", "common.bits": "bits", "common.pw_hint": "Without easily confused characters (l, I, O, 0, 1).", "common.at_least_one": "At least one character type required", "tab.stopwatch": "Stopwatch", "tab.timer": "Timer", "tab.date": "Date", "tab.wheel": "Wheel", "tab.coin": "Coin", "tab.qr": "QR", "tab.barcode": "Barcode", "tab.text": "Text", "tab.live": "Live", "tab.sound": "Sound", "tab.level": "Level", "tab.calc": "Percent", "tab.split": "Split", "tab.fx": "Currency", "tab.len": "Length", "tab.mass": "Mass", "tab.vol": "Volume", "tab.temp": "Temp", "tab.spd": "Speed", "tab.ruler": "Ruler", "calc.deg": "DEG", "calc.rad": "RAD", "zeit.date_range": "Date range", "zeit.weeks": "Weeks", "zeit.calendar": "Calendar", "zeit.weekday": "Weekday of “To”", "zeit.day": "day", "zeit.days": "days", "zeit.to_before": "“To” is before “From”.", "ruler.hint": "Align the edge with the screen edge · scale in cm", "coin.heads": "Heads", "coin.tails": "Tails", "wheel.spin": "Spin!", "wheel.placeholder": "e.g. Yes, No, Maybe", "db.sound_level": "Sound level", "db.peak": "Peak", "db.hint_start": "Relative level (not calibrated SPL). Start and allow microphone access.", "db.quiet": "Quiet / silence", "db.soft": "Soft speech / quiet room", "db.normal": "Normal conversation", "db.loud": "Loud / music nearby", "db.very_loud": "Very loud – protect your hearing", "db.mic_denied": "Microphone permission denied", "db.mic_unsupported": "Microphone not supported", "db.nothing_log": "Nothing to log", "level.title": "Spirit level", "level.tap": "Tap Start and allow motion access", "level.hold": "Level · hold steady", "level.almost": "Almost level", "level.left": "Tilt left", "level.right": "Tilt right", "level.stopped": "Stopped", "level.denied": "Motion permission denied", "level.failed": "Motion permission failed", "level.unsupported": "Orientation sensor not supported", "level.not_supported": "Not supported on this device", "level.hint": "Hold the phone flat or upright. Green when within ±1.5°.", "level.pitch": "Pitch (β)", "level.roll": "Roll (γ)", "level.move": "Move phone to level…", "trans.source": "Source language", "trans.target": "Target language", "trans.person_a": "Person A", "trans.person_b": "Person B", "qr.text_or_link": "Text or link", "fin.percent": "Percent", "fin.tax": "Tax", "fin.split_bill": "Split bill", "fin.currency": "Currency", "unit.align": "Align the edge with the screen edge · scale in cm"};
+var UI_PT = {"nav.home": "Home", "nav.settings": "Settings", "nav.back": "Back", "nav.app": "App", "w.rechner": "Calculator", "w.rechner.sub": "Scientific calculator", "w.zeit": "Time", "w.zeit.sub": "Stopwatch · Timer · Date", "w.uebersetzer": "Translate", "w.uebersetzer.sub": "Text · Live interpreter · 40+ languages", "w.bilder": "Image Edit", "w.bilder.sub": "Filters · Crop · Background", "w.finanzen": "Finance", "w.finanzen.sub": "Percent · Tax · Split · Currency", "w.tools": "Codes", "w.tools.sub": "QR · Barcode", "w.zufall": "Random", "w.zufall.sub": "Wheel · Coin flip", "w.dbmeter": "dB Meter", "w.dbmeter.sub": "Sound level · Spirit level", "set.title": "Settings", "set.appearance": "APPEARANCE", "set.system": "System", "set.dark": "Dark", "set.light": "Light", "set.sound": "SOUND & HAPTICS", "set.on": "On", "set.off": "Off", "set.install": "INSTALL", "set.install_btn": "Install app", "set.language": "LANGUAGE", "set.preferred": "Preferred language", "set.detect": "Detect from browser", "set.lang_hint": "Choose a language — all app texts will update.", "set.data": "DATA", "set.delete": "Delete all saved data", "set.legal": "LEGAL", "set.legal_notice": "Legal notice", "set.privacy": "Privacy", "set.info": "INFO", "set.info_body": "Shortcut — Codes (QR + Barcode) · Liquid Glass · some features need internet (Translate, QR, rates, fonts).", "set.tutorial": "TUTORIAL: SIDE KEY → APP", "set.data_cleared": "Data cleared", "set.confirm_delete": "Really delete all saved data?", "set.lang_ready": "Language: {0} · UI updated", "set.lang_fail": "Could not detect language", "set.lang_current": "Current: {0}. Translator: {1} → {2}.", "set.lang_none": "No language set yet. Choose one below or detect from browser.", "common.history": "History", "common.start": "Start", "common.stop": "Stop", "common.reset": "Reset", "common.resume": "Resume", "common.save": "Save", "common.cancel": "Cancel", "common.delete": "Delete", "common.edit": "Edit", "common.copy": "Copy", "common.copied": "Copied", "common.copy_fail": "Copy failed", "common.download": "Download", "common.from": "From", "common.to": "To", "common.value": "Value", "common.options": "Options", "common.content": "Content", "common.result": "Result", "common.ready": "Ready", "common.spin": "Spin", "common.flip": "Flip", "common.generate": "Generate new", "common.length": "Length", "common.characters": "characters", "common.minutes": "Minutes", "common.lap": "Lap", "common.laps": "Laps", "common.swap": "Swap", "common.convert": "Convert", "common.log": "Log", "common.speak": "Speak", "common.dictate": "Dictate", "common.translation": "Translation", "common.enter_text": "Enter text", "common.enter_value": "Enter value…", "common.enter_link": "Enter link or text…", "common.no_notes": "No notes.", "common.new_note": "New note", "common.edit_note": "Edit note", "common.save_note": "Save note", "common.save_changes": "Save changes", "common.note_deleted": "Note deleted", "common.please_enter": "Please enter something first", "common.password_copied": "Password copied", "common.strength": "Strength", "common.weak": "Weak", "common.medium": "Medium", "common.strong": "Strong", "common.very_strong": "Very strong", "common.bits": "bits", "common.pw_hint": "Without easily confused characters (l, I, O, 0, 1).", "common.at_least_one": "At least one character type required", "tab.stopwatch": "Stopwatch", "tab.timer": "Timer", "tab.date": "Date", "tab.wheel": "Wheel", "tab.coin": "Coin", "tab.qr": "QR", "tab.barcode": "Barcode", "tab.text": "Text", "tab.live": "Live", "tab.sound": "Sound", "tab.level": "Level", "tab.calc": "Percent", "tab.split": "Split", "tab.fx": "Currency", "tab.len": "Length", "tab.mass": "Mass", "tab.vol": "Volume", "tab.temp": "Temp", "tab.spd": "Speed", "tab.ruler": "Ruler", "calc.deg": "DEG", "calc.rad": "RAD", "zeit.date_range": "Date range", "zeit.weeks": "Weeks", "zeit.calendar": "Calendar", "zeit.weekday": "Weekday of “To”", "zeit.day": "day", "zeit.days": "days", "zeit.to_before": "“To” is before “From”.", "ruler.hint": "Align the edge with the screen edge · scale in cm", "coin.heads": "Heads", "coin.tails": "Tails", "wheel.spin": "Spin!", "wheel.placeholder": "e.g. Yes, No, Maybe", "db.sound_level": "Sound level", "db.peak": "Peak", "db.hint_start": "Relative level (not calibrated SPL). Start and allow microphone access.", "db.quiet": "Quiet / silence", "db.soft": "Soft speech / quiet room", "db.normal": "Normal conversation", "db.loud": "Loud / music nearby", "db.very_loud": "Very loud – protect your hearing", "db.mic_denied": "Microphone permission denied", "db.mic_unsupported": "Microphone not supported", "db.nothing_log": "Nothing to log", "level.title": "Spirit level", "level.tap": "Tap Start and allow motion access", "level.hold": "Level · hold steady", "level.almost": "Almost level", "level.left": "Tilt left", "level.right": "Tilt right", "level.stopped": "Stopped", "level.denied": "Motion permission denied", "level.failed": "Motion permission failed", "level.unsupported": "Orientation sensor not supported", "level.not_supported": "Not supported on this device", "level.hint": "Hold the phone flat or upright. Green when within ±1.5°.", "level.pitch": "Pitch (β)", "level.roll": "Roll (γ)", "level.move": "Move phone to level…", "trans.source": "Source language", "trans.target": "Target language", "trans.person_a": "Person A", "trans.person_b": "Person B", "qr.text_or_link": "Text or link", "fin.percent": "Percent", "fin.tax": "Tax", "fin.split_bill": "Split bill", "fin.currency": "Currency", "unit.align": "Align the edge with the screen edge · scale in cm"};
+var UI_TR = {"nav.home": "Home", "nav.settings": "Settings", "nav.back": "Back", "nav.app": "App", "w.rechner": "Calculator", "w.rechner.sub": "Scientific calculator", "w.zeit": "Time", "w.zeit.sub": "Stopwatch · Timer · Date", "w.uebersetzer": "Translate", "w.uebersetzer.sub": "Text · Live interpreter · 40+ languages", "w.bilder": "Image Edit", "w.bilder.sub": "Filters · Crop · Background", "w.finanzen": "Finance", "w.finanzen.sub": "Percent · Tax · Split · Currency", "w.tools": "Codes", "w.tools.sub": "QR · Barcode", "w.zufall": "Random", "w.zufall.sub": "Wheel · Coin flip", "w.dbmeter": "dB Meter", "w.dbmeter.sub": "Sound level · Spirit level", "set.title": "Settings", "set.appearance": "APPEARANCE", "set.system": "System", "set.dark": "Dark", "set.light": "Light", "set.sound": "SOUND & HAPTICS", "set.on": "On", "set.off": "Off", "set.install": "INSTALL", "set.install_btn": "Install app", "set.language": "LANGUAGE", "set.preferred": "Preferred language", "set.detect": "Detect from browser", "set.lang_hint": "Choose a language — all app texts will update.", "set.data": "DATA", "set.delete": "Delete all saved data", "set.legal": "LEGAL", "set.legal_notice": "Legal notice", "set.privacy": "Privacy", "set.info": "INFO", "set.info_body": "Shortcut — Codes (QR + Barcode) · Liquid Glass · some features need internet (Translate, QR, rates, fonts).", "set.tutorial": "TUTORIAL: SIDE KEY → APP", "set.data_cleared": "Data cleared", "set.confirm_delete": "Really delete all saved data?", "set.lang_ready": "Language: {0} · UI updated", "set.lang_fail": "Could not detect language", "set.lang_current": "Current: {0}. Translator: {1} → {2}.", "set.lang_none": "No language set yet. Choose one below or detect from browser.", "common.history": "History", "common.start": "Start", "common.stop": "Stop", "common.reset": "Reset", "common.resume": "Resume", "common.save": "Save", "common.cancel": "Cancel", "common.delete": "Delete", "common.edit": "Edit", "common.copy": "Copy", "common.copied": "Copied", "common.copy_fail": "Copy failed", "common.download": "Download", "common.from": "From", "common.to": "To", "common.value": "Value", "common.options": "Options", "common.content": "Content", "common.result": "Result", "common.ready": "Ready", "common.spin": "Spin", "common.flip": "Flip", "common.generate": "Generate new", "common.length": "Length", "common.characters": "characters", "common.minutes": "Minutes", "common.lap": "Lap", "common.laps": "Laps", "common.swap": "Swap", "common.convert": "Convert", "common.log": "Log", "common.speak": "Speak", "common.dictate": "Dictate", "common.translation": "Translation", "common.enter_text": "Enter text", "common.enter_value": "Enter value…", "common.enter_link": "Enter link or text…", "common.no_notes": "No notes.", "common.new_note": "New note", "common.edit_note": "Edit note", "common.save_note": "Save note", "common.save_changes": "Save changes", "common.note_deleted": "Note deleted", "common.please_enter": "Please enter something first", "common.password_copied": "Password copied", "common.strength": "Strength", "common.weak": "Weak", "common.medium": "Medium", "common.strong": "Strong", "common.very_strong": "Very strong", "common.bits": "bits", "common.pw_hint": "Without easily confused characters (l, I, O, 0, 1).", "common.at_least_one": "At least one character type required", "tab.stopwatch": "Stopwatch", "tab.timer": "Timer", "tab.date": "Date", "tab.wheel": "Wheel", "tab.coin": "Coin", "tab.qr": "QR", "tab.barcode": "Barcode", "tab.text": "Text", "tab.live": "Live", "tab.sound": "Sound", "tab.level": "Level", "tab.calc": "Percent", "tab.split": "Split", "tab.fx": "Currency", "tab.len": "Length", "tab.mass": "Mass", "tab.vol": "Volume", "tab.temp": "Temp", "tab.spd": "Speed", "tab.ruler": "Ruler", "calc.deg": "DEG", "calc.rad": "RAD", "zeit.date_range": "Date range", "zeit.weeks": "Weeks", "zeit.calendar": "Calendar", "zeit.weekday": "Weekday of “To”", "zeit.day": "day", "zeit.days": "days", "zeit.to_before": "“To” is before “From”.", "ruler.hint": "Align the edge with the screen edge · scale in cm", "coin.heads": "Heads", "coin.tails": "Tails", "wheel.spin": "Spin!", "wheel.placeholder": "e.g. Yes, No, Maybe", "db.sound_level": "Sound level", "db.peak": "Peak", "db.hint_start": "Relative level (not calibrated SPL). Start and allow microphone access.", "db.quiet": "Quiet / silence", "db.soft": "Soft speech / quiet room", "db.normal": "Normal conversation", "db.loud": "Loud / music nearby", "db.very_loud": "Very loud – protect your hearing", "db.mic_denied": "Microphone permission denied", "db.mic_unsupported": "Microphone not supported", "db.nothing_log": "Nothing to log", "level.title": "Spirit level", "level.tap": "Tap Start and allow motion access", "level.hold": "Level · hold steady", "level.almost": "Almost level", "level.left": "Tilt left", "level.right": "Tilt right", "level.stopped": "Stopped", "level.denied": "Motion permission denied", "level.failed": "Motion permission failed", "level.unsupported": "Orientation sensor not supported", "level.not_supported": "Not supported on this device", "level.hint": "Hold the phone flat or upright. Green when within ±1.5°.", "level.pitch": "Pitch (β)", "level.roll": "Roll (γ)", "level.move": "Move phone to level…", "trans.source": "Source language", "trans.target": "Target language", "trans.person_a": "Person A", "trans.person_b": "Person B", "qr.text_or_link": "Text or link", "fin.percent": "Percent", "fin.tax": "Tax", "fin.split_bill": "Split bill", "fin.currency": "Currency", "unit.align": "Align the edge with the screen edge · scale in cm"};
+var UI_RU = {"nav.home": "Home", "nav.settings": "Settings", "nav.back": "Back", "nav.app": "App", "w.rechner": "Calculator", "w.rechner.sub": "Scientific calculator", "w.zeit": "Time", "w.zeit.sub": "Stopwatch · Timer · Date", "w.uebersetzer": "Translate", "w.uebersetzer.sub": "Text · Live interpreter · 40+ languages", "w.bilder": "Image Edit", "w.bilder.sub": "Filters · Crop · Background", "w.finanzen": "Finance", "w.finanzen.sub": "Percent · Tax · Split · Currency", "w.tools": "Codes", "w.tools.sub": "QR · Barcode", "w.zufall": "Random", "w.zufall.sub": "Wheel · Coin flip", "w.dbmeter": "dB Meter", "w.dbmeter.sub": "Sound level · Spirit level", "set.title": "Settings", "set.appearance": "APPEARANCE", "set.system": "System", "set.dark": "Dark", "set.light": "Light", "set.sound": "SOUND & HAPTICS", "set.on": "On", "set.off": "Off", "set.install": "INSTALL", "set.install_btn": "Install app", "set.language": "LANGUAGE", "set.preferred": "Preferred language", "set.detect": "Detect from browser", "set.lang_hint": "Choose a language — all app texts will update.", "set.data": "DATA", "set.delete": "Delete all saved data", "set.legal": "LEGAL", "set.legal_notice": "Legal notice", "set.privacy": "Privacy", "set.info": "INFO", "set.info_body": "Shortcut — Codes (QR + Barcode) · Liquid Glass · some features need internet (Translate, QR, rates, fonts).", "set.tutorial": "TUTORIAL: SIDE KEY → APP", "set.data_cleared": "Data cleared", "set.confirm_delete": "Really delete all saved data?", "set.lang_ready": "Language: {0} · UI updated", "set.lang_fail": "Could not detect language", "set.lang_current": "Current: {0}. Translator: {1} → {2}.", "set.lang_none": "No language set yet. Choose one below or detect from browser.", "common.history": "History", "common.start": "Start", "common.stop": "Stop", "common.reset": "Reset", "common.resume": "Resume", "common.save": "Save", "common.cancel": "Cancel", "common.delete": "Delete", "common.edit": "Edit", "common.copy": "Copy", "common.copied": "Copied", "common.copy_fail": "Copy failed", "common.download": "Download", "common.from": "From", "common.to": "To", "common.value": "Value", "common.options": "Options", "common.content": "Content", "common.result": "Result", "common.ready": "Ready", "common.spin": "Spin", "common.flip": "Flip", "common.generate": "Generate new", "common.length": "Length", "common.characters": "characters", "common.minutes": "Minutes", "common.lap": "Lap", "common.laps": "Laps", "common.swap": "Swap", "common.convert": "Convert", "common.log": "Log", "common.speak": "Speak", "common.dictate": "Dictate", "common.translation": "Translation", "common.enter_text": "Enter text", "common.enter_value": "Enter value…", "common.enter_link": "Enter link or text…", "common.no_notes": "No notes.", "common.new_note": "New note", "common.edit_note": "Edit note", "common.save_note": "Save note", "common.save_changes": "Save changes", "common.note_deleted": "Note deleted", "common.please_enter": "Please enter something first", "common.password_copied": "Password copied", "common.strength": "Strength", "common.weak": "Weak", "common.medium": "Medium", "common.strong": "Strong", "common.very_strong": "Very strong", "common.bits": "bits", "common.pw_hint": "Without easily confused characters (l, I, O, 0, 1).", "common.at_least_one": "At least one character type required", "tab.stopwatch": "Stopwatch", "tab.timer": "Timer", "tab.date": "Date", "tab.wheel": "Wheel", "tab.coin": "Coin", "tab.qr": "QR", "tab.barcode": "Barcode", "tab.text": "Text", "tab.live": "Live", "tab.sound": "Sound", "tab.level": "Level", "tab.calc": "Percent", "tab.split": "Split", "tab.fx": "Currency", "tab.len": "Length", "tab.mass": "Mass", "tab.vol": "Volume", "tab.temp": "Temp", "tab.spd": "Speed", "tab.ruler": "Ruler", "calc.deg": "DEG", "calc.rad": "RAD", "zeit.date_range": "Date range", "zeit.weeks": "Weeks", "zeit.calendar": "Calendar", "zeit.weekday": "Weekday of “To”", "zeit.day": "day", "zeit.days": "days", "zeit.to_before": "“To” is before “From”.", "ruler.hint": "Align the edge with the screen edge · scale in cm", "coin.heads": "Heads", "coin.tails": "Tails", "wheel.spin": "Spin!", "wheel.placeholder": "e.g. Yes, No, Maybe", "db.sound_level": "Sound level", "db.peak": "Peak", "db.hint_start": "Relative level (not calibrated SPL). Start and allow microphone access.", "db.quiet": "Quiet / silence", "db.soft": "Soft speech / quiet room", "db.normal": "Normal conversation", "db.loud": "Loud / music nearby", "db.very_loud": "Very loud – protect your hearing", "db.mic_denied": "Microphone permission denied", "db.mic_unsupported": "Microphone not supported", "db.nothing_log": "Nothing to log", "level.title": "Spirit level", "level.tap": "Tap Start and allow motion access", "level.hold": "Level · hold steady", "level.almost": "Almost level", "level.left": "Tilt left", "level.right": "Tilt right", "level.stopped": "Stopped", "level.denied": "Motion permission denied", "level.failed": "Motion permission failed", "level.unsupported": "Orientation sensor not supported", "level.not_supported": "Not supported on this device", "level.hint": "Hold the phone flat or upright. Green when within ±1.5°.", "level.pitch": "Pitch (β)", "level.roll": "Roll (γ)", "level.move": "Move phone to level…", "trans.source": "Source language", "trans.target": "Target language", "trans.person_a": "Person A", "trans.person_b": "Person B", "qr.text_or_link": "Text or link", "fin.percent": "Percent", "fin.tax": "Tax", "fin.split_bill": "Split bill", "fin.currency": "Currency", "unit.align": "Align the edge with the screen edge · scale in cm"};
 var UI_PACKS = { en: UI_EN, de: UI_DE, fr: UI_FR, es: UI_ES, it: UI_IT, pl: UI_PL, nl: UI_NL, pt: UI_PT, tr: UI_TR, ru: UI_RU };
 
 function currentUiLang(){
-  var l = (P && (P.uiLang || P.locLang)) || 'en';
-  l = String(l).toLowerCase().slice(0,2);
+  var l = (P && P.uiLang) || (P && P.locLang) || 'en';
+  l = String(l||'en').toLowerCase().replace('_','-').split('-')[0];
   if(l==='nb'||l==='nn') l='no';
+  if(!l || l.length!==2) l='en';
   return l;
 }
 function t(key){
   var lang = currentUiLang();
+  if(lang==='en'){
+    if(UI_EN[key] != null) return UI_EN[key];
+    return key;
+  }
   var pack = UI_PACKS[lang];
   if(pack && pack[key] != null) return pack[key];
   try{
@@ -4105,35 +5521,57 @@ function widgetName(id){ return t('w.'+id); }
 function widgetSub(id){ return t('w.'+id+'.sub'); }
 function applyStaticUi(){
   try{
-    var th=$('tabHome'), ts=$('tabSettings');
+    var th=$('tabHome'), ts=$('tabSettings'), tm=$('tabMic');
     if(th){ var svg=th.querySelector('svg'); th.innerHTML=''; if(svg) th.appendChild(svg); th.appendChild(document.createTextNode(' '+t('nav.home'))); }
     if(ts){ var svg2=ts.querySelector('svg'); ts.innerHTML=''; if(svg2) ts.appendChild(svg2); ts.appendChild(document.createTextNode(' '+t('nav.settings'))); }
+    if(tm){ var svg3=tm.querySelector('svg'); tm.innerHTML=''; if(svg3) tm.appendChild(svg3); tm.appendChild(document.createTextNode(' '+t('nav.mic'))); }
   }catch(e){}
   try{
-    var h2=document.querySelector('#settings > h2');
+    var h2=document.querySelector('#settings h2[data-i18n], #settings h2');
     if(h2) h2.textContent=t('set.title');
-    document.querySelectorAll('#settings .setting-card .lbl[data-i18n]').forEach(function(lbl){
-      lbl.textContent=t(lbl.getAttribute('data-i18n'));
+    document.querySelectorAll('[data-i18n]').forEach(function(el){
+      var k=el.getAttribute('data-i18n');
+      if(!k) return;
+      if(el.tagName==='INPUT'||el.tagName==='TEXTAREA') return;
+      var tr=t(k);
+      if(tr && tr!==k) el.textContent=tr;
     });
+    try{ if(typeof applyPaywallI18n==='function') applyPaywallI18n(); }catch(e){}
+    try{
+      document.querySelectorAll('#welcomeTrial [data-i18n], #paywall [data-i18n], #cancelModal [data-i18n]').forEach(function(el){
+        var k=el.getAttribute('data-i18n');
+        if(k) el.textContent=t(k);
+      });
+    }catch(e){}
     var mapBtn={
       'installBtn':'set.install_btn',
       'resetAll':'set.delete',
       'openImp':'set.legal_notice',
-      'openPriv':'set.privacy'
+      'openPriv':'set.privacy',
+      'btnStartTrialSettings':'set.sub_start',
+      'btnSubPlans':'set.sub_plans',
+      'btnUnlockPremium':'set.sub_unlock',
+      'btnManageSub':'set.sub_manage',
+      'btnShowPaywallSettings':'set.sub_show_paywall',
+      'btnResetPremium':'set.sub_reset'
     };
     Object.keys(mapBtn).forEach(function(id){
       var el=$(id); if(el) el.textContent=t(mapBtn[id]);
     });
+    var bmc=$('bmcLink'); if(bmc) bmc.textContent=t('set.sub_bmc');
     var pref=document.querySelector('label[for="uiLangSelect"]');
     if(pref) pref.textContent=t('set.preferred');
     document.querySelectorAll('#settings .setting-card').forEach(function(c){
       var l=c.querySelector('.lbl');
       if(l && l.getAttribute('data-i18n')==='set.info'){
-        var body=c.querySelector('div[style]');
-        if(body && !body.querySelector('p')) body.textContent=t('set.info_body');
+        var body=c.querySelector('#infoBody') || c.querySelector('div[style]');
+        if(body && body.id!=='trialHint' && !body.id) {
+          /* skip dynamic status lines */
+        }
+        var ib=c.querySelector('#infoBody');
+        if(ib) ib.textContent=t('set.info_body');
       }
     });
-    // theme/sound chips
     document.querySelectorAll('[data-theme-btn]').forEach(function(b){
       var v=b.getAttribute('data-theme-btn');
       if(v==='system') b.textContent=t('set.system');
@@ -4145,6 +5583,7 @@ function applyStaticUi(){
       if(v==='on') b.textContent=t('set.on');
       else if(v==='off') b.textContent=t('set.off');
     });
+    try{ updateSubStatusUI(); }catch(e){}
   }catch(e){}
   try{ fillUiLangSelect(); }catch(e){}
 }
@@ -4243,18 +5682,28 @@ function detectLangFromBrowser(){
   return null;
 }
 function applyDetectedLang(lang, source, silent){
-  if(!lang || !LANGS[lang]) return false;
-  P.uiLang=lang;
-  P.locLang=lang;
-  P.locAsked=true;
+  lang = String(lang||'').toLowerCase().replace('_','-').split('-')[0];
+  if(lang==='nb'||lang==='nn') lang='no';
+  if(!lang) return false;
+  if(!LANGS[lang] && lang!=='en') {
+    /* still allow if we have a pack */
+    if(!UI_PACKS[lang] && lang!=='en') return false;
+  }
+  P.uiLang = lang;
+  P.locLang = lang;
+  P.locAsked = true;
   if(P.trans){
-    if(lang!=='en'){ P.trans.from=lang; P.trans.to=(lang==='en'?'de':'en'); }
+    if(lang==='en'){ P.trans.from='en'; P.trans.to='de'; }
+    else { P.trans.from=lang; P.trans.to='en'; }
   }
   if(P.live){
-    if(lang!=='en'){ P.live.from=lang; P.live.to=(lang==='en'?'de':'en'); }
+    if(lang==='en'){ P.live.from='en'; P.live.to='de'; }
+    else { P.live.from=lang; P.live.to='en'; }
   }
-  save();
+  try{ save(); }catch(e){}
+  try{ document.documentElement.lang = lang; }catch(e){}
   applyUiLang();
+  try{ fillUiLangSelect(); updateLocStatus(); }catch(e){}
   if(!silent){
     try{ toast(tfmt('set.lang_ready', (LANGS[lang]||lang))); }catch(e){}
   }
@@ -4317,11 +5766,15 @@ if(typeof window!=='undefined'&&window.speechSynthesis){
 function renderTools(tab){
   tTab=tab||tTab||'qr';
   if(tTab!=='qr'&&tTab!=='barcode') tTab='qr';
+  if(tTab==='barcode' && !canUseFeature('barcode')){
+    try{ showPaywall(); toast(t('pay.need_plus')); }catch(e){}
+    tTab='qr';
+  }
   if(!P.bc) P.bc={text:'',fmt:'code128'};
-  var tabs=segTabs('ttab',[
-    {id:'qr',label:'QR',icon:'qr'},
-    {id:'barcode',label:'Barcode',icon:'barcode'}
-  ],tTab);
+  var tabItems=[{id:'qr',label:'QR',icon:'qr'}];
+  if(canUseFeature('barcode')) tabItems.push({id:'barcode',label:'Barcode',icon:'barcode'});
+  else tabItems.push({id:'barcode',label:'Barcode 🔒',icon:'barcode'});
+  var tabs=segTabs('ttab',tabItems,tTab);
   var c='';
   if(tTab==='qr'){
     c=groupTitle('Content')+group(
@@ -4702,10 +6155,14 @@ function renderUebersetzer(tab){
   stopLive();
   trTab=tab||trTab||'text';
   if(trTab!=='text'&&trTab!=='live') trTab='text';
-  var tabs=segTabs('trtab',[
-    {id:'text',label:'Text',icon:'translate'},
-    {id:'live',label:'Live',icon:'mic'}
-  ],trTab);
+  if(trTab==='live' && !canUseFeature('live')){
+    try{ showPaywall(); toast(t('pay.need_plus')); }catch(e){}
+    trTab='text';
+  }
+  var trItems=[{id:'text',label:'Text',icon:'translate'}];
+  if(canUseFeature('live')) trItems.push({id:'live',label:'Live',icon:'mic'});
+  else trItems.push({id:'live',label:'Live 🔒',icon:'mic'});
+  var tabs=segTabs('trtab',trItems,trTab);
   function opts(sel){return Object.keys(LANGS).map(function(k){return '<option value="'+k+'"'+(k===sel?' selected':'')+'>'+LANGS[k]+'</option>';}).join('');}
   var c='';
   if(trTab==='text'){
@@ -5099,7 +6556,7 @@ function stopDbMeter(saveHist){
   if(saveHist&&wasRunning&&dbMax>-55){
     var dur=Math.max(1,Math.round((Date.now()-dbStartedAt)/1000));
     var label=dbMax>-15?'Very loud':dbMax>-25?'Loud':dbMax>-40?'Normal':dbMax>-50?'Soft':'Quiet';
-    pushHistNow('dbHist','Peak '+dbMax.toFixed(1)+' dB', label+' · '+dur+'s session', dbMax.toFixed(1)+' dB');
+    pushHistNow('dbHist','Peak ca. '+Math.round(dbMax+90)+' dB', label+' · '+dur+'s session', Math.round(dbMax+90)+' dB');
     renderHistList('dbHist');
   }
 }
@@ -5323,8 +6780,8 @@ function startDbMeter(){
       if(disp>dbMax) dbMax=disp;
       var pct=Math.round(((disp+60)/60)*100);
       var el=$('dbVal'), bar=$('dbBar'), hint=$('dbHint'), peak=$('dbPeak');
-      if(el) el.textContent=(disp>-55?disp.toFixed(1):'0')+' dB';
-      if(peak) peak.textContent=dbMax>-55?dbMax.toFixed(1)+' dB':'0';
+      if(el) el.textContent=(disp>-55?Math.round(disp+90):'0')+' dB';
+      if(peak) peak.textContent=dbMax>-55?Math.round(dbMax+90)+' dB':'0';
       if(bar){bar.style.width=pct+'%'; bar.style.background=pct>80?'var(--danger)':pct>50?'#FF9F0A':'var(--btn)';}
       if(hint){
         if(pct<15) hint.textContent='Quiet / silence';
@@ -5510,7 +6967,7 @@ function removeBackgroundSimple(){
 
   // Fallback: free public API (picwish-style / alternative) via base64 if CDN fails
   function runExternalApi(){
-    toast('Trying online service…');
+    return Promise.reject(new Error('disabled'));
     var c=document.createElement('canvas');
     var maxSide=1280;
     var sw=imgSrc.naturalWidth||imgSrc.width, sh=imgSrc.naturalHeight||imgSrc.height;
@@ -5575,88 +7032,27 @@ function downloadImageEdit(){
 
 /* ---------- Always-on voice commands ---------- */
 var voiceRec=null, voiceActive=false, voiceLoop=false, voiceRestartTimer=null, voicePaused=false, voiceArmed=false, voiceArmedTimer=null;
-function voiceIntentDocs(){
-  // Descriptive intents: names + what the tool *does* (DE/EN + common other langs)
-  return [
-    {id:'coin', texts:[
-      'münzwurf','münze','münze werfen','kopf oder zahl','coin flip','toss coin','flip a coin',
-      'pièce','pile ou face','moneda','cara o cruz','moneta','testa o croce'
-    ]},
-    {id:'rad', texts:[
-      'glücksrad','rad drehen','rad','wheel','spin the wheel','roue','ruleta','ruota','çark',
-      'zufall rad','entscheidungsrad','namen rad'
-    ]},
-    {id:'zufall', texts:[
-      'zufall','random','aléatoire','aleatorio','casuale','losowy','rastgele','случайный',
-      'etwas zufälliges','entscheiden lassen'
-    ]},
-    {id:'stopwatch', texts:[
-      'stoppuhr','stopwatch','chronometer','zeit stoppen','zeitnahme','runde messen',
-      'cronómetro','cronometro','stoper','секундомер','秒表'
-    ]},
-    {id:'timer', texts:[
-      'timer','minuterie','wecker','countdown','minuten einstellen','zeit einstellen',
-      'temporizador','temporizzatore','minutnik','таймер','计时器','kurzzeitwecker'
-    ]},
-    {id:'date', texts:[
-      'datum','date','datumsrechner','tage berechnen','wie viele tage','zeitraum',
-      'fecha','data','tarih','дата','日期','kalender rechner'
-    ]},
-    {id:'zeit', texts:[
-      'zeit','time','uhr','heure','tiempo','tempo','czas','zaman','время','时间',
-      'zeit tools','zeit werkzeuge'
-    ]},
-    {id:'live', texts:[
-      'live dolmetscher','live interpreter','live übersetzen','simultan','dolmetschen',
-      'gespräch übersetzen','zwei sprachen sprechen','interprète live'
-    ]},
-    {id:'uebersetzer', texts:[
-      'übersetzer','translate','translator','übersetzen','text übersetzen','traduire','traducir',
-      'tradurre','tłumacz','çevir','vertalen','перевод','翻译','翻訳','번역','ترجمة',
-      'sprache ändern','in eine andere sprache'
-    ]},
-    {id:'qr', texts:[
-      'qr','qr code','qr-code','code qr','qr generieren','qr erstellen'
-    ]},
-    {id:'barcode', texts:[
-      'barcode','strichcode','code-barres','código de barras','barkod','ean','code 128'
-    ]},
-    {id:'tools', texts:[
-      'codes','barcode und qr','code tools'
-    ]},
-    {id:'finanzen', texts:[
-      'finanzen','finance','prozent','steuer','trinkgeld','rechnung teilen','währung',
-      'umrechnen geld','currency','percent','tax','split bill','wechselkurs',
-      'finances','finanzas','finans','финансы'
-    ]},
-    {id:'sound', texts:[
-      'lautstärke','db','dezibel','sound level','geräusch','wie laut','lärm messen',
-      'db meter','sonomètre','volumen messen'
-    ]},
-    {id:'level', texts:[
-      'wasserwaage','spirit level','waage halten','gerade','horizontal messen',
-      'niveau','nivel','livella','neigung'
-    ]},
-    {id:'compass', texts:[
-      'kompass','compass','richtung','norden','wo ist norden','heading','himmelsrichtung',
-      'boussole','brújula','bussola','pusula','компас','指南针','コンパス','나침반'
-    ]},
-    {id:'dbmeter', texts:[
-      'sensoren','sensors','sensor','db meter','messgeräte'
-    ]},
-    {id:'bilder', texts:[
-      'bild','foto','photo','image','bildbearbeitung','photo edit','image edit',
-      'filter','zuschneiden','crop','hintergrund','background','hintergrund entfernen',
-      'hintergrund weg','freistellen','freisteller','remove background','bild bearbeiten',
-      'foto bearbeiten','ausschnitt','sepia','schwarzweiß'
-    ]},
-    {id:'rechner', texts:[
-      'rechner','calculator','taschenrechner','rechnen','calc','calculateur','calculadora',
-      'calcolatrice','kalkulator','калькулятор','计算器','計算機','계산기','plus minus',
-      'mathe','berechnen'
-    ]}
-  ];
-}
+function voiceIntentDocs(){ return [
+  {id:'rechner', texts:['rechner','taschenrechner','rechnen','berechnen','mathe','plus minus','zahl ausrechnen','das ding zum rechnen','wo man plus tippt','schulrechner','mathehilfe','formelrechner','zahlen addieren','multiplizieren','dividieren','wurzel ziehen','prozent im kopf nee hier','calc app','tipprechner','display mit tasten','rechner öffnen','mathe tool','etwas ausrechnen','hilfe bei mathe','den blauen rechner','calculator','calc','do math','add numbers','math tool','compute','calculate','plus and minus','the number pad thing','school calculator','math helper','multiply divide','square root','percentage calc','open calculator','math app','numeric keypad','solve equation','quick calc','pocket calculator','count something','figure out a number','basic calculator','scientific-ish calc','math buttons']},
+  {id:'coin', texts:['münzwurf','münze','münze werfen','kopf oder zahl','münze drehen','zufallsmünze','entscheidungsmünze','wirf eine münze','kopf zahl spiel','münzwurf starten','die münze','münzenspiel','ob kopf oder zahl','zufall kopf zahl','münze tippen','losentscheid münze','faire entscheidung münze','münze animieren','coin ding','das münztool','münze bitte','kopf oder zahl öffnen','münzwurf tool','münze random','coin flip','toss a coin','flip a coin','heads or tails','coin toss','flip the coin','heads tails','coin decision','random coin','toss coin','open coin flip','coin tool','fair coin','spin a coin','coin game','decide with coin','heads or tails tool','coin flipper','virtual coin','coin tosser','flip for me','coin please','the coin thing','random heads tails','coin animation']},
+  {id:'rad', texts:['glücksrad','rad','rad drehen','entscheidungsrad','namen rad','drehrad','zufallsrad','spinner rad','rad mit namen','rad zum entscheiden','glücksrad öffnen','das rad','rad tool','liste drehen','gewinner rad','spin rad','rad starten','namen drehen','rad der entscheidung','rad spiel','rad tippen','wheel','spin the wheel','decision wheel','name wheel','prize wheel','spin wheel','random wheel','wheel of names','open wheel','wheel tool','spin for me','wheel spinner','fortune wheel','names spinner','decision spinner','turn the wheel','wheel game','spin list','pick with wheel','wheel please','the wheel thing','random spinner wheel','lucky wheel','wheel of fortune-ish','spin names']},
+  {id:'zufall', texts:['zufall','zufallstools','random','etwas zufälliges','zufall wählen','random tools','zufällige entscheidung','zufallsbereich','glückssachen','random ding','zufall öffnen','random öffnen','zufall menu','zufälliges tool','lotterie light','random section','chance tools','luck tools','randomize','pick random','random stuff','open random','random menu','chance games','random helpers','the random tools','lucky tools','dice coin wheel area','random category','zufall kategorie']},
+  {id:'stopwatch', texts:['stoppuhr','stopwatch','zeit stoppen','zeitnahme','runde messen','lap timer','stoppuhr starten','uhr zum stoppen','sport uhr','rundenzeit','chrono','zeit läuft stoppen','messuhr zeit','stop die zeit','stoppuhr tool','timer stop','chronometer','open stopwatch','start stopwatch','lap time','time a run','sports timer','stop the clock','measure time','elapsed time','stopwatch tool','race timer','lap counter','stopwatch app','time something','hold to time','stopwatch please','the stopwatch','chrono timer','running timer','interval stopwatch']},
+  {id:'timer', texts:['timer','countdown','wecker','minuten einstellen','kurzzeitwecker','eieruhr','timer stellen','timer starten','countdown timer','minuten timer','timer tool','zeit einstellen','alarm light','timer bitte','kochtimer','pomodoro light','set a timer','kitchen timer','egg timer','minutes timer','open timer','start timer','timer app','count down','set minutes','alarm timer','short timer','timer please','the timer','timer for cooking','countdown clock','minute countdown','set countdown','timer now']},
+  {id:'date', texts:['datum','datumsrechner','tage berechnen','wie viele tage','zeitraum','kalender rechner','tage zwischen','datum differenz','tage zählen','datum tool','kalenderhilfe','von bis tage','datumsspannen','tage bis','datum ausrechnen','wochentag','date calculator','days between','how many days','date difference','date span','open date tool','count days','calendar math','days until','date range','day counter','date tool','days from to','weekday helper','date please','the date calculator','span of days','days between dates','date math','calendar days']},
+  {id:'zeit', texts:['zeit','zeit tools','uhr tools','time tools','zeitbereich','zeitmenü','stoppuhr und timer','zeit sachen','time section','open time','zeit öffnen','time menu','clock tools','timing tools','time helpers','zeit kategorie','time category','timers area','stopwatch and timer','date and time tools','zeit ding','the time tools','time please','timing section','clock section','zeit bitte']},
+  {id:'live', texts:['live dolmetscher','live übersetzen','simultan','dolmetschen','gespräch übersetzen','zwei sprachen sprechen','live interpreter','live translate','simultaneous translate','live übersetzer','gesprächshilfe sprache','dolmetscher tool','live sprachen','sprechen und übersetzen','live mode übersetzer','open live interpreter','live translation','talk and translate','conversation translate','interpreter mode','live speech translate','two language talk','hands free translate','live dolmetschen','interpreter tool','live translate mode','speak translate live','bilingual talk','live interpreter please','the live translator','simultaneous interpreter','live language']},
+  {id:'uebersetzer', texts:['übersetzer','übersetzen','text übersetzen','translator','translate','sprache ändern','in andere sprache','übersetzung','text translator','übersetzer öffnen','sprachtool','fremdsprachig','übersetze das','translation tool','open translator','translate text','language translate','change language of text','translator app','translate please','the translator','text translation','translate something','language tool','übersetzer tool','translate for me','translation please','word translate','sentence translate','language converter']},
+  {id:'qr', texts:['qr','qr code','qr-code','qr generieren','qr erstellen','code qr','qr tool','qr machen','qr aus text','qr öffnen','qrcode','qr bitte','link als qr','qr generator','make qr code','create qr','generate qr','qr from text','open qr','qr code tool','qr please','the qr maker','qr barcode square','scan-ready qr','qr image','build qr','qr link','qr code generator','make a qr']},
+  {id:'barcode', texts:['barcode','strichcode','ean','code 128','barcode generieren','strichcode machen','barcode tool','barcode erstellen','ean code','barcode öffnen','strichcode tool','barcode bitte','produktcode','barcode generator','make barcode','create barcode','open barcode','barcode please','the barcode tool','ean barcode','code39','linear barcode','barcode from numbers','generate barcode','barcode maker','stripes code','product barcode','barcode app','barcode lines','barcode now','strichcode bitte']},
+  {id:'tools', texts:['codes','qr und barcode','code tools','tools codes','barcode und qr','code bereich','codes öffnen','code tools öffnen','qr barcode menu','code section','tools codes menu','codes category','open codes','code makers','qr barcode tools','the code tools','barcode qr section','codes please','code utilities','generator codes','tools for codes']},
+  {id:'finanzen', texts:['finanzen','prozent','steuer','trinkgeld','rechnung teilen','währung','wechselkurs','geld umrechnen','finanzen öffnen','prozentrechner','steuerrechner','trinkgeld rechner','split bill','finanz tool','geld sachen','finance','percent','tax','tip calculator','split the bill','currency converter','exchange rate','open finance','money tools','percent calc','tax calc','tip calc','finance please','the finance tools','currency tool','money math','bill split','finance section','geld tool']},
+  {id:'sound', texts:['lautstärke','db','dezibel','geräusch','wie laut','lärm messen','db meter','sound level','volumen messen','lautstärkemesser','pegelmesser','mikrofon lautstärke','wie laut ist es','lärmtool','db messer sound','open sound meter','decibel meter','noise level','how loud','measure volume','sound meter','db tool','loudness meter','ambient noise','mic level','sound please','the db meter','measure noise','volume level tool','decibels','sound check','lärm bitte']},
+  {id:'level', texts:['wasserwaage','spirit level','gerade','horizontal','neigung','waage halten','libelle','wasserwaage öffnen','ob es gerade ist','neigungsmesser','level tool','phone level','level the phone','spirit level tool','open level','is it level','horizontal check','tilt meter','bubble level','level please','the spirit level','check level','flat surface check','inclination','level sensor','gerade halten','wasserwaage tool','level app','bubble tool','phone water level','level now']},
+  {id:'compass', texts:['kompass','richtung','norden','wo ist norden','himmelsrichtung','kompass öffnen','nadel kompass','richtung finden','heading','compass','where is north','open compass','compass tool','north finder','direction tool','compass please','the compass','magnetic direction','find north','which way north','compass app','bearing','orientation north','compass needle','direction please','himmelsrichtungen','kompass tool','navigate direction','point north','compass now','richtung tool','norden finden']},
+  {id:'dbmeter', texts:['sensoren','sensors','messgeräte','db und waage','sensor tools','sensoren öffnen','sensors menu','sensor section','measurement tools','open sensors','sensors please','the sensors','db level compass area','sensor kategorie','mess sensoren','device sensors','phone sensors','sensor tools menu','sensors category','messgeräte öffnen','sensor ding']},
+  {id:'bilder', texts:['bild','foto','photo','image','bildbearbeitung','foto bearbeiten','filter','zuschneiden','crop','hintergrund','hintergrund entfernen','hintergrund weg','freistellen','bild bearbeiten','foto tool','image edit','photo edit','remove background','open image editor','crop photo','photo filters','edit picture','image tool','picture editor','cut out background','bg remove','photo please','the image editor','edit image','filter photo','crop image','background remover','bild tool','foto filter','ausschnitt','schwarzweiß','sepia filter','image please']},
+]; }
 function normalizeVoice(t){
   try{ return String(t||'').toLowerCase().replace(/[^\p{L}\p{N}\s]/gu,' ').replace(/\s+/g,' ').trim(); }
   catch(e){ return String(t||'').toLowerCase().replace(/[^a-z0-9äöüßàáâãåæçèéêëìíîïñòóôõøùúûüýÿ\s]/gi,' ').replace(/\s+/g,' ').trim(); }
@@ -5714,6 +7110,7 @@ function matchVoiceCommand(text){
 }
 function executeVoiceCommand(key){
   if(!key) return;
+  if(isLocked() && !isPaid()){ try{ showPaywall(); }catch(e){} return; }
   var map={
     rechner:function(){ go('rechner'); },
     zeit:function(){ go('zeit'); },
@@ -5827,15 +7224,68 @@ function startVoiceListenOnce(){
   try{ rec.start(); }catch(e){ voiceActive=false; scheduleVoiceRestart(700); }
 }
 function startVoiceLoop(){
-  var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-  if(!SR) return;
-  if(location.protocol==='file:') return;
-  if(voiceLoop) return;
-  voiceLoop=true;
-  scheduleVoiceRestart(500);
+  /* continuous listening disabled — use Mic button */
+  voiceLoop=false;
 }
-function pauseVoiceForMic(){ voicePaused=true; try{ if(voiceRec) voiceRec.stop(); }catch(e){} }
-function resumeVoiceAfterMic(){ voicePaused=false; if(voiceLoop) scheduleVoiceRestart(500); }
+function pauseVoiceForMic(){ voicePaused=true; try{ stopMicVoice(); }catch(e){} }
+function resumeVoiceAfterMic(){ voicePaused=false; }
+
+function setMicBtnListening(on){
+  var b=$('tabMic');
+  if(!b) return;
+  if(on) b.classList.add('listening');
+  else b.classList.remove('listening');
+}
+function stopMicVoice(){
+  voiceArmed=false;
+  voiceActive=false;
+  setMicBtnListening(false);
+  if(voiceRestartTimer){ clearTimeout(voiceRestartTimer); voiceRestartTimer=null; }
+  if(voiceRec){
+    try{ voiceRec.onend=null; voiceRec.onerror=null; voiceRec.onresult=null; voiceRec.stop(); }catch(e){}
+    try{ voiceRec.abort(); }catch(e){}
+    voiceRec=null;
+  }
+}
+function startMicVoice(){
+  if(voicePaused) return;
+  if(typeof liveLoop!=='undefined' && liveLoop){ try{toast('Mic busy');}catch(e){} return; }
+  if(typeof dbRunning!=='undefined' && dbRunning){ try{toast('Mic busy');}catch(e){} return; }
+  if(typeof recActive!=='undefined' && recActive){ try{toast('Mic busy');}catch(e){} return; }
+  var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){ try{toast('Speech not supported');}catch(e){} return; }
+  if(location.protocol==='file:'){ try{toast('Needs https');}catch(e){} return; }
+  stopMicVoice();
+  voiceArmed=true;
+  var rec=new SR(); voiceRec=rec;
+  var lang=(typeof currentUiLang==='function'?currentUiLang():null)||P.uiLang||'en';
+  try{ rec.lang=(typeof langLocale==='function'?langLocale(lang):lang)||'en-US'; }catch(e){ rec.lang='en-US'; }
+  rec.interimResults=false; rec.maxAlternatives=5; rec.continuous=false;
+  voiceActive=true;
+  setMicBtnListening(true);
+  try{ toast('Listening…'); }catch(e){}
+  rec.onresult=function(ev){
+    var alts=[];
+    try{ for(var i=0;i<ev.results[0].length;i++) alts.push(ev.results[0][i].transcript||''); }catch(e){}
+    if(!alts.length){ try{ alts.push((ev.results[0]&&ev.results[0][0]&&ev.results[0][0].transcript)||''); }catch(e){} }
+    var hit=null;
+    for(var a=0;a<alts.length;a++){ hit=matchVoiceCommand(alts[a]); if(hit) break; }
+    if(hit) executeVoiceCommand(hit);
+    else try{ toast('Not recognized'); }catch(e){}
+    stopMicVoice();
+  };
+  rec.onerror=function(ev){
+    voiceActive=false;
+    setMicBtnListening(false);
+    var err=ev&&ev.error?ev.error:'';
+    if(err==='not-allowed'||err==='service-not-allowed') try{ toast('Mic permission denied'); }catch(e){}
+    else if(err==='no-speech') try{ toast('No speech'); }catch(e){}
+    stopMicVoice();
+  };
+  rec.onend=function(){ voiceActive=false; setMicBtnListening(false); voiceRec=null; };
+  try{ rec.start(); }catch(e){ stopMicVoice(); try{toast('Mic failed');}catch(x){} }
+}
+
 
 /* ---------- Live Interpreter (continuous, hands-free) ---------- */
 var liveRec=null, liveActive=false, liveSide='a', liveReq=0, liveLoop=false, liveSpeaking=false, liveRestartTimer=null, liveVoicesReady=false;
@@ -6112,7 +7562,7 @@ function renderLegal(kind){
     h+='<h3>Controller</h3>'+contact+
       '<h3>Local storage</h3><p>Settings, timers, inputs and exchange-rate cache are stored exclusively locally in the browser (localStorage) on your device. There is no account, no tracking and no advertising cookies. Under Settings → Data you can delete everything.</p>'+
       '<h3>External services</h3><p>When you open the app and use certain features, connections to third parties are established and your IP address is transmitted as a technical necessity:</p>'+
-      '<p>• <b>Google Fonts</b> (fonts.googleapis.com): loading fonts on start.<br>• <b>MyMemory</b> (api.mymemory.translated.net): translator – the entered text and language pair are sent.<br>• <b>QR Server</b> (api.qrserver.com): QR code – the entered text is sent.<br>• <b>Frankfurter</b> (api.frankfurter.app): exchange rates – only the currency pair is requested.<br>• <b>Barcode</b> is generated offline on your device (Code 128, Code 39, EAN-13) – nothing is sent.<br>• <b>Image background removal</b> (@imgly via jsDelivr CDN): AI model is downloaded to your device; the photo is processed locally in the browser (not uploaded). If the CDN is blocked, a fallback online service may be tried.<br>• <b>Voice commands</b>: on-device speech recognition only (no cloud AI key). Activated by saying “Shortcut”.</p>'+
+      '<p>• <b>Google Fonts</b> (fonts.googleapis.com): loading fonts on start.<br>• <b>MyMemory</b> (api.mymemory.translated.net): translator – the entered text and language pair are sent.<br>• <b>QR Server</b> (api.qrserver.com): QR code – the entered text is sent.<br>• <b>Frankfurter</b> (api.frankfurter.app): exchange rates – only the currency pair is requested.<br>• <b>Barcode</b> is generated offline on your device (Code 128, Code 39, EAN-13) – nothing is sent.<br>• <b>Image background removal</b> (@imgly via jsDelivr CDN): AI model is downloaded to your device; the photo is processed locally in the browser (not uploaded).<br>• <b>Lemon Squeezy</b> (checkout and api.lemonsqueezy.com license check): license key and a device name are sent; payment is handled by Lemon Squeezy.<br>• <b>Voice commands</b>: browser speech recognition via the Mic button (no cloud AI key).</p>'+
       '<p>Legal basis is Art. 6(1)(f) GDPR (providing the requested function). Services are contacted only when used or when the page loads.</p>'+
       '<h3>Your rights</h3><p>You have the right of access, rectification, erasure, restriction of processing, data portability and objection, as well as the right to lodge a complaint with a data protection supervisory authority (Art. 15 to 21, 77 GDPR).</p>';
   }
@@ -6254,16 +7704,16 @@ $('body').addEventListener('click',function(e){
       if($('dbLog')) $('dbLog').disabled=true;
       if($('dbVal')) $('dbVal').textContent='0 dB';
       if($('dbBar')) $('dbBar').style.width='0%';
-      if($('dbPeak')) $('dbPeak').textContent=dbMax>-55?dbMax.toFixed(1)+' dB':'0';
+      if($('dbPeak')) $('dbPeak').textContent=dbMax>-55?Math.round(dbMax+90)+' dB':'0';
     }else startDbMeter();
     return;
   }
   if(el.closest('#dbLog')){
     if(!dbRunning||dbCurrent<=-55){toast('Nothing to log');return;}
     var label=dbCurrent>-15?'Very loud':dbCurrent>-25?'Loud':dbCurrent>-40?'Normal':dbCurrent>-50?'Soft':'Quiet';
-    pushHistNow('dbHist', dbCurrent.toFixed(1)+' dB', label+' · snapshot', dbCurrent.toFixed(1)+' dB');
+    pushHistNow('dbHist', 'ca. '+Math.round(dbCurrent+90)+' dB', label+' · snapshot', Math.round(dbCurrent+90)+' dB');
     renderHistList('dbHist');
-    toast('Logged '+dbCurrent.toFixed(1)+' dB');
+    toast('Logged ca. '+Math.round(dbCurrent+90)+' dB');
     return;
   }
   if((t=el.closest('[data-trtab]'))){
@@ -6428,7 +7878,7 @@ function bindSwipe(el, onSwipe, opts){
 bindSwipe(document.querySelector('.phone-frame'),function(delta){
   if($('screen').hidden) return;
   switchToolTab(delta);
-},{ignore:function(e){ return !!(e.target.closest('footer')||e.target.closest('.calc-grid')||e.target.closest('.sw-pad')||e.target.closest('.tm-pad')); }});
+},{ignore:function(e){ return !!(e.target.closest('footer')||e.target.closest('.calc-grid')||e.target.closest('.sw-pad')||e.target.closest('.tm-pad')||e.target.closest('input[type=range]')); }});
 /* Footer: swipe Home ↔ Settings */
 bindSwipe(document.querySelector('footer'),function(delta){
   switchFooter(delta);
@@ -6448,7 +7898,100 @@ if(P.uiLang){ try{ document.documentElement.lang=P.uiLang; }catch(e){} }
 applyUiLang();
 updateLocStatus();
 showHome();
-try{ startVoiceLoop(); }catch(e){}
+/* voice: mic button only */
+
+(function(){
+  function bindSub(){
+    var u1=document.getElementById('btnUnlockPremium');
+    var u2=document.getElementById('btnUnlockPaywall');
+    var c=document.getElementById('paywallClose');
+    if(u1 && !u1._b){ u1._b=1; u1.addEventListener('click', function(){ unlockPremium(); }); }
+    if(u2 && !u2._b){ u2._b=1; u2.addEventListener('click', function(){ unlockPremium(); }); }
+    if(c && !c._b){ c._b=1; c.addEventListener('click', function(){ hidePaywall(); }); }
+    try{ updateSubStatusUI(); }catch(e){}
+  }
+  bindSub();
+  setTimeout(bindSub, 400);
+  
+document.addEventListener('click', function(ev){
+  var b = ev.target && ev.target.closest && ev.target.closest('[data-seg="ttab"][data-id="barcode"], .seg-btn[data-id="barcode"]');
+  if(b && !canUseFeature('barcode')){
+    ev.preventDefault(); ev.stopPropagation();
+    try{ showPaywall(); toast(t('pay.need_plus')); }catch(e){}
+  }
+  var l = ev.target && ev.target.closest && ev.target.closest('[data-seg="trtab"][data-id="live"], .seg-btn[data-id="live"]');
+  if(l && !canUseFeature('live')){
+    ev.preventDefault(); ev.stopPropagation();
+    try{ showPaywall(); toast(t('pay.need_plus')); }catch(e){}
+  }
+}, true);
+
+  /* Event delegation — works even if modals are after the script */
+  if(!window._gateBound){
+    window._gateBound = true;
+    document.addEventListener('click', function(ev){
+      /* Close manage modal: back button or backdrop */
+      if(ev.target && ev.target.id === 'cancelModal'){
+        try{ hideCancelModal(); }catch(e){}
+        return;
+      }
+      var back = ev.target && ev.target.closest ? ev.target.closest('#btnCancelBack, #btnCancelDismiss') : null;
+      if(back){
+        ev.preventDefault();
+        ev.stopPropagation();
+        try{ hideCancelModal(); }catch(e){}
+        return;
+      }
+      var planEl = ev.target && ev.target.closest ? ev.target.closest('#payPlanList .price-card[data-plan]') : null;
+      if(planEl){
+        ev.preventDefault();
+        ev.stopPropagation();
+        var pl = planEl.getAttribute('data-plan');
+        selectPlan(pl);
+        /* Tap plan → go straight to Lemon checkout */
+        try{ openSelectedPlanCheckout(); }catch(e){}
+        return;
+      }
+      var t = ev.target && ev.target.closest ? ev.target.closest('#btnStartTrial, #btnStartTrialSettings, #btnUnlockPaywall, #btnPayContinue, #btnSubPlans, #btnApplyLicense, #btnPaywallLater') : null;
+      if(!t) return;
+      var id = t.id;
+      if(id==='btnPaywallLater'){ ev.preventDefault(); try{ hidePaywall(); }catch(e){} }
+      else if(id==='btnStartTrial' || id==='btnStartTrialSettings'){
+        ev.preventDefault();
+        try{ startFreeTrial(); }catch(e){ console.error(e); }
+      } else if(id==='btnUnlockPaywall'){
+        ev.preventDefault();
+        try{ unlockPremium(); }catch(e){}
+      } else if(id==='btnPayContinue'){
+        ev.preventDefault();
+        try{ openSelectedPlanCheckout(); }catch(e){}
+      } else if(id==='btnApplyLicense'){
+        ev.preventDefault();
+        var inp=document.getElementById('licenseKeyIn');
+        try{ applyLicenseKey(inp && inp.value); }catch(e){}
+      } else if(id==='btnSubPlans'){
+        ev.preventDefault();
+        try{
+          if(!isPaid()) showPaywall();
+          else showCancelModal();
+        }catch(e){}
+      }
+    }, true);
+  }
+  function runGateBoot(){
+    try{ handleCheckoutReturn(); }catch(e){}
+    try{ revalidateLicense(true); }catch(e){}
+    try{
+      if(isPremium()){ hideWelcome(); hidePaywall(); }
+      else if(!hasStartedTrial()) showWelcome();
+      else if(isLocked()) showPaywall();
+      updateSubStatusUI();
+    }catch(e){ console.error(e); }
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', runGateBoot);
+  else setTimeout(runGateBoot, 0);
+})();
+
 maybeAutoDetectLang();
 try{
   var qOpen=new URLSearchParams(location.search).get('open');
@@ -6498,7 +8041,7 @@ if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){
       var phone = Math.min(screen.width, screen.height) <= 500;
       var block;
       if (phone) block = isLandscape();
-      else block = window.innerWidth > window.innerHeight * 1.15; /* großzügiger Spielraum: erst deutlich breiter als hoch */
+      else block = false; /* großzügiger Spielraum: erst deutlich breiter als hoch */
 
       document.documentElement.classList.toggle('og-on', block);
       if (!block) return;
@@ -6517,5 +8060,146 @@ if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){
 })();
 
 </script>
+
+
+<div id="welcomeTrial" class="gate-modal" hidden>
+  <div class="sub-sheet">
+    <div class="sub-handle" aria-hidden="true"></div>
+    <p class="sub-kicker" data-i18n="welcome.badge">3 days free · Ad-free</p>
+    <h2 class="sub-title" data-i18n="welcome.title">All tools. Zero ads.</h2>
+        <div class="sub-benefits" aria-hidden="true">
+      <span>Ad-free</span><span>All tools</span><span>No account</span>
+    </div>
+<p class="sub-lead" data-i18n="welcome.text">3 Tage kostenlos — ohne Werbung, ohne Account. Danach bleibst du für den Preis eines Kaffees:</p>
+            
+    
+    
+    
+    <div class="price-stack">
+      <div class="price-card">
+        <h3>Mini</h3>
+        <div class="price-amount">€0.49<small>/ month</small></div>
+        
+      <ul class="price-feats">
+        <li>Ad-free</li>
+        <li>Core tools (calc, time, random…)</li>
+        <li>QR · Finance · Text translate</li>
+        <li class="no">Barcode · Live · Image edit</li>
+      </ul>
+      </div>
+      <div class="price-card price-card-rec">
+        <div class="price-card-badge">★ Recommended</div>
+        <h3>Basic</h3>
+        <div class="price-amount">€0.99<small>/ month</small></div>
+        
+      <ul class="price-feats">
+        <li>Ad-free</li>
+        <li>All tools unlocked</li>
+        <li>Barcode · Live translate · Image edit</li>
+        <li>Sensors &amp; everything else</li>
+      </ul>
+      </div>
+      <div class="price-card">
+        <h3>Lifetime</h3>
+        <div class="price-amount">€9.99<small>one-time</small></div>
+        
+      <ul class="price-feats">
+        <li>Same as Basic — all tools</li>
+        <li>Ad-free forever</li>
+        <li>Pay once · no subscription</li>
+      </ul>
+      </div>
+    </div>
+
+
+
+<button type="button" class="btn sub-cta" id="btnStartTrial" data-i18n="welcome.start">Gratis starten · 3 Tage</button>
+    <p class="sub-fine" data-i18n="welcome.foot">Checkout via Lemon Squeezy · cancel anytime in the portal.</p>
+  </div>
+</div>
+
+<div id="paywall" class="gate-modal" hidden>
+  <div class="sub-sheet">
+    <div class="sub-handle" aria-hidden="true"></div>
+    <p class="sub-kicker danger" data-i18n="pay.badge">Trial ended</p>
+    <h2 class="sub-title" data-i18n="pay.title">Subscribe to continue</h2>
+        <div class="sub-benefits" aria-hidden="true">
+      <span>Ad-free</span><span>All tools</span><span>No account</span>
+    </div>
+<p class="sub-lead" data-i18n="pay.text">Testphase vorbei. Wähle einen Plan — alle Tools, 100 % werbefrei.</p>
+            
+    
+    
+    
+    <div class="price-stack" id="payPlanList">
+      <button type="button" class="price-card" data-plan="mini_m" aria-pressed="false">
+        <h3>Mini</h3>
+        <div class="price-amount">€0.49<small>/ month</small></div>
+        <span class="price-cta-btn">Choose Mini</span>
+        
+      <ul class="price-feats">
+        <li>Ad-free</li>
+        <li>Core tools (calc, time, random…)</li>
+        <li>QR · Finance · Text translate</li>
+        <li class="no">Barcode · Live · Image edit</li>
+      </ul>
+      </button>
+      <button type="button" class="price-card price-card-rec" data-plan="plus_m" aria-pressed="false">
+        <div class="price-card-badge">★ Recommended</div>
+        <h3>Basic</h3>
+        <div class="price-amount">€0.99<small>/ month</small></div>
+        <span class="price-cta-btn">Choose Basic</span>
+        
+      <ul class="price-feats">
+        <li>Ad-free</li>
+        <li>All tools unlocked</li>
+        <li>Barcode · Live translate · Image edit</li>
+        <li>Sensors &amp; everything else</li>
+      </ul>
+      </button>
+      <button type="button" class="price-card" data-plan="lifetime" aria-pressed="false">
+        <h3>Lifetime</h3>
+        <div class="price-amount">€9.99<small>one-time</small></div>
+        <span class="price-cta-btn">Choose Lifetime</span>
+        
+      <ul class="price-feats">
+        <li>Same as Basic — all tools</li>
+        <li>Ad-free forever</li>
+        <li>Pay once · no subscription</li>
+      </ul>
+      </button>
+    </div>
+
+    <div class="sub-actions">
+      <button type="button" class="btn sub-cta" id="btnPayContinue" data-i18n="pay.open_bmc">Continue to checkout</button>
+      <button type="button" class="btn ghost sub-secondary" id="btnUnlockPaywall" data-i18n="pay.unlock">I’ve paid — unlock</button>
+      <button type="button" class="btn ghost sub-secondary" id="btnPaywallLater">Continue with free tools</button>
+      <p class="sub-fine" id="licMsg" style="min-height:16px"></p>
+      <div class="pay-license">
+        <label for="licenseKeyIn">License key</label>
+        <div class="pay-license-row">
+          <input id="licenseKeyIn" type="text" autocomplete="off" placeholder="XXXX-XXXX-XXXX" />
+          <button type="button" class="btn" id="btnApplyLicense">Apply</button>
+        </div>
+      </div>
+    </div>
+    <p class="sub-fine" id="payCheckoutHint">Secure checkout via Lemon Squeezy · ad-free · cancel anytime in the customer portal.</p>
+  </div>
+</div>
+
+<div id="cancelModal" class="gate-modal" hidden>
+  <div class="sub-sheet">
+    <div class="sub-handle" aria-hidden="true"></div>
+    <p class="sub-kicker" data-i18n="pay.cancel_title">Manage subscription</p>
+    <h2 class="sub-title">Billing</h2>
+    <p class="sub-lead" data-i18n="pay.cancel_text">Cancel, change plan or update payment in the Lemon Squeezy customer portal (same email you used to pay).</p>
+    <div class="sub-actions" style="margin-top:8px">
+      <a class="btn sub-cta" id="btnCancelOpen" href="https://app.lemonsqueezy.com/my-orders" target="_blank" rel="noopener" style="text-align:center;text-decoration:none;line-height:48px">Cancel or change plan</a>
+      <button type="button" class="btn ghost sub-secondary" id="btnCancelChange">Open portal</button>
+      <button type="button" class="btn ghost sub-secondary" id="btnCancelDismiss" data-i18n="pay.cancel_back">Close</button>
+    </div>
+    <p class="sub-fine">Lemon Squeezy → My orders → Manage subscription</p>
+  </div>
+</div>
 </body>
 </html>
