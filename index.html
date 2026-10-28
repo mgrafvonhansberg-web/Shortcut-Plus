@@ -1929,7 +1929,7 @@ html[data-design="android"] .tm-pad button{
 }
 footer[hidden], footer.tool-hidden{display:none !important;}
 
-#orientGuard{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;flex-direction:column;gap:14px;padding:24px;text-align:center;color:#fff;font-family:"Schibsted Grotesk",system-ui,-apple-system,sans-serif;background:rgba(0,0,0,.5);-webkit-backdrop-filter:blur(60px) saturate(1.2);backdrop-filter:blur(60px) saturate(1.2)}html.og-on #orientGuard{display:flex}html.og-on .phone-frame{filter:blur(36px);pointer-events:none;user-select:none;-webkit-user-select:none}#orientGuard svg{width:84px;height:84px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}#orientGuard rect{transform-box:fill-box;transform-origin:center;animation:ogRot 2.6s ease-in-out infinite}#orientGuard b{font-size:20px;letter-spacing:-.02em}#orientGuard p{font-size:14px;opacity:.85;max-width:280px;line-height:1.4;margin:0}@keyframes ogRot{0%,20%{transform:rotate(-90deg)}60%,100%{transform:rotate(0)}}
+#orientGuard{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;flex-direction:column;gap:20px;padding:28px 24px;text-align:center;color:#fff;font-family:"Schibsted Grotesk",system-ui,-apple-system,sans-serif;background:rgba(0,0,0,.58);-webkit-backdrop-filter:blur(64px) saturate(1.25);backdrop-filter:blur(64px) saturate(1.25)}html.og-on #orientGuard{display:flex}html.og-on .phone-frame{filter:blur(36px);pointer-events:none;user-select:none;-webkit-user-select:none}#orientGuard .og-icon{width:140px;height:140px;display:grid;place-items:center;margin:4px 0 2px}#orientGuard .og-icon svg{width:120px;height:120px;overflow:visible;color:#fff}#orientGuard .og-icon svg *{fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}#orientGuard .og-icon svg .og-fill{fill:currentColor;stroke:none}#orientGuard .og-device{transform-box:fill-box;transform-origin:center center;animation:ogRot 2.6s cubic-bezier(.4,.05,.2,1) infinite}#orientGuard b{font-size:21px;font-weight:700;letter-spacing:-.02em}#orientGuard p{font-size:14px;opacity:.88;max-width:300px;line-height:1.45;margin:0}#orientGuard .og-device-name{display:inline-block;margin-top:2px;font-size:12.5px;font-weight:600;opacity:.7;letter-spacing:.02em}@keyframes ogRot{0%,14%{transform:rotate(-90deg)}58%,100%{transform:rotate(0deg)}}
 
 /* ---------- Footer: compact pill (hug buttons, readable size) ---------- */
 :root{
@@ -3167,7 +3167,7 @@ html[data-theme="dark"] .sub-handle{ background:rgba(255,255,255,.22); }
   </footer>
   </div>
 </div>
-<div id="orientGuard" role="alert" aria-live="assertive"><svg viewBox="0 0 48 48"><rect x="16" y="14" width="16" height="28" rx="4"/><path d="M10 18C12 10 20 6 28 8"/><polyline points="24 4 29 8 24 12"/></svg><b></b><p></p></div>
+<div id="orientGuard" role="alert" aria-live="assertive"><div class="og-icon" id="ogIcon"></div><b></b><p></p><span class="og-device-name" id="ogDeviceName"></span></div>
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 <div id="confetti" style="pointer-events:none;position:fixed;inset:0;overflow:hidden;z-index:80"></div>
 
@@ -6553,10 +6553,11 @@ function stopDbMeter(saveHist){
   if(dbStream){try{dbStream.getTracks().forEach(function(t){t.stop();});}catch(e){} dbStream=null;}
   if(dbCtx){try{dbCtx.close();}catch(e){} dbCtx=null;}
   dbAnalyser=null;
-  if(saveHist&&wasRunning&&dbMax>-55){
+  if(saveHist&&wasRunning&&dbMax>-85){
     var dur=Math.max(1,Math.round((Date.now()-dbStartedAt)/1000));
-    var label=dbMax>-15?'Very loud':dbMax>-25?'Loud':dbMax>-40?'Normal':dbMax>-50?'Soft':'Quiet';
-    pushHistNow('dbHist','Peak ca. '+Math.round(dbMax+90)+' dB', label+' · '+dur+'s session', Math.round(dbMax+90)+' dB');
+    var shown=Math.round(Math.max(0,Math.min(120,dbMax+94)));
+    var label=dbMax>-20?'Very loud':dbMax>-35?'Loud':dbMax>-50?'Normal':dbMax>-65?'Soft':'Quiet';
+    pushHistNow('dbHist','Peak ca. '+shown+' dB', label+' · '+dur+'s session', shown+' dB');
     renderHistList('dbHist');
   }
 }
@@ -6573,30 +6574,48 @@ function stopLevel(){
 
 function updateLevelUI(beta, gamma){
   levelBeta=beta; levelGamma=gamma;
-  // Use gamma for left-right tilt when phone is held upright in portrait; beta for forward
-  var tilt = gamma; // degrees, -90..90 typically when portrait
-  if(Math.abs(beta) > 45 && Math.abs(gamma) < 30){
-    // landscape-ish: use beta offset from 90
-    tilt = beta > 0 ? (beta - 90) : (beta + 90);
+  /* Spirit level:
+     - Flat (on table): beta≈0, gamma≈0 → use the larger of |beta|,|gamma| as tilt
+     - Upright portrait: beta≈±90 → left/right is gamma
+     - Upright landscape: gamma≈±90 → use beta offset
+  */
+  var absB = Math.abs(beta), absG = Math.abs(gamma);
+  var tilt, axisLabel;
+  if(absB < 45 && absG < 45){
+    /* mostly flat – show dominant axis tilt for bubble (horizontal = gamma) */
+    tilt = gamma;
+    axisLabel = 'flat';
+  } else if(absB >= absG){
+    /* upright-ish portrait: beta near ±90 */
+    tilt = gamma;
+    axisLabel = 'portrait';
+  } else {
+    /* upright landscape: gamma near ±90 */
+    tilt = beta;
+    axisLabel = 'landscape';
   }
-  tilt = Math.max(-30, Math.min(30, tilt));
-  var pct = 50 + (tilt / 30) * 45; // map ±30° to ~5%..95%
+  tilt = Math.max(-45, Math.min(45, tilt));
+  var pct = 50 + (tilt / 45) * 48;
+  pct = Math.max(2, Math.min(98, pct));
   var bubble = $('levelBubble');
   if(bubble) bubble.style.left = pct + '%';
   var ang = $('levelAngle');
+  var mag = Math.sqrt(beta*beta + gamma*gamma);
+  /* When flat, "level" means both axes near 0; when upright, only the side tilt */
+  var levelErr = (axisLabel === 'flat') ? Math.max(absB, absG) : Math.abs(tilt);
   if(ang){
-    var a = Math.abs(tilt);
     ang.textContent = (tilt>=0?'+':'') + tilt.toFixed(1) + '°';
-    ang.className = 'level-angle' + (a < 1.5 ? ' level-ok' : '');
+    ang.className = 'level-angle' + (levelErr < 1.5 ? ' level-ok' : '');
   }
   var bx = $('levelBeta'), gx = $('levelGamma');
-  if(bx) bx.textContent = (beta>=0?'+':'') + beta.toFixed(1) + '°';
-  if(gx) gx.textContent = (gamma>=0?'+':'') + gamma.toFixed(1) + '°';
+  if(bx){ bx.textContent = (beta>=0?'+':'') + beta.toFixed(1) + '°'; bx.className = 'val' + (absB < 1.5 && axisLabel==='flat' ? ' level-ok' : ''); }
+  if(gx){ gx.textContent = (gamma>=0?'+':'') + gamma.toFixed(1) + '°'; gx.className = 'val' + (absG < 1.5 && axisLabel==='flat' ? ' level-ok' : ''); }
   var st = $('levelStatus');
   if(st){
-    if(Math.abs(tilt) < 1.5) st.textContent = 'Level · hold steady';
-    else if(Math.abs(tilt) < 5) st.textContent = 'Almost level';
-    else st.textContent = tilt > 0 ? 'Tilt left' : 'Tilt right';
+    if(levelErr < 1.5) st.textContent = 'Level · hold steady';
+    else if(levelErr < 4) st.textContent = 'Almost level';
+    else if(axisLabel === 'flat') st.textContent = absB >= absG ? (beta > 0 ? 'Tilt forward' : 'Tilt back') : (gamma > 0 ? 'Tilt right' : 'Tilt left');
+    else st.textContent = tilt > 0 ? 'Tilt right' : 'Tilt left';
   }
 }
 
@@ -6639,6 +6658,7 @@ var compassListening=false, compassHandler=null, compassHeading=0;
 function updateCompassUI(heading){
   compassHeading = ((heading%360)+360)%360;
   var needle = $('compassNeedle');
+  /* Needle points to magnetic north relative to device top */
   if(needle) needle.style.transform = 'rotate('+(-compassHeading)+'deg)';
   var deg = $('compassDeg');
   if(deg) deg.textContent = Math.round(compassHeading)+'°';
@@ -6647,19 +6667,39 @@ function updateCompassUI(heading){
   var lab = $('compassDir');
   if(lab) lab.textContent = dirs[idx];
   var st = $('compassStatus');
-  if(st) st.textContent = 'Heading · '+dirs[idx];
+  if(st) st.textContent = 'Heading · '+dirs[idx]+' · '+Math.round(compassHeading)+'°';
+}
+
+function screenOrientationOffset(){
+  try{
+    var a = (screen.orientation && typeof screen.orientation.angle === 'number')
+      ? screen.orientation.angle
+      : (typeof window.orientation === 'number' ? window.orientation : 0);
+    return ((a%360)+360)%360;
+  }catch(e){ return 0; }
 }
 
 function startCompass(){
   if(compassListening) return;
+  var lastAbs = false;
   function onOrient(e){
     var h = null;
+    /* iOS Safari: webkitCompassHeading is degrees from magnetic north */
     if(typeof e.webkitCompassHeading === 'number' && !isNaN(e.webkitCompassHeading)){
       h = e.webkitCompassHeading;
-    } else if(typeof e.alpha === 'number'){
-      h = 360 - e.alpha;
+      lastAbs = true;
+    } else if(e.absolute === true && typeof e.alpha === 'number' && !isNaN(e.alpha)){
+      /* Absolute orientation: alpha is compass heading from north (CW from north on many Android) */
+      h = e.alpha;
+      lastAbs = true;
+    } else if(typeof e.alpha === 'number' && !isNaN(e.alpha)){
+      /* Relative: still usable; 360-alpha often maps top-of-device to north when calibrated */
+      h = (360 - e.alpha);
+      lastAbs = false;
     }
     if(h == null || isNaN(h)) return;
+    /* Compensate for screen rotation so "up" on screen stays north */
+    h = h - screenOrientationOffset();
     updateCompassUI(h);
   }
   compassHandler = onOrient;
@@ -6667,7 +6707,7 @@ function startCompass(){
     try{ window.addEventListener('deviceorientationabsolute', compassHandler, true); }catch(e){}
     window.addEventListener('deviceorientation', compassHandler, true);
     compassListening = true;
-    if($('compassStatus')) $('compassStatus').textContent = 'Move phone slowly…';
+    if($('compassStatus')) $('compassStatus').textContent = 'Calibrating… move in a figure-8';
   }
   if(typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function'){
     DeviceOrientationEvent.requestPermission().then(function(state){
@@ -6754,40 +6794,58 @@ function startDbMeter(){
   if(dbRunning) return;
   try{ pauseVoiceForMic(); }catch(e){}
   if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){toast('Microphone not supported');return;}
-  navigator.mediaDevices.getUserMedia({audio:true,video:false}).then(function(stream){
+  navigator.mediaDevices.getUserMedia({
+    audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false},
+    video:false
+  }).then(function(stream){
     dbStream=stream;
     var AC=window.AudioContext||window.webkitAudioContext;
     dbCtx=new AC();
+    if(dbCtx.state==='suspended') try{ dbCtx.resume(); }catch(e){}
     var src=dbCtx.createMediaStreamSource(stream);
     dbAnalyser=dbCtx.createAnalyser();
-    dbAnalyser.fftSize=2048;
-    dbAnalyser.smoothingTimeConstant=0.8;
+    dbAnalyser.fftSize=4096;
+    dbAnalyser.smoothingTimeConstant=0.35;
+    dbAnalyser.minDecibels=-90;
+    dbAnalyser.maxDecibels=0;
     src.connect(dbAnalyser);
     dbRunning=true;
     dbMax=-60; dbCurrent=-60; dbStartedAt=Date.now();
     if($('dbToggle')) $('dbToggle').textContent='Stop';
     if($('dbLog')) $('dbLog').disabled=false;
-    var data=new Uint8Array(dbAnalyser.fftSize);
+    var data=new Float32Array(dbAnalyser.fftSize);
+    var smoothDb=-60;
     function tick(){
       if(!dbRunning||!dbAnalyser) return;
-      dbAnalyser.getByteTimeDomainData(data);
-      var sum=0;
-      for(var i=0;i<data.length;i++){var v=(data[i]-128)/128;sum+=v*v;}
+      dbAnalyser.getFloatTimeDomainData(data);
+      var sum=0, peak=0;
+      for(var i=0;i<data.length;i++){
+        var v=data[i];
+        sum+=v*v;
+        var a=v<0?-v:v;
+        if(a>peak) peak=a;
+      }
       var rms=Math.sqrt(sum/data.length);
-      var db=rms>0.00001?20*Math.log10(rms): -60;
-      var disp=Math.max(-60,Math.min(0,db));
-      dbCurrent=disp;
+      /* Relative dBFS: 0 dBFS ≈ full scale. Map to approx. SPL-like 30–120 for UI */
+      var dbfs = rms>1e-8 ? 20*Math.log10(rms) : -90;
+      /* EMA for stable readout without lagging too much */
+      smoothDb = smoothDb*0.55 + dbfs*0.45;
+      var disp = Math.max(-90, Math.min(0, smoothDb));
+      dbCurrent = disp;
       if(disp>dbMax) dbMax=disp;
-      var pct=Math.round(((disp+60)/60)*100);
-      var el=$('dbVal'), bar=$('dbBar'), hint=$('dbHint'), peak=$('dbPeak');
-      if(el) el.textContent=(disp>-55?Math.round(disp+90):'0')+' dB';
-      if(peak) peak.textContent=dbMax>-55?Math.round(dbMax+90)+' dB':'0';
-      if(bar){bar.style.width=pct+'%'; bar.style.background=pct>80?'var(--danger)':pct>50?'#FF9F0A':'var(--btn)';}
+      /* UI: relative 0–100 scale, shown as ~dB (offset so silence≈30, speech≈60) */
+      var shown = Math.round(Math.max(0, Math.min(120, disp + 94)));
+      var peakShown = Math.round(Math.max(0, Math.min(120, dbMax + 94)));
+      var pct = Math.round(Math.max(0, Math.min(100, ((disp+90)/90)*100)));
+      var el=$('dbVal'), bar=$('dbBar'), hint=$('dbHint'), peakEl=$('dbPeak');
+      if(el) el.textContent = (disp>-85?shown:'—')+' dB';
+      if(peakEl) peakEl.textContent = dbMax>-85?peakShown+' dB':'—';
+      if(bar){bar.style.width=pct+'%'; bar.style.background=pct>82?'var(--danger)':pct>55?'#FF9F0A':'var(--btn)';}
       if(hint){
-        if(pct<15) hint.textContent='Quiet / silence';
-        else if(pct<40) hint.textContent='Soft speech / quiet room';
-        else if(pct<65) hint.textContent='Normal conversation';
-        else if(pct<85) hint.textContent='Loud / music nearby';
+        if(pct<12) hint.textContent='Quiet / silence';
+        else if(pct<32) hint.textContent='Soft speech / quiet room';
+        else if(pct<55) hint.textContent='Normal conversation';
+        else if(pct<75) hint.textContent='Loud / music nearby';
         else hint.textContent='Very loud – protect your hearing';
       }
       dbRaf=requestAnimationFrame(tick);
@@ -7062,77 +7120,114 @@ function voiceTokens(t){
     return w.length>1 && !/^(the|a|an|der|die|das|den|dem|ein|eine|und|oder|for|to|zum|zur|bitte|mal|doch|mir|mein|meine|open|starte|zeige|öffne|go|show|start|please)$/.test(w);
   });
 }
-function matchVoiceCommand(text){
-  var n=normalizeVoice(text); if(!n||n.length<2) return null;
-  var docs=voiceIntentDocs();
-  var spokenTok=voiceTokens(n);
-  var best=null, bestScore=0;
-
-  for(var i=0;i<docs.length;i++){
-    var d=docs[i], score=0;
+var _voiceDocsCache=null, _voicePhraseIndex=null, _voiceExactMap=null, _voiceWarm=false;
+function getVoiceDocs(){
+  if(_voiceDocsCache) return _voiceDocsCache;
+  _voiceDocsCache=voiceIntentDocs();
+  _voicePhraseIndex=[];
+  _voiceExactMap=Object.create(null);
+  for(var i=0;i<_voiceDocsCache.length;i++){
+    var d=_voiceDocsCache[i];
     for(var j=0;j<d.texts.length;j++){
       var p=normalizeVoice(d.texts[j]);
-      if(!p) continue;
-      // exact / contains
-      if(n===p) score=Math.max(score, 100+p.length);
-      else if(n.indexOf(p)>=0) score=Math.max(score, 80+p.length);
-      else if(p.indexOf(n)>=0 && n.length>=3) score=Math.max(score, 60+n.length);
-      // token overlap (descriptive speech)
-      var pt=voiceTokens(p);
-      if(spokenTok.length && pt.length){
-        var hit=0, seen={};
-        for(var a=0;a<spokenTok.length;a++){
-          for(var b=0;b<pt.length;b++){
-            if(spokenTok[a]===pt[b] || (spokenTok[a].length>3 && pt[b].indexOf(spokenTok[a])===0) || (pt[b].length>3 && spokenTok[a].indexOf(pt[b])===0)){
-              if(!seen[pt[b]]){ seen[pt[b]]=1; hit++; }
-            }
-          }
-        }
-        if(hit){
-          var cov = hit / Math.max(pt.length, 1);
-          var sc = 40 + hit*18 + cov*30;
-          if(sc>score) score=sc;
-        }
+      if(!p||p.length<2) continue;
+      var toks=voiceTokens(p);
+      _voicePhraseIndex.push({id:d.id, p:p, toks:toks, len:p.length, tlen:toks.length});
+      /* Exact single-token & full-phrase map for O(1) hits */
+      if(!_voiceExactMap[p] || p.length>_voiceExactMap[p].len){
+        _voiceExactMap[p]={id:d.id, len:p.length};
       }
     }
-    if(score>bestScore){ bestScore=score; best=d.id; }
   }
+  _voicePhraseIndex.sort(function(a,b){ return b.len-a.len; });
+  return _voiceDocsCache;
+}
+function warmVoiceIndex(){
+  if(_voiceWarm) return;
+  _voiceWarm=true;
+  try{ getVoiceDocs(); }catch(e){}
+}
+function matchVoiceCommand(text){
+  var n=normalizeVoice(text); if(!n||n.length<2) return null;
+  getVoiceDocs();
 
-  // strip command verbs and retry once
-  if(bestScore<45){
-    var stripped=n.replace(/^(open|start|go to|show|please|öffne|starte|zeige|bitte|mach|mache|kannst du|ich brauche|ich will|i need|i want|abrir|iniciar|mostrar|ouvrir|démarrer|afficher|apri|avvia|mostra)\s+/,'');
-    if(stripped!==n && stripped.length>2){
-      var again=matchVoiceCommand(stripped);
-      if(again) return again;
+  /* O(1) exact phrase */
+  if(_voiceExactMap[n]) return _voiceExactMap[n].id;
+
+  /* Strip common command verbs once, then exact again */
+  var stripped=n.replace(/^(open|start|go to|show|please|öffne|starte|zeige|bitte|mach|mache|kannst du|ich brauche|ich will|i need|i want|abrir|iniciar|mostrar|ouvrir|démarrer|afficher|apri|avvia|mostra|öffne den|öffne die|öffne das|zeig mir|show me)\s+/,'');
+  if(stripped!==n && stripped.length>=2 && _voiceExactMap[stripped]) return _voiceExactMap[stripped].id;
+
+  var spokenTok=voiceTokens(stripped.length>=2?stripped:n);
+  var query=stripped.length>=2?stripped:n;
+  var best=null, bestScore=0;
+  var idx=_voicePhraseIndex;
+  var qLen=query.length;
+
+  for(var j=0;j<idx.length;j++){
+    var item=idx[j], p=item.p, score=0;
+    /* Skip phrases much longer than query (unlikely contains) unless token path */
+    if(p.length>qLen+8 && item.tlen>spokenTok.length+2){
+      /* still allow short-token overlap below */
+    } else {
+      if(query===p) score=100+p.length;
+      else if(query.indexOf(p)>=0) score=80+p.length;
+      else if(p.indexOf(query)>=0 && qLen>=3) score=55+qLen;
     }
+    if(score<90 && spokenTok.length && item.tlen){
+      var hit=0, seen={};
+      for(var a=0;a<spokenTok.length;a++){
+        var sw=spokenTok[a];
+        for(var b=0;b<item.tlen;b++){
+          var tw=item.toks[b];
+          if(sw===tw || (sw.length>3 && tw.indexOf(sw)===0) || (tw.length>3 && sw.indexOf(tw)===0)){
+            if(!seen[tw]){ seen[tw]=1; hit++; }
+          }
+        }
+      }
+      if(hit){
+        var cov=hit/item.tlen;
+        /* Prefer high coverage of the phrase tokens */
+        var sc=35+hit*16+cov*40;
+        if(cov>=0.6) sc+=15;
+        if(sc>score) score=sc;
+      }
+    }
+    if(score>bestScore){ bestScore=score; best=item.id; }
+    if(bestScore>=100) break;
   }
-  return bestScore>=45 ? best : null;
+  return bestScore>=48 ? best : null;
 }
 function executeVoiceCommand(key){
   if(!key) return;
   if(isLocked() && !isPaid()){ try{ showPaywall(); }catch(e){} return; }
+  /* go() already renders default tab; override sub-tab immediately (sync DOM) */
   var map={
     rechner:function(){ go('rechner'); },
     zeit:function(){ go('zeit'); },
-    stopwatch:function(){ go('zeit'); setTimeout(function(){ renderZeit('stop'); }, 40); },
-    timer:function(){ go('zeit'); setTimeout(function(){ renderZeit('timer'); }, 40); },
-    date:function(){ go('zeit'); setTimeout(function(){ renderZeit('date'); }, 40); },
+    stopwatch:function(){ go('zeit'); try{ renderZeit('stop'); }catch(e){} },
+    timer:function(){ go('zeit'); try{ renderZeit('timer'); }catch(e){} },
+    date:function(){ go('zeit'); try{ renderZeit('date'); }catch(e){} },
     uebersetzer:function(){ go('uebersetzer'); },
-    live:function(){ go('uebersetzer'); setTimeout(function(){ renderUebersetzer('live'); }, 40); },
+    live:function(){ go('uebersetzer'); try{ renderUebersetzer('live'); }catch(e){} },
     finanzen:function(){ go('finanzen'); },
     tools:function(){ go('tools'); },
-    qr:function(){ go('tools'); setTimeout(function(){ renderTools('qr'); }, 40); },
-    barcode:function(){ go('tools'); setTimeout(function(){ renderTools('barcode'); }, 40); },
+    qr:function(){ go('tools'); try{ renderTools('qr'); }catch(e){} },
+    barcode:function(){ go('tools'); try{ renderTools('barcode'); }catch(e){} },
     zufall:function(){ go('zufall'); },
-    coin:function(){ go('zufall'); setTimeout(function(){ renderZufall('coin'); }, 40); },
-    rad:function(){ go('zufall'); setTimeout(function(){ renderZufall('rad'); }, 40); },
+    coin:function(){ go('zufall'); try{ renderZufall('coin'); }catch(e){} },
+    rad:function(){ go('zufall'); try{ renderZufall('rad'); }catch(e){} },
     dbmeter:function(){ go('dbmeter'); },
-    sound:function(){ go('dbmeter'); setTimeout(function(){ renderDbMeter('sound'); }, 40); },
-    level:function(){ go('dbmeter'); setTimeout(function(){ renderDbMeter('level'); }, 40); },
-    compass:function(){ go('dbmeter'); setTimeout(function(){ renderDbMeter('compass'); }, 40); },
+    sound:function(){ go('dbmeter'); try{ renderDbMeter('sound'); }catch(e){} },
+    level:function(){ go('dbmeter'); try{ renderDbMeter('level'); }catch(e){} },
+    compass:function(){ go('dbmeter'); try{ renderDbMeter('compass'); }catch(e){} },
     bilder:function(){ go('bilder'); }
   };
-  if(map[key]){ map[key](); toast('→ '+key); }
+  var fn=map[key];
+  if(fn){
+    try{ fn(); }catch(e){ console.error(e); }
+    try{ toast('→ '+key); }catch(e){}
+  }
 }
 function voiceShouldListen(){
   if(voicePaused) return false;
@@ -7255,34 +7350,38 @@ function startMicVoice(){
   var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
   if(!SR){ try{toast('Speech not supported');}catch(e){} return; }
   if(location.protocol==='file:'){ try{toast('Needs https');}catch(e){} return; }
+  warmVoiceIndex();
   stopMicVoice();
   voiceArmed=true;
   var rec=new SR(); voiceRec=rec;
   var lang=(typeof currentUiLang==='function'?currentUiLang():null)||P.uiLang||'en';
   try{ rec.lang=(typeof langLocale==='function'?langLocale(lang):lang)||'en-US'; }catch(e){ rec.lang='en-US'; }
-  rec.interimResults=false; rec.maxAlternatives=5; rec.continuous=false;
+  /* Fewer alternatives = faster result; no interim wait */
+  rec.interimResults=false; rec.maxAlternatives=3; rec.continuous=false;
   voiceActive=true;
   setMicBtnListening(true);
   try{ toast('Listening…'); }catch(e){}
   rec.onresult=function(ev){
     var alts=[];
-    try{ for(var i=0;i<ev.results[0].length;i++) alts.push(ev.results[0][i].transcript||''); }catch(e){}
+    try{
+      var res=ev.results[ev.results.length-1]||ev.results[0];
+      for(var i=0;i<res.length;i++) alts.push(res[i].transcript||'');
+    }catch(e){}
     if(!alts.length){ try{ alts.push((ev.results[0]&&ev.results[0][0]&&ev.results[0][0].transcript)||''); }catch(e){} }
     var hit=null;
     for(var a=0;a<alts.length;a++){ hit=matchVoiceCommand(alts[a]); if(hit) break; }
+    /* UI off first so it feels instant */
+    stopMicVoice();
     if(hit) executeVoiceCommand(hit);
     else try{ toast('Not recognized'); }catch(e){}
-    stopMicVoice();
   };
   rec.onerror=function(ev){
-    voiceActive=false;
-    setMicBtnListening(false);
     var err=ev&&ev.error?ev.error:'';
     if(err==='not-allowed'||err==='service-not-allowed') try{ toast('Mic permission denied'); }catch(e){}
     else if(err==='no-speech') try{ toast('No speech'); }catch(e){}
     stopMicVoice();
   };
-  rec.onend=function(){ voiceActive=false; setMicBtnListening(false); voiceRec=null; };
+  rec.onend=function(){ if(voiceRec===rec){ voiceActive=false; setMicBtnListening(false); voiceRec=null; } };
   try{ rec.start(); }catch(e){ stopMicVoice(); try{toast('Mic failed');}catch(x){} }
 }
 
@@ -7704,16 +7803,17 @@ $('body').addEventListener('click',function(e){
       if($('dbLog')) $('dbLog').disabled=true;
       if($('dbVal')) $('dbVal').textContent='0 dB';
       if($('dbBar')) $('dbBar').style.width='0%';
-      if($('dbPeak')) $('dbPeak').textContent=dbMax>-55?Math.round(dbMax+90)+' dB':'0';
+      if($('dbPeak')) $('dbPeak').textContent=dbMax>-85?Math.round(Math.max(0,Math.min(120,dbMax+94)))+' dB':'—';
     }else startDbMeter();
     return;
   }
   if(el.closest('#dbLog')){
-    if(!dbRunning||dbCurrent<=-55){toast('Nothing to log');return;}
-    var label=dbCurrent>-15?'Very loud':dbCurrent>-25?'Loud':dbCurrent>-40?'Normal':dbCurrent>-50?'Soft':'Quiet';
-    pushHistNow('dbHist', 'ca. '+Math.round(dbCurrent+90)+' dB', label+' · snapshot', Math.round(dbCurrent+90)+' dB');
+    if(!dbRunning||dbCurrent<=-85){toast('Nothing to log');return;}
+    var shown=Math.round(Math.max(0,Math.min(120,dbCurrent+94)));
+    var label=dbCurrent>-20?'Very loud':dbCurrent>-35?'Loud':dbCurrent>-50?'Normal':dbCurrent>-65?'Soft':'Quiet';
+    pushHistNow('dbHist', 'ca. '+shown+' dB', label+' · snapshot', shown+' dB');
     renderHistList('dbHist');
-    toast('Logged ca. '+Math.round(dbCurrent+90)+' dB');
+    toast('Logged ca. '+shown+' dB');
     return;
   }
   if((t=el.closest('[data-trtab]'))){
@@ -7898,6 +7998,7 @@ if(P.uiLang){ try{ document.documentElement.lang=P.uiLang; }catch(e){} }
 applyUiLang();
 updateLocStatus();
 showHome();
+try{ setTimeout(warmVoiceIndex, 0); }catch(e){}
 /* voice: mic button only */
 
 (function(){
@@ -8024,29 +8125,148 @@ if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){
   'use strict';
   var de = /^de/i.test(navigator.language || '');
 
-    function init() {
+  function init() {
     var el = document.getElementById('orientGuard');
-
+    if (!el) return;
     var title = el.querySelector('b'), text = el.querySelector('p');
+    var iconWrap = document.getElementById('ogIcon');
+    var nameEl = document.getElementById('ogDeviceName');
+    var cached = null;
 
     function isLandscape() {
       try {
         if (screen.orientation && screen.orientation.type)
           return screen.orientation.type.indexOf('landscape') === 0;
       } catch (e) {}
-      return window.matchMedia('(orientation:landscape)').matches;
+      try {
+        if (typeof window.orientation === 'number' && (window.orientation === 90 || window.orientation === -90))
+          return true;
+      } catch (e) {}
+      return window.matchMedia('(orientation: landscape)').matches;
+    }
+
+    /* Detect brand / form from UA + Client Hints + screen */
+    function detectDevice() {
+      if (cached) return cached;
+      var ua = navigator.userAgent || '';
+      var uaData = navigator.userAgentData || null;
+      var brands = '';
+      try {
+        if (uaData && uaData.brands) {
+          brands = uaData.brands.map(function (b) { return b.brand || ''; }).join(' ');
+        }
+      } catch (e) {}
+      var model = '';
+      try {
+        if (uaData && uaData.mobile != null) { /* used below */ }
+        /* model only in high-entropy hints – skip async, use UA */
+      } catch (e) {}
+      var minSide = Math.min(screen.width || 0, screen.height || 0);
+      var maxSide = Math.max(screen.width || 0, screen.height || 0);
+      var touch = (navigator.maxTouchPoints || 0) > 1;
+
+      var family = 'phone'; /* phone | tablet */
+      var brand = 'android'; /* iphone | android | tablet-ios | tablet-android */
+      var label = de ? 'Smartphone' : 'Phone';
+
+      /* --- Tablets first --- */
+      var isIPad = /iPad/.test(ua) || (navigator.platform === 'MacIntel' && touch);
+      var isFire = /KF[A-Z0-9]+|Kindle|Silk|Fire tablet|Fire HD/i.test(ua);
+      var isAndroidTablet = /Android/i.test(ua) && !/Mobile/i.test(ua);
+      var isGenericTablet = /Tablet|PlayBook|TouchPad/i.test(ua) || minSide >= 600 || (minSide >= 520 && maxSide >= 900 && touch);
+
+      if (isIPad) {
+        family = 'tablet'; brand = 'tablet-ios'; label = 'iPad';
+      } else if (isFire) {
+        family = 'tablet'; brand = 'tablet-android'; label = 'Fire tablet';
+      } else if (isAndroidTablet) {
+        family = 'tablet'; brand = 'tablet-android';
+        if (/SM-T|Galaxy Tab/i.test(ua)) label = 'Galaxy Tab';
+        else if (/Lenovo/i.test(ua)) label = 'Lenovo Tab';
+        else if (/Pixel Tablet|Pixel C/i.test(ua)) label = 'Pixel Tablet';
+        else label = de ? 'Android-Tablet' : 'Android tablet';
+      } else if (isGenericTablet && !/iPhone|iPod|Android.*Mobile/i.test(ua)) {
+        family = 'tablet'; brand = 'tablet-android';
+        label = de ? 'Tablet' : 'Tablet';
+      }
+      /* --- Phones / iPod --- */
+      else if (/iPhone/.test(ua)) {
+        family = 'phone'; brand = 'iphone'; label = 'iPhone';
+      } else if (/iPod/.test(ua)) {
+        family = 'phone'; brand = 'iphone'; label = 'iPod';
+      } else if (/Android/i.test(ua) || /Android/i.test(brands)) {
+        family = 'phone'; brand = 'android';
+        if (/Samsung|SM-|Galaxy/i.test(ua) || /Samsung/i.test(brands)) label = 'Galaxy';
+        else if (/Pixel/i.test(ua) || /Google/i.test(brands)) label = 'Pixel';
+        else if (/Moto|Motorola/i.test(ua)) label = 'Moto';
+        else if (/Huawei|Honor/i.test(ua)) label = 'Huawei';
+        else if (/Xiaomi|Redmi|POCO/i.test(ua)) label = 'Xiaomi';
+        else if (/OnePlus/i.test(ua)) label = 'OnePlus';
+        else if (/OPPO/i.test(ua)) label = 'OPPO';
+        else if (/vivo/i.test(ua)) label = 'vivo';
+        else if (/Nothing/i.test(ua)) label = 'Nothing';
+        else if (/Sony|Xperia/i.test(ua)) label = 'Xperia';
+        else label = de ? 'Android-Handy' : 'Android phone';
+      } else if (/Windows Phone|IEMobile/i.test(ua)) {
+        family = 'phone'; brand = 'android'; label = 'Windows Phone';
+      } else {
+        /* Desktop browser pretending – still show phone icon */
+        family = minSide >= 600 ? 'tablet' : 'phone';
+        brand = family === 'tablet' ? 'tablet-android' : 'android';
+        label = family === 'tablet' ? (de ? 'Tablet' : 'Tablet') : (de ? 'Gerät' : 'Device');
+      }
+
+      cached = { family: family, brand: brand, label: label };
+      return cached;
+    }
+
+    /* viewBox 100×100 with generous padding so rotation doesn’t clip */
+    function svgIPhone() {
+      return '<svg viewBox="0 0 100 100" aria-hidden="true">' +
+        '<g class="og-device">' +
+        '<rect x="34" y="14" width="32" height="72" rx="7"/>' +
+        '<rect class="og-fill" x="42" y="18.5" width="16" height="5.5" rx="2.75"/>' +
+        '<rect class="og-fill" x="44" y="80" width="12" height="2.2" rx="1.1" opacity=".7"/>' +
+        '</g></svg>';
+    }
+    function svgAndroid() {
+      return '<svg viewBox="0 0 100 100" aria-hidden="true">' +
+        '<g class="og-device">' +
+        '<rect x="34" y="14" width="32" height="72" rx="6"/>' +
+        '<circle class="og-fill" cx="50" cy="21" r="2.3"/>' +
+        '<rect class="og-fill" x="44" y="80.5" width="12" height="1.8" rx="0.9" opacity=".55"/>' +
+        '</g></svg>';
+    }
+    function svgTablet() {
+      return '<svg viewBox="0 0 100 100" aria-hidden="true">' +
+        '<g class="og-device">' +
+        '<rect x="26" y="18" width="48" height="64" rx="4"/>' +
+        '</g></svg>';
+    }
+
+    function setDeviceVisual(info) {
+      if (!iconWrap) return;
+      var html;
+      if (info.family === 'tablet') html = svgTablet();
+      else if (info.brand === 'iphone') html = svgIPhone();
+      else html = svgAndroid();
+      iconWrap.innerHTML = html;
+      if (nameEl) nameEl.textContent = info.label;
     }
 
     function check() {
-      var phone = Math.min(screen.width, screen.height) <= 500;
-      var block;
-      if (phone) block = isLandscape();
-      else block = false; /* großzügiger Spielraum: erst deutlich breiter als hoch */
-
+      var block = isLandscape();
       document.documentElement.classList.toggle('og-on', block);
       if (!block) return;
-      title.textContent = de ? 'Bitte Gerät drehen' : 'Please rotate your device';
-      text.textContent = de ? 'Shortcut Plus ist nur im Hochformat nutzbar.' : 'Shortcut Plus works in portrait mode only.';
+      var info = detectDevice();
+      setDeviceVisual(info);
+      if (de) {
+        title.textContent = 'Bitte ' + info.label + ' drehen';
+        text.textContent = 'Shortcut Plus ist nur im Hochformat nutzbar.';
+      } else {
+        title.textContent = 'Please rotate your ' + info.label;
+        text.textContent = 'Shortcut Plus works in portrait mode only.';
+      }
     }
 
     window.addEventListener('resize', check);
