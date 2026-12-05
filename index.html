@@ -2496,12 +2496,20 @@ html[data-theme="dark"] .f-tab.f-mic.listening{
 
 /* Welcome / paywall modals */
 .gate-modal{
-  position:fixed; inset:0; z-index:10050;
+  position:fixed; inset:0; z-index:2147483000;
   display:none; align-items:center; justify-content:center;
   padding:max(16px, env(safe-area-inset-top)) 18px max(16px, env(safe-area-inset-bottom));
-  background:rgba(15,15,18,.52);
+  background:rgba(15,15,18,.62);
   -webkit-backdrop-filter:blur(18px) saturate(1.2);
   backdrop-filter:blur(18px) saturate(1.2);
+  pointer-events:auto;
+  isolation:isolate;
+}
+.gate-modal .sub-sheet,.gate-modal .gate-card{
+  pointer-events:auto;
+  max-height:min(92vh,720px);
+  overflow:auto;
+  -webkit-overflow-scrolling:touch;
 }
 .gate-modal:not([hidden]),
 .gate-modal.show{ display:flex !important; }
@@ -3238,6 +3246,95 @@ var GATE = {
   portal:    ''
 };
 var _k="28LWBBEXH96NFF683ASK8KTLNMWHD3C73B8H5AE78CR29KUY3CBUWEMT88G4VWBD4779NBDRYVWFZEJ24F9Y2DJLYK8P92NF4L8DMT5N7ZXUEVN84SBRNUBJKXCMNH9Z4ZLDN5BE5F4F6XUM55EL2CKVQCJECVGD585LUW33J6X4UUN658YK966WRYBWLPL35GM869FTZ7TE9WQF5LC8GPLDATW8GLMS5N5U2D32Z2SYRZXX5R9H3VLAVZR3M2XZ5UCZRAA656SGYZT666FJGVK4EEVYD2XT6CSZ3GL8BAXBMEJF6D8VJP6GRHJA32JV6T7VQJ63SRHYQEKL73A4F8LKAQ6278Q67936J8AXH7N4U83L7ACGLP7ULTR24VWF7MKNRF96H5UDVFV47P3UK7RKRRUHS6UF7REDY94DNJHGZPN5828MWJRQKCPBCYHW83HDTEXGEV7NQ52N882Q63AVA5Q5H9558T87TJXY4MEXDHTG8XGDQK9YUA7QPMDK9CLJM2STTSZ3SDHXA4BB36MGESKB3534A7PMY9JNLCBCU4XKAAD5TZC7PAJCXJ9CAHM9GURPGT9MD292APPVFEU5X2ZT6E5DAWJ7WZHSLYN6YT38B5H2NZMSXPTXAUAUB8JP6DPN6AC7X4ZMB8XXCZTHMZARMNJ9BB7FS7T5L75LP6YEBS64JSED4RLJE28GBYD9SYPX4RJTSMJLC2LZZDA8D3B43JC5C79U93W74C4XML2ZC7P5K7ZZLKURQRDYCJMHF6BMX2DDAHDZCL9Y6VQ9FYJSR6PDD6GKVWRL8Y298MX2D8R5EWUS8H7A5LG6DH5ZVPC8VF4HQGX5DJ366MWSDX9BF6LDDJP9ZFQGVU88TMAPDSWE4CF8P7US3DJQDTVFJXFJK77D9XURE37NUPKCTEN86MGJE4Q9QG6F6ZEFXC97EHW7TMHJZLY8BDU7EUNSCT6ZKURMAY3AEXC2KVPRFJVSVSVZF9QGA83SRZ7SGT98FDT6MMR2ZFPLHPY3G2ZN2BUQ8GPVBX8XG5GMZGDU8WR26ZUFG8VTL49X927XF9BEGART8RQMUZAJ3AR6GCKCURJCKYEYQMLHGFV22JP3TS46G987GXZ4L5VH55DSYX7BH26ZWGA4HJU3MB4GH949ENH4G22X4L7YHJBCC2QNB4J29MKVHJV8UD72RE6ETKCEHLCVK9TPU8DRJDEFHNK8ZBSTBBRAG67PJ8LH9YNKEFBLGQ6CJF2D9KUFJCQ3SZWBJJ9XAPHMU93DR8BHJLJC9C3D9TKPJ736JQ6BMWFYGQ3V63YPJU88GCDHBUX6NLJ5K9M5Q3CLKP66JS84KF2Z7Y89QNP9MMF2KKDPQZ7EYMK7M697KVKK2SDSJKWHJJ6BKZHGSX8CQCDGXSSBLBG48WE9J5LYCZ2NLNMLSJN7E2X4AH5SLYCUCTUWEG4H9FA4LZQ7Q57PRXV4ZLNHLZX9AEYAP5BDXWSHMGQZWERGSGDH7QJUMRCLMMZFX27Y7JMXMWAAG5C3GFD2JM9TNN72YUJBYYCADN64NQBWRDZWM9RX8ZG8NWZ8FFFQABEB725XNZ68XAT9UK3WNAKSP4ZJD26PVDLJNVDDPDFUBBLYTX56SD3EPFEDMBFFNZC56BCXPFVXU66SPKES7ZPNPKPXXDQX6PE6DVQLPY5GRUASXEB479GUQYL4B3G3KCB2FK3HR7BXX6FTCWXNCKJBRCMMNVQXLZ9PGDFARK36UNKLF8C82JHLRQRLTKMYMFCCJKKCRYMSXGWQDBBBLS4QS2KDB5CC9P2F5B8HS2YTBGA62HY2S33QSX5M6R26SUQTAGU7T25TH5V8CA7DMRQMT5S87R3NWF5CC835T6QR7J8NGLQX4PAAT88T98SWMNG4RNEKTDSWU9G3QFXUGMFNTDVTHLV9694KDZH4TEDDPY7PB45EV4TJTGYP3UR6BMUR2PQWTWWUFCFQLL43VRR5TYQDHJX9S9G6FSSGU3SHZMAEDUM5353HUEV59LMV757M578EUR53KACQEH9G97ZGURZ4HWH5HYGNJUJEUUUZLTC95JLMPF93V7A5PT2DP2CVXY8NV98ZJM7Q6WPFE7DQVKGTY6XHMJD5384NVQ9ALY8Z3HAVTG2NVZGDCLEV7FUV8QH3WKD4Q68Z8F75Q63XWTZ58BGTCNNCDSZGWWP5BML7B2PK49D5X59ZXT4DL9E75H94X78CPY7H4P2KMUEKXJNA2KHBMU9FRDH6XQXGCNTWN2F85FAWXSCRYQX4RFXKTSJSXT9G8CWMXFV6VD6UXUPVTT3VH2PLGYPUYQFJ3JAPTZNZEHLQYSDBK3CBS3HMY75WYU5BHNDJSTLWEDDBYXT4HDR43JNHBHY9Z6ZBZG3HFUNJDXXU26JEGUN69QAZY76Q2U6KM22VG73LFEP62V26CJ46MC5R2XEA2XB5WPKYLUJBW67N372XUYMZGWSBZQPV3BUFH7MVWUSPHJD63SFAYW5XEG3GJU3W4JQXTVN8PCC9PR8Q55TEB39RDHXD585U6ZND98EBRS92KFBN8F2JMDZNRRHGSMKK8YFN3VCRDQDMA8SL94C7MFSBSKMAKCC69D648RS4UG3HZYHN9JNQVZV8QADSK6669QDR8WUQGJ3W4YLBA77E8XEC2XT4JLYYAC5BYAP7LM5ZVJGNAGMQELQJLBCWCH7KAKWCG7JCCGEVW5JLARWFVNXSZUR3G64PB9JEPVCPVECCWJSPB9P6DN3UFP4QB9YZBQ82HDBVKKNG2BQ5BSVJMKPDLBEZS9R5CBXM5WBQBHQLPXTLCDG24A8ZD9KG3RKMCYP8MD4GC6BK5Q7MCYTT4JF4UVQD6LXCCZ9EYZJNHUJ5P9GADDPMM4MFL4G5MW9CDHDZ4WST5WQJAUD8DJHWARWSBRN62WNDEKQXY4KDWWRJC7J5F5QE9ZZ34ZXRT4KFF9JYZQZ57NSURT3GFMNW5Y3MSMCSM8P5FZHS8YTTQGPMZQ25G4KXRVG4DWNKMLC5HHQ8E3YGQC8CQ5BPHLX5XMU7BNSCCPYZHX29XJ74H4K5VFQXJ7UFXFY3CYJV3H6VJH27SMR5TSKFPPCPJMYKPSYQUCEFDF9SK6XC2MSA5UGAT7BRK9YT2FL9JF55K879KJMU6E7TGJQPNLDWKPDBHHTLBWLPPPECKQ9MQYTAP2KE39DQKSWJ6S4AWDKPQD37L6BAYXY26TSZ6W5GM5FBADCNZPWX5R6JMBU63QFQMBD6TF3NMC8XLJRB6UHSTAM2MEKQ39P8SHG3L8HFMFRTANWBMXX72DQBMQAQS7HY99MS575DN5CQT3E9CYH9SRVVN8PRZAQDYGZMBYG4NA422SYHL97MHWXGNLYJUASV3SPLAUZVP24KURQX3SBDD4J9PXR8228Y9JYNK8D9Q4GUNR5T28GDNYVEQ5Y6JTKN588YP8SKR5MCCJXKUNN6VYB8R5ZHLFWTBHLKV96NR6NQNBDMSAYAAQJYR6YNLXARJ3PEEE6GRAR7MJCRS46W3U4WRXUYFSK9DC3KA38ZRZEQPPUGHH9V53KGTDV2Y9W6KDQJ7AXXTFXHZBVV984868RLTPQRFLQM4ZWRWCTQU7VZFTQVXR95ZQSAUQJWTLFVASQG8CZEUWVFCJ76F8PYLUZZUYMJ7SJ5KS7FBF3ZVSWDHBGU2AFFMRECVZ37V5YQ4KHULEJWW3X6HG3XEMCHFTTKWBFEUN69T3YPJXJ6WJ9WT3LG6VD6VYP3WKN6Z665PP3QFZB5WM2SZK3TZQ4NMFEQWW9QSSANFJSZY4CGWZZC3XBP3KVJDTKUXLEA8DSNKGRMC9QBXP8RRN4UXDJ8P9VTXPJ7KN623N6U5VP7Y7ZEEPVTMFGSQV4MYD89LGA8TAGB966FYR85XSDFWE7DV6MZZ55ZR9EWJAQWFUJNZ8YPKCJGYUZQCJ7KZFQGECNB5U2TY835ZHPCC9UGCGCT8ASRZTPGXA4XUHKJ84WG";
+
+var BMC_URL = '';
+var TRIAL_MS = 3 * 24 * 60 * 60 * 1000;
+var GATE_RECHECK_MS = 24*60*60*1000;
+var GATE_GRACE_MS = 7*24*60*60*1000;
+var licBusy = false;
+function lsDe(){ return (typeof currentUiLang==='function' ? currentUiLang() : (P&&P.uiLang)||'en')==='de'; }
+function lsT(de,en){ return lsDe()?de:en; }
+function setLicMsg(m){ var e=document.getElementById('licMsg'); if(e) e.textContent=m||''; }
+function normalizePlayCode(raw){
+  var s = String(raw||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
+  if(!s) return '';
+  var parts = [];
+  for(var i=0;i<s.length;i+=4) parts.push(s.slice(i,i+4));
+  return parts.join('-');
+}
+function lsDeviceName(){
+  var ua = navigator.userAgent||'';
+  var os = /iPhone|iPad/.test(ua) ? 'iOS' : /Android/.test(ua) ? 'Android' : 'Web';
+  return 'Shortcut ' + os + ' ' + Date.now().toString(36);
+}
+function lsSetTier(tier){
+  if(tier==='lifetime') tier='plus';
+  P.tier = tier;
+  P.plan = tier==='mini' ? 'mini_m' : 'plus_m';
+  P.premium = (tier!=='mini');
+}
+function lsRevoke(msg){
+  P.tier=null; P.plan=null; P.premium=false; P.licenseKey=null; P.instanceId=null; P.licenseChecked=0;
+  try{ save(); }catch(e){}
+  try{ updateSubStatusUI(); renderHome(); }catch(e){}
+  if(msg){ try{ toast(msg); }catch(e){} }
+}
+function checkoutUrlForPlan(plan){
+  plan = plan || selectedPlan || 'plus_m';
+  if(GATE.orderUrl && String(GATE.orderUrl).trim()) return String(GATE.orderUrl).trim();
+  return '';
+}
+function hasRealCheckout(plan){
+  return !!(GATE.orderUrl && String(GATE.orderUrl).trim());
+}
+function hasStartedTrial(){
+  var v = P && P.trialStart;
+  if(v == null || v === '' || v === false) return false;
+  var n = typeof v === 'number' ? v : parseInt(v, 10);
+  return !!(n && n > 0);
+}
+function paidTier(){
+  var t = (P && P.tier) || null;
+  if(P && P.premium && !t) t = 'plus';
+  if(t==='lifetime') t = 'plus';
+  return t;
+}
+function isPremium(){
+  var t = paidTier();
+  return t === 'premium' || t === 'plus' || t === 'lifetime';
+}
+function isPlus(){ return isPremium(); }
+function isMini(){ return paidTier() === 'mini'; }
+function isPaid(){ return !!paidTier(); }
+function trialStartMs(){
+  if(!hasStartedTrial()) return 0;
+  var v = P.trialStart;
+  var n = typeof v === 'number' ? v : parseInt(v, 10);
+  return n > 0 ? n : 0;
+}
+function trialRemainingMs(){
+  if(isPaid()) return Infinity;
+  if(!hasStartedTrial()) return null;
+  return (trialStartMs() + TRIAL_MS) - Date.now();
+}
+function isTrialActive(){
+  if(isPaid() || !hasStartedTrial()) return false;
+  var ms = trialRemainingMs();
+  return ms != null && ms > 0;
+}
+function hasFullAccess(){ return isTrialActive() || isPremium(); }
+function isLocked(){
+  if(isPaid() || isTrialActive()) return false;
+  if(!hasStartedTrial()) return false;
+  var ms = trialRemainingMs();
+  return ms != null && ms <= 0;
+}
+function canUseFeature(f){
+  if(hasFullAccess()) return true;
+  if(f==='barcode' || f==='live') return isPremium();
+  return true;
+}
+
 function localTierFromCode(key){
 var n=normalizePlayCode(key);if(!n)return null;
 var c=n.replace(/-/g,"");if(c.length!==16){
@@ -3539,25 +3636,13 @@ function selectPlan(plan){
   if(un) un.hidden = false;
 }
 function openSelectedPlanCheckout(){
-  if(!selectedPlan){
-    selectedPlan = 'plus_m';
-  }
+  if(!selectedPlan) selectedPlan = 'plus_m';
   P.plan = selectedPlan;
   try{ save(); }catch(e){}
-  var url = checkoutUrlForPlan(selectedPlan);
+  try{ showPaywall(); }catch(e){}
   var un = document.getElementById('btnUnlockPaywall');
   if(un) un.hidden = false;
-  if(url){
-    try{
-      var hint = document.getElementById('payCheckoutHint');
-      if(hint) hint.textContent = lsT('Weiterleitung zum Code-Kauf … Danach Code hier eingeben.','Opening order page… Then enter your code here.');
-    }catch(e){}
-    try{ window.location.href = url; }catch(e){
-      try{ window.open(url, '_blank'); }catch(e2){}
-    }
-    return;
-  }
-    try{
+  try{
     var hint = document.getElementById('payCheckoutHint');
     if(hint) hint.textContent = lsT('Code im Google-Play-Stil eingeben (ABCD-EFGH-IJKL-MNOP).','Enter a Google-Play-style code (ABCD-EFGH-IJKL-MNOP).');
   }catch(e){}
