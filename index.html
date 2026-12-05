@@ -3035,20 +3035,42 @@ html[data-theme="dark"] .sub-handle{ background:rgba(255,255,255,.22); }
 }
 
 
-.pay-license{ margin-top:12px; text-align:left; }
+.pay-license{ margin-top:12px; text-align:left; width:100%; }
 .pay-license label{
-  display:block; font-size:11px; font-weight:700; color:var(--muted);
-  letter-spacing:.04em; text-transform:uppercase; margin-bottom:6px;
+  display:block; font-size:12px; font-weight:700; color:var(--muted);
+  letter-spacing:.02em; margin-bottom:8px;
 }
-.pay-license-row{ display:flex; gap:8px; align-items:stretch; }
+.pay-license-row{
+  display:grid;
+  grid-template-columns:1fr auto;
+  gap:8px;
+  align-items:stretch;
+  width:100%;
+}
 .pay-license-row input{
-  flex:1; min-width:0; border:1.5px solid var(--line); border-radius:12px;
-  padding:10px 12px; font-size:14px; font-family:var(--mono, ui-monospace, monospace);
-  background:var(--field); color:var(--ink);
+  width:100%; min-width:0; border:1.5px solid var(--line); border-radius:12px;
+  padding:12px 14px; font-size:15px; font-family:var(--mono, ui-monospace, monospace);
+  background:var(--field); color:var(--ink); letter-spacing:.04em;
 }
 .pay-license-row .btn{
-  flex:none; border-radius:12px !important; min-height:44px; padding:0 14px;
-  font-weight:700; font-size:13px;
+  width:auto !important; min-width:0 !important; max-width:none;
+  flex:none; border-radius:12px !important; min-height:48px;
+  padding:0 16px !important; font-weight:700; font-size:14px;
+  white-space:nowrap;
+}
+#codeStep{
+  display:none; margin-top:8px; padding:14px 12px;
+  background:var(--surface); border:1px solid var(--line); border-radius:16px;
+}
+#codeStep.show{ display:block; }
+#codeStep .code-step-title{
+  font-size:16px; font-weight:700; margin:0 0 4px; letter-spacing:-.02em;
+}
+#codeStep .code-step-lead{
+  font-size:13px; color:var(--muted); margin:0 0 12px; line-height:1.4;
+}
+#codeStep .code-step-back{
+  margin-top:10px; width:100%;
 }
 .price-card[aria-pressed="true"]{
   border-color:#6D4AFF !important;
@@ -3118,14 +3140,6 @@ html[data-theme="dark"] .sub-handle{ background:rgba(255,255,255,.22); }
           <div class="sub-s-actions">
             <button type="button" class="btn" id="btnSubPlans" data-i18n="set.sub_plans">Manage subscription</button>
             <button type="button" class="btn ghost" id="btnStartTrialSettings" data-i18n="set.sub_start" hidden>Kostenlos testen · 3 Tage</button>
-          </div>
-          <div class="pay-license" id="settingsRedeem" style="margin-top:12px">
-            <label for="settingsCodeIn">Gutscheincode</label>
-            <div class="pay-license-row">
-              <input id="settingsCodeIn" type="text" autocomplete="off" placeholder="ABCD-EFGH-IJKL-MNOP" />
-              <button type="button" class="btn" id="btnApplySettingsCode">Einlösen</button>
-            </div>
-            <p class="sub-fine" id="settingsLicMsg" style="min-height:16px;margin-top:6px"></p>
           </div>
         </div>
         <div class="setting-card">
@@ -3250,7 +3264,7 @@ var cur=null, toastTimer=null, actx=null;
 
 /* ---------- Freemium: Free + Mini + Premium (+ Trial) ---------- */
 var GATE = {
-  webAppUrl: '',
+  webAppUrl: '', /* Google Apps Script Web App URL: ?action=redeem|validate&code=...&device=... → {ok:true,tier:"mini"|"plus"} */
   orderUrl:  '',
   portal:    ''
 };
@@ -3565,11 +3579,11 @@ function showPaywall(){
   if(!el) return;
   el.hidden = false;
   el.classList.add('show');
-  /* block interaction behind */
   try{ document.body.style.overflow = 'hidden'; }catch(e){}
   try{ applyPaywallI18n(); }catch(e){}
   selectedPlan = P.plan || 'plus_m';
   P.plan = selectedPlan;
+  try{ showPlanStep(); }catch(e){}
   document.querySelectorAll('#payPlanList .price-card[data-plan]').forEach(function(b){
     var on = b.getAttribute('data-plan')===selectedPlan;
     b.setAttribute('aria-pressed', on?'true':'false');
@@ -3578,7 +3592,7 @@ function showPaywall(){
   var un = document.getElementById('btnUnlockPaywall');
   if(cont){
     cont.disabled = false;
-    cont.textContent = t('pay.open_bmc') || 'Continue to checkout';
+    cont.textContent = t('pay.subscribe') || t('pay.open_bmc') || 'Subscribe';
     cont.onclick = function(e){ e.preventDefault(); openSelectedPlanCheckout(); };
   }
   if(un){
@@ -3686,23 +3700,43 @@ function selectPlan(plan){
   });
   var cont = document.getElementById('btnPayContinue');
   var un = document.getElementById('btnUnlockPaywall');
-  if(cont){ cont.disabled = false; cont.textContent = t('pay.open_bmc') || 'Continue to checkout'; }
+  if(cont){ cont.disabled = false; cont.textContent = t('pay.subscribe') || t('pay.open_bmc') || 'Subscribe'; }
   if(un) un.hidden = false;
+}
+
+function showPlanStep(){
+  var ps=document.getElementById('planStep');
+  var cs=document.getElementById('codeStep');
+  var list=document.getElementById('payPlanList');
+  if(ps) ps.style.display='';
+  if(list) list.style.display='';
+  if(cs) cs.classList.remove('show');
+}
+function showCodeStep(plan){
+  if(plan){ selectedPlan=plan; P.plan=plan; try{save();}catch(e){} }
+  var ps=document.getElementById('planStep');
+  var cs=document.getElementById('codeStep');
+  var list=document.getElementById('payPlanList');
+  if(ps) ps.style.display='none';
+  if(list) list.style.display='none';
+  if(cs) cs.classList.add('show');
+  var lead=document.getElementById('codeStepLead');
+  var name = (selectedPlan==='mini_m') ? 'Mini' : 'Basic';
+  if(lead){
+    try{
+      lead.textContent = (typeof t==='function' ? t('pay.code_lead_plan') : '').replace('{0}', name)
+        || lsT('Code für '+name+' eingeben (Google-Play-Stil).','Enter your '+name+' code (Google-Play style).');
+    }catch(e){}
+  }
+  var inp=document.getElementById('licenseKeyIn');
+  if(inp){ try{ setTimeout(function(){ inp.focus(); }, 200); }catch(e){} }
 }
 function openSelectedPlanCheckout(){
   if(!selectedPlan) selectedPlan = 'plus_m';
   P.plan = selectedPlan;
   try{ save(); }catch(e){}
   try{ showPaywall(); }catch(e){}
-  var un = document.getElementById('btnUnlockPaywall');
-  if(un) un.hidden = false;
-  try{
-    var hint = document.getElementById('payCheckoutHint');
-    if(hint) hint.textContent = lsT('Code im Google-Play-Stil eingeben (ABCD-EFGH-IJKL-MNOP).','Enter a Google-Play-style code (ABCD-EFGH-IJKL-MNOP).');
-  }catch(e){}
-  var inp = document.getElementById('licenseKeyIn');
-  if(inp){ try{ inp.focus(); inp.scrollIntoView({behavior:'smooth',block:'center'}); }catch(e){} }
-  try{ toast(lsT('Code eingeben zum Freischalten','Enter code to unlock')); }catch(e){}
+  showCodeStep(selectedPlan);
 }
 function _applyLicenseKeyUnsafe(raw){
   var key = normalizePlayCode(raw);
@@ -5125,7 +5159,17 @@ var UI_EN = {
   "pay.per_year": "/ year",
   "pay.once": " one-time",
   "pay.popular": "Most popular",
-  "pay.bmc_hint": "Unlock with a Google-Play-style code · ad-free · no account.",
+    "pay.subscribe": "Subscribe",
+  "pay.choose_mini": "Subscribe",
+  "pay.choose_basic": "Subscribe",
+  "pay.hint_plans": "Choose a plan, then enter your voucher code.",
+  "pay.code_title": "Enter voucher code",
+  "pay.code_lead": "Enter your Google-Play-style code to unlock the selected plan.",
+  "pay.code_lead_plan": "Enter your {0} code (Google-Play style).",
+  "pay.code_label": "Voucher code",
+  "pay.redeem": "Redeem",
+  "pay.back_plans": "Back to plans",
+"pay.bmc_hint": "Unlock with a Google-Play-style code · ad-free · no account.",
   "pay.cancel_open": "Manage billing",
   "pay.continue": "Choose plan",
   "pay.open_bmc": "Continue to secure checkout",
@@ -5331,7 +5375,7 @@ var UI_DE = {
   "set.subscription": "ABO",
   "set.sub_intro": "Kostenlos testen, danach mit Code im Google-Play-Stil freischalten.",
   "set.sub_start": "Kostenlos testen · 3 Tage",
-  "set.sub_bmc": "Manage subscription",
+  "set.sub_bmc": "Abo verwalten",
   "pay.need_lemon_urls": "Set GATE.webAppUrl or GATE.orderUrl in the config.",
   "pay.after_checkout": "Finish checkout, then return and tap Unlock — or enter your license key.",
   "set.sub_unlock": "Bereits unterstützt — freischalten",
@@ -5361,7 +5405,17 @@ var UI_DE = {
   "pay.per_year": "/ Jahr",
   "pay.once": " einmalig",
   "pay.popular": "Beliebteste Wahl",
-  "pay.bmc_hint": "Freischalten mit Code im Google-Play-Stil · werbefrei.",
+    "pay.subscribe": "Abonnieren",
+  "pay.choose_mini": "Abonnieren",
+  "pay.choose_basic": "Abonnieren",
+  "pay.hint_plans": "Wähle einen Plan und gib danach deinen Gutscheincode ein.",
+  "pay.code_title": "Gutscheincode eingeben",
+  "pay.code_lead": "Gib deinen Code im Google-Play-Stil ein, um den Plan freizuschalten.",
+  "pay.code_lead_plan": "Code für {0} eingeben (Google-Play-Stil).",
+  "pay.code_label": "Gutscheincode",
+  "pay.redeem": "Einlösen",
+  "pay.back_plans": "Zurück zu den Plänen",
+"pay.bmc_hint": "Freischalten mit Code im Google-Play-Stil · werbefrei.",
   "pay.need_lemon_urls": "GATE.webAppUrl oder GATE.orderUrl in der Config setzen.",
   "pay.after_checkout": "Checkout abschließen, dann hier freischalten — oder Lizenzschlüssel eingeben.",
   "pay.continue": "Plan wählen",
@@ -8096,10 +8150,13 @@ document.addEventListener('click', function(ev){
         try{ openSelectedPlanCheckout(); }catch(e){}
         return;
       }
-      var t = ev.target && ev.target.closest ? ev.target.closest('#btnStartTrial, #btnStartTrialSettings, #btnUnlockPaywall, #btnPayContinue, #btnSubPlans, #btnApplyLicense, #btnApplySettingsCode') : null;
+      var t = ev.target && ev.target.closest ? ev.target.closest('#btnStartTrial, #btnStartTrialSettings, #btnUnlockPaywall, #btnPayContinue, #btnSubPlans, #btnApplyLicense, #btnCodeBack') : null;
       if(!t) return;
       var id = t.id;
-      if(id==='btnStartTrial' || id==='btnStartTrialSettings'){
+      if(id==='btnCodeBack'){
+        ev.preventDefault();
+        try{ showPlanStep(); }catch(e){}
+      } else if(id==='btnStartTrial' || id==='btnStartTrialSettings'){
         ev.preventDefault();
         try{ startFreeTrial(); }catch(e){ console.error(e); }
       } else if(id==='btnUnlockPaywall'){
@@ -8112,19 +8169,11 @@ document.addEventListener('click', function(ev){
         ev.preventDefault();
         var inp=document.getElementById('licenseKeyIn');
         try{ applyLicenseKey(inp && inp.value); }catch(e){}
-      } else if(id==='btnApplySettingsCode'){
-        ev.preventDefault();
-        var inp=document.getElementById('settingsCodeIn');
-        try{ applyLicenseKey(inp && inp.value); }catch(e){}
       } else if(id==='btnSubPlans'){
         ev.preventDefault();
         try{
           if(isPaid()){ showCancelModal(); }
-          else {
-            var sc=document.getElementById('settingsCodeIn');
-            if(sc){ try{ sc.focus(); sc.scrollIntoView({behavior:'smooth',block:'center'}); }catch(e){} }
-            try{ toast(lsT('Gutscheincode eingeben','Enter voucher code')); }catch(e){}
-          }
+          else { showPaywall(); }
         }catch(e){}
       }
     }, true);
@@ -8393,7 +8442,7 @@ document.addEventListener('click',function(e){
       <button type="button" class="price-card" data-plan="mini_m" aria-pressed="false">
         <h3>Mini</h3>
         <div class="price-amount">€0.49<small>/ month</small></div>
-        <span class="price-cta-btn">Choose Mini</span>
+        <span class="price-cta-btn" data-i18n="pay.choose_mini">Subscribe</span>
         
       <ul class="price-feats">
         <li>Ad-free</li>
@@ -8406,7 +8455,7 @@ document.addEventListener('click',function(e){
         <div class="price-card-badge">★ Recommended</div>
         <h3>Basic</h3>
         <div class="price-amount">€0.99<small>/ month</small></div>
-        <span class="price-cta-btn">Choose Basic</span>
+        <span class="price-cta-btn" data-i18n="pay.choose_basic">Subscribe</span>
         
       <ul class="price-feats">
         <li>Ad-free</li>
@@ -8417,19 +8466,23 @@ document.addEventListener('click',function(e){
       </button>
     </div>
 
-    <div class="sub-actions">
-      <button type="button" class="btn sub-cta" id="btnPayContinue" data-i18n="pay.open_bmc">Continue to checkout</button>
-      <button type="button" class="btn ghost sub-secondary" id="btnUnlockPaywall" data-i18n="pay.unlock">I’ve paid — unlock</button>
-      <p class="sub-fine" id="licMsg" style="min-height:16px"></p>
-      <div class="pay-license">
-        <label for="licenseKeyIn">Redeem code</label>
+    <div class="sub-actions" id="planStep">
+      <button type="button" class="btn sub-cta" id="btnPayContinue" data-i18n="pay.subscribe">Subscribe</button>
+      <p class="sub-fine" id="payCheckoutHint" data-i18n="pay.hint_plans">Choose a plan, then enter your voucher code.</p>
+    </div>
+    <div id="codeStep">
+      <p class="code-step-title" data-i18n="pay.code_title">Enter voucher code</p>
+      <p class="code-step-lead" id="codeStepLead" data-i18n="pay.code_lead">Enter your Google-Play-style code to unlock the selected plan.</p>
+      <div class="pay-license" style="margin-top:0">
+        <label for="licenseKeyIn" data-i18n="pay.code_label">Voucher code</label>
         <div class="pay-license-row">
-          <input id="licenseKeyIn" type="text" autocomplete="off" placeholder="ABCD-EFGH-IJKL-MNOP" />
-          <button type="button" class="btn" id="btnApplyLicense">Apply</button>
+          <input id="licenseKeyIn" type="text" autocomplete="off" placeholder="ABCD-EFGH-IJKL-MNOP" inputmode="text" />
+          <button type="button" class="btn" id="btnApplyLicense" data-i18n="pay.redeem">Redeem</button>
         </div>
       </div>
+      <p class="sub-fine" id="licMsg" style="min-height:16px;margin-top:8px"></p>
+      <button type="button" class="btn ghost code-step-back" id="btnCodeBack" data-i18n="pay.back_plans">Back to plans</button>
     </div>
-    <p class="sub-fine" id="payCheckoutHint">Enter a Google-Play-style code to unlock · ad-free · no account.</p>
   </div>
 </div>
 
