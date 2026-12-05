@@ -3119,6 +3119,14 @@ html[data-theme="dark"] .sub-handle{ background:rgba(255,255,255,.22); }
             <button type="button" class="btn" id="btnSubPlans" data-i18n="set.sub_plans">Manage subscription</button>
             <button type="button" class="btn ghost" id="btnStartTrialSettings" data-i18n="set.sub_start" hidden>Kostenlos testen · 3 Tage</button>
           </div>
+          <div class="pay-license" id="settingsRedeem" style="margin-top:12px">
+            <label for="settingsCodeIn">Gutscheincode</label>
+            <div class="pay-license-row">
+              <input id="settingsCodeIn" type="text" autocomplete="off" placeholder="ABCD-EFGH-IJKL-MNOP" />
+              <button type="button" class="btn" id="btnApplySettingsCode">Einlösen</button>
+            </div>
+            <p class="sub-fine" id="settingsLicMsg" style="min-height:16px;margin-top:6px"></p>
+          </div>
         </div>
         <div class="setting-card">
           <span class="lbl" data-i18n="set.appearance">APPEARANCE</span>
@@ -3341,7 +3349,7 @@ var licBusy = false;
 
 function lsDe(){ return currentUiLang()==='de'; }
 function lsT(de,en){ return lsDe()?de:en; }
-function setLicMsg(m){ var e=document.getElementById('licMsg'); if(e) e.textContent=m||''; }
+function setLicMsg(m){ var e=document.getElementById('licMsg'); if(e) e.textContent=m||''; var s=document.getElementById('settingsLicMsg'); if(s) s.textContent=m||''; }
 
 function canUseFeature(f){
   if(hasFullAccess()) return true;
@@ -3586,6 +3594,15 @@ function showPaywall(){
   });
 }
 function hidePaywall(){
+  /* Cannot skip paywall while locked — redeem a code instead */
+  try{
+    if(typeof isLocked==='function' && isLocked() && typeof isPaid==='function' && !isPaid()){
+      try{ toast(lsT('Bitte Gutscheincode eingeben','Please enter a voucher code')); }catch(e){}
+      var inp=document.getElementById('licenseKeyIn');
+      if(inp) try{ inp.focus(); }catch(e){}
+      return;
+    }
+  }catch(e){}
   try{ document.body.style.overflow = ''; }catch(e){}
   var el = document.getElementById('paywall');
   if(!el) return;
@@ -8079,11 +8096,10 @@ document.addEventListener('click', function(ev){
         try{ openSelectedPlanCheckout(); }catch(e){}
         return;
       }
-      var t = ev.target && ev.target.closest ? ev.target.closest('#btnStartTrial, #btnStartTrialSettings, #btnUnlockPaywall, #btnPayContinue, #btnSubPlans, #btnApplyLicense, #btnPaywallLater') : null;
+      var t = ev.target && ev.target.closest ? ev.target.closest('#btnStartTrial, #btnStartTrialSettings, #btnUnlockPaywall, #btnPayContinue, #btnSubPlans, #btnApplyLicense, #btnApplySettingsCode') : null;
       if(!t) return;
       var id = t.id;
-      if(id==='btnPaywallLater'){ ev.preventDefault(); try{ hidePaywall(); }catch(e){} }
-      else if(id==='btnStartTrial' || id==='btnStartTrialSettings'){
+      if(id==='btnStartTrial' || id==='btnStartTrialSettings'){
         ev.preventDefault();
         try{ startFreeTrial(); }catch(e){ console.error(e); }
       } else if(id==='btnUnlockPaywall'){
@@ -8096,11 +8112,19 @@ document.addEventListener('click', function(ev){
         ev.preventDefault();
         var inp=document.getElementById('licenseKeyIn');
         try{ applyLicenseKey(inp && inp.value); }catch(e){}
+      } else if(id==='btnApplySettingsCode'){
+        ev.preventDefault();
+        var inp=document.getElementById('settingsCodeIn');
+        try{ applyLicenseKey(inp && inp.value); }catch(e){}
       } else if(id==='btnSubPlans'){
         ev.preventDefault();
         try{
-          if(!isPaid()) showPaywall();
-          else showCancelModal();
+          if(isPaid()){ showCancelModal(); }
+          else {
+            var sc=document.getElementById('settingsCodeIn');
+            if(sc){ try{ sc.focus(); sc.scrollIntoView({behavior:'smooth',block:'center'}); }catch(e){} }
+            try{ toast(lsT('Gutscheincode eingeben','Enter voucher code')); }catch(e){}
+          }
         }catch(e){}
       }
     }, true);
@@ -8396,7 +8420,6 @@ document.addEventListener('click',function(e){
     <div class="sub-actions">
       <button type="button" class="btn sub-cta" id="btnPayContinue" data-i18n="pay.open_bmc">Continue to checkout</button>
       <button type="button" class="btn ghost sub-secondary" id="btnUnlockPaywall" data-i18n="pay.unlock">I’ve paid — unlock</button>
-      <button type="button" class="btn ghost sub-secondary" id="btnPaywallLater">Continue with free tools</button>
       <p class="sub-fine" id="licMsg" style="min-height:16px"></p>
       <div class="pay-license">
         <label for="licenseKeyIn">Redeem code</label>
