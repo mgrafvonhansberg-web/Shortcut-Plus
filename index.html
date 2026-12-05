@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#F2F2F7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0D0D0F" media="(prefers-color-scheme: dark)">
-<link rel="manifest" href="manifest.json">
+<link rel="manifest" id="appManifest">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM0REIwRkYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMwMDYyRDYiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjExMiIgZmlsbD0idXJsKCNnKSIvPjxnPjxwYXRoIGQ9Ik0zNDYgMTkwQzMzNiAxNTIgMzAwIDEzNCAyNTYgMTM0QzIwNiAxMzQgMTcyIDE1OCAxNzIgMTk0QzE3MiAyMzAgMjA0IDI0NCAyNTYgMjU4QzMwOCAyNzIgMzQwIDI4NiAzNDAgMzIyQzM0MCAzNTggMzA2IDM4MCAyNTYgMzgwQzIxMiAzODAgMTc2IDM2MiAxNjYgMzI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iNDIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxjaXJjbGUgY3g9IjM3MiIgY3k9IjEzMiIgcj0iMjIiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii45Ii8+PC9nPjwvc3ZnPg==">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -3232,219 +3232,119 @@ function defaults(){
 var P=defaults();
 var cur=null, toastTimer=null, actx=null;
 
-/* ---------- Freemium: Free + Mini + Premium (+ Trial) ---------- */
-/* ---- Lemon Squeezy (real subscriptions) ----
-   1) Create store at https://lemonsqueezy.com
-   2) Products: Mini €0.49/mo · Basic €0.99/mo · Lifetime €9.99
-   3) Paste each variant checkout URL below
-   4) In LS set Thank-you / Redirect URL to this app with ?ls=1&plan=mini_m|plus_m|lifetime
-*/
-var LEMON = {
-  /* Lemon Squeezy checkout links */
-  mini_m:   'https://sctool.lemonsqueezy.com/checkout/buy/Shortcut-Tools-UG-Mini',
-  plus_m:   'https://sctool.lemonsqueezy.com/checkout/buy/Shortcut-Tools-UG-Bas',
-  lifetime: 'https://sctool.lemonsqueezy.com/checkout/buy/Shortcut-Tools-UG-Live',
-  portal:   'https://app.lemonsqueezy.com/my-orders',
-  store:    'https://sctool.lemonsqueezy.com'
+var GATE = {
+  webAppUrl: '',
+  orderUrl:  '',
+  portal:    ''
 };
-/* Fallback support link while checkout URLs empty */
-var BMC_URL = ''; /* deprecated — use LEMON checkout only */
-var TRIAL_MS = 3 * 24 * 60 * 60 * 1000; /* 3 days */
-
-function checkoutUrlForPlan(plan){
-  plan = plan || selectedPlan || 'plus_m';
-  var u = (LEMON && LEMON[plan]) ? String(LEMON[plan]).trim() : '';
-  if(u) return u;
-  /* no LS link yet → open store or BMC with note */
-  return (LEMON.store && LEMON.store.trim()) ? LEMON.store : 'https://www.lemonsqueezy.com';
-}
-function hasRealCheckout(plan){
-  var u = (LEMON && LEMON[plan]) ? String(LEMON[plan]).trim() : '';
-  return !!u;
+var _k="28LWBBEXH96NFF683ASK8KTLNMWHD3C73B8H5AE78CR29KUY3CBUWEMT88G4VWBD4779NBDRYVWFZEJ24F9Y2DJLYK8P92NF4L8DMT5N7ZXUEVN84SBRNUBJKXCMNH9Z4ZLDN5BE5F4F6XUM55EL2CKVQCJECVGD585LUW33J6X4UUN658YK966WRYBWLPL35GM869FTZ7TE9WQF5LC8GPLDATW8GLMS5N5U2D32Z2SYRZXX5R9H3VLAVZR3M2XZ5UCZRAA656SGYZT666FJGVK4EEVYD2XT6CSZ3GL8BAXBMEJF6D8VJP6GRHJA32JV6T7VQJ63SRHYQEKL73A4F8LKAQ6278Q67936J8AXH7N4U83L7ACGLP7ULTR24VWF7MKNRF96H5UDVFV47P3UK7RKRRUHS6UF7REDY94DNJHGZPN5828MWJRQKCPBCYHW83HDTEXGEV7NQ52N882Q63AVA5Q5H9558T87TJXY4MEXDHTG8XGDQK9YUA7QPMDK9CLJM2STTSZ3SDHXA4BB36MGESKB3534A7PMY9JNLCBCU4XKAAD5TZC7PAJCXJ9CAHM9GURPGT9MD292APPVFEU5X2ZT6E5DAWJ7WZHSLYN6YT38B5H2NZMSXPTXAUAUB8JP6DPN6AC7X4ZMB8XXCZTHMZARMNJ9BB7FS7T5L75LP6YEBS64JSED4RLJE28GBYD9SYPX4RJTSMJLC2LZZDA8D3B43JC5C79U93W74C4XML2ZC7P5K7ZZLKURQRDYCJMHF6BMX2DDAHDZCL9Y6VQ9FYJSR6PDD6GKVWRL8Y298MX2D8R5EWUS8H7A5LG6DH5ZVPC8VF4HQGX5DJ366MWSDX9BF6LDDJP9ZFQGVU88TMAPDSWE4CF8P7US3DJQDTVFJXFJK77D9XURE37NUPKCTEN86MGJE4Q9QG6F6ZEFXC97EHW7TMHJZLY8BDU7EUNSCT6ZKURMAY3AEXC2KVPRFJVSVSVZF9QGA83SRZ7SGT98FDT6MMR2ZFPLHPY3G2ZN2BUQ8GPVBX8XG5GMZGDU8WR26ZUFG8VTL49X927XF9BEGART8RQMUZAJ3AR6GCKCURJCKYEYQMLHGFV22JP3TS46G987GXZ4L5VH55DSYX7BH26ZWGA4HJU3MB4GH949ENH4G22X4L7YHJBCC2QNB4J29MKVHJV8UD72RE6ETKCEHLCVK9TPU8DRJDEFHNK8ZBSTBBRAG67PJ8LH9YNKEFBLGQ6CJF2D9KUFJCQ3SZWBJJ9XAPHMU93DR8BHJLJC9C3D9TKPJ736JQ6BMWFYGQ3V63YPJU88GCDHBUX6NLJ5K9M5Q3CLKP66JS84KF2Z7Y89QNP9MMF2KKDPQZ7EYMK7M697KVKK2SDSJKWHJJ6BKZHGSX8CQCDGXSSBLBG48WE9J5LYCZ2NLNMLSJN7E2X4AH5SLYCUCTUWEG4H9FA4LZQ7Q57PRXV4ZLNHLZX9AEYAP5BDXWSHMGQZWERGSGDH7QJUMRCLMMZFX27Y7JMXMWAAG5C3GFD2JM9TNN72YUJBYYCADN64NQBWRDZWM9RX8ZG8NWZ8FFFQABEB725XNZ68XAT9UK3WNAKSP4ZJD26PVDLJNVDDPDFUBBLYTX56SD3EPFEDMBFFNZC56BCXPFVXU66SPKES7ZPNPKPXXDQX6PE6DVQLPY5GRUASXEB479GUQYL4B3G3KCB2FK3HR7BXX6FTCWXNCKJBRCMMNVQXLZ9PGDFARK36UNKLF8C82JHLRQRLTKMYMFCCJKKCRYMSXGWQDBBBLS4QS2KDB5CC9P2F5B8HS2YTBGA62HY2S33QSX5M6R26SUQTAGU7T25TH5V8CA7DMRQMT5S87R3NWF5CC835T6QR7J8NGLQX4PAAT88T98SWMNG4RNEKTDSWU9G3QFXUGMFNTDVTHLV9694KDZH4TEDDPY7PB45EV4TJTGYP3UR6BMUR2PQWTWWUFCFQLL43VRR5TYQDHJX9S9G6FSSGU3SHZMAEDUM5353HUEV59LMV757M578EUR53KACQEH9G97ZGURZ4HWH5HYGNJUJEUUUZLTC95JLMPF93V7A5PT2DP2CVXY8NV98ZJM7Q6WPFE7DQVKGTY6XHMJD5384NVQ9ALY8Z3HAVTG2NVZGDCLEV7FUV8QH3WKD4Q68Z8F75Q63XWTZ58BGTCNNCDSZGWWP5BML7B2PK49D5X59ZXT4DL9E75H94X78CPY7H4P2KMUEKXJNA2KHBMU9FRDH6XQXGCNTWN2F85FAWXSCRYQX4RFXKTSJSXT9G8CWMXFV6VD6UXUPVTT3VH2PLGYPUYQFJ3JAPTZNZEHLQYSDBK3CBS3HMY75WYU5BHNDJSTLWEDDBYXT4HDR43JNHBHY9Z6ZBZG3HFUNJDXXU26JEGUN69QAZY76Q2U6KM22VG73LFEP62V26CJ46MC5R2XEA2XB5WPKYLUJBW67N372XUYMZGWSBZQPV3BUFH7MVWUSPHJD63SFAYW5XEG3GJU3W4JQXTVN8PCC9PR8Q55TEB39RDHXD585U6ZND98EBRS92KFBN8F2JMDZNRRHGSMKK8YFN3VCRDQDMA8SL94C7MFSBSKMAKCC69D648RS4UG3HZYHN9JNQVZV8QADSK6669QDR8WUQGJ3W4YLBA77E8XEC2XT4JLYYAC5BYAP7LM5ZVJGNAGMQELQJLBCWCH7KAKWCG7JCCGEVW5JLARWFVNXSZUR3G64PB9JEPVCPVECCWJSPB9P6DN3UFP4QB9YZBQ82HDBVKKNG2BQ5BSVJMKPDLBEZS9R5CBXM5WBQBHQLPXTLCDG24A8ZD9KG3RKMCYP8MD4GC6BK5Q7MCYTT4JF4UVQD6LXCCZ9EYZJNHUJ5P9GADDPMM4MFL4G5MW9CDHDZ4WST5WQJAUD8DJHWARWSBRN62WNDEKQXY4KDWWRJC7J5F5QE9ZZ34ZXRT4KFF9JYZQZ57NSURT3GFMNW5Y3MSMCSM8P5FZHS8YTTQGPMZQ25G4KXRVG4DWNKMLC5HHQ8E3YGQC8CQ5BPHLX5XMU7BNSCCPYZHX29XJ74H4K5VFQXJ7UFXFY3CYJV3H6VJH27SMR5TSKFPPCPJMYKPSYQUCEFDF9SK6XC2MSA5UGAT7BRK9YT2FL9JF55K879KJMU6E7TGJQPNLDWKPDBHHTLBWLPPPECKQ9MQYTAP2KE39DQKSWJ6S4AWDKPQD37L6BAYXY26TSZ6W5GM5FBADCNZPWX5R6JMBU63QFQMBD6TF3NMC8XLJRB6UHSTAM2MEKQ39P8SHG3L8HFMFRTANWBMXX72DQBMQAQS7HY99MS575DN5CQT3E9CYH9SRVVN8PRZAQDYGZMBYG4NA422SYHL97MHWXGNLYJUASV3SPLAUZVP24KURQX3SBDD4J9PXR8228Y9JYNK8D9Q4GUNR5T28GDNYVEQ5Y6JTKN588YP8SKR5MCCJXKUNN6VYB8R5ZHLFWTBHLKV96NR6NQNBDMSAYAAQJYR6YNLXARJ3PEEE6GRAR7MJCRS46W3U4WRXUYFSK9DC3KA38ZRZEQPPUGHH9V53KGTDV2Y9W6KDQJ7AXXTFXHZBVV984868RLTPQRFLQM4ZWRWCTQU7VZFTQVXR95ZQSAUQJWTLFVASQG8CZEUWVFCJ76F8PYLUZZUYMJ7SJ5KS7FBF3ZVSWDHBGU2AFFMRECVZ37V5YQ4KHULEJWW3X6HG3XEMCHFTTKWBFEUN69T3YPJXJ6WJ9WT3LG6VD6VYP3WKN6Z665PP3QFZB5WM2SZK3TZQ4NMFEQWW9QSSANFJSZY4CGWZZC3XBP3KVJDTKUXLEA8DSNKGRMC9QBXP8RRN4UXDJ8P9VTXPJ7KN623N6U5VP7Y7ZEEPVTMFGSQV4MYD89LGA8TAGB966FYR85XSDFWE7DV6MZZ55ZR9EWJAQWFUJNZ8YPKCJGYUZQCJ7KZFQGECNB5U2TY835ZHPCC9UGCGCT8ASRZTPGXA4XUHKJ84WG";
+function localTierFromCode(key){
+var n=normalizePlayCode(key);if(!n)return null;
+var c=n.replace(/-/g,"");if(c.length!==16){
+if(/^MINI/.test(n)||c.indexOf("MINI")===0)return "mini";
+if(/^BASIC/.test(n)||/^PLUS/.test(n)||c.indexOf("BASIC")===0||c.indexOf("PLUS")===0)return "plus";
+return null;}
+var i=_k.indexOf(c);if(i<0||i%16)return null;
+return i<2400?"mini":"plus";
 }
 
-/* Free forever */ var TIER_FREE_TOOLS = {rechner:1, zeit:1, zufall:1};
-/* Mini adds */   var TIER_MINI_TOOLS = {tools:1, finanzen:1, uebersetzer:1};
-/* Premium adds */ var TIER_PREMIUM_TOOLS = {dbmeter:1, bilder:1};
-
-function hasStartedTrial(){
-  var v = P && P.trialStart;
-  if(v == null || v === '' || v === false) return false;
-  var n = typeof v === 'number' ? v : parseInt(v, 10);
-  return !!(n && n > 0);
-}
-function paidTier(){
-  var t = (P && P.tier) || null;
-  if(P && P.premium && !t) t = 'plus'; /* legacy unlock */
-  return t; /* mini | premium | lifetime | null */
-}
-function isPremium(){
-  var t = paidTier();
-  return t === 'premium' || t === 'plus' || t === 'lifetime';
-}
-function isPlus(){ return isPremium(); }
-function isMini(){ return paidTier() === 'mini'; }
-function isPaid(){ return !!paidTier(); }
-function trialStartMs(){
-  if(!hasStartedTrial()) return 0;
-  var v = P.trialStart;
-  var n = typeof v === 'number' ? v : parseInt(v, 10);
-  return n > 0 ? n : 0;
-}
-function trialRemainingMs(){
-  if(isPaid()) return Infinity;
-  if(!hasStartedTrial()) return null;
-  return (trialStartMs() + TRIAL_MS) - Date.now();
-}
-function isTrialActive(){
-  if(isPaid() || !hasStartedTrial()) return false;
-  var ms = trialRemainingMs();
-  return ms != null && ms > 0;
-}
-/* Full catalog access (trial or premium/lifetime) */
-function hasFullAccess(){ return isTrialActive() || isPremium(); }
-/* Soft "locked" = trial over, on free/mini — still can use free tools */
-function isLocked(){
-  if(isPaid() || isTrialActive()) return false;
-  if(!hasStartedTrial()) return false;
-  var ms = trialRemainingMs();
-  return ms != null && ms <= 0;
-}
-function needsWelcome(){
-  return !isPaid() && !hasStartedTrial();
-}
-function effectiveTierName(){
-  if(hasFullAccess()) return 'premium';
-  if(isMini()) return 'mini';
-  return 'free';
-}
-function canUseTool(id){
-  if(hasFullAccess()) return true;
-  if(TIER_FREE_TOOLS[id]) return true;
-  if(isMini()) return !!TIER_MINI_TOOLS[id];
-  return false;
-}
-function toolTier(id){
-  if(TIER_FREE_TOOLS[id]) return 'free';
-  if(TIER_MINI_TOOLS[id]) return 'mini';
-  return 'premium';
-}
-function planToTier(plan){
-  if(!plan) return null;
-  plan = String(plan);
-  if(plan.indexOf('mini')===0) return 'mini';
-  if(plan === 'lifetime' || plan === 'life') return 'lifetime';
-  if(plan.indexOf('plus')===0 || plan.indexOf('prem')===0 || plan === 'premium' || plan === 'basic' || plan === 'monthly' || plan === 'yearly') return 'plus';
-  return 'plus';
-}
-
-/* ===== Lemon Squeezy Lizenzpruefung (Client-seitig, kein API-Key noetig) ===== */
-var LS_API = 'https://api.lemonsqueezy.com/v1/licenses/';
-var LS_STORE_ID = 0;                              /* TODO: deine Store-ID (Zahl). Ohne sie wird kein Key akzeptiert. */
-var LS_VARIANTS = { mini:[], plus:[], lifetime:[] }; /* TODO optional: Variant-IDs (Zahlen) je Plan */
-var LS_RECHECK_MS = 24*60*60*1000;                /* Neupruefung alle 24 h */
-var LS_GRACE_MS = 7*24*60*60*1000;                /* Offline-Toleranz 7 Tage */
-var licBusy = false;
-
-function lsDe(){ return currentUiLang()==='de'; }
-function lsT(de,en){ return lsDe()?de:en; }
-function setLicMsg(m){ var e=document.getElementById('licMsg'); if(e) e.textContent=m||''; }
-
-function canUseFeature(f){
-  if(hasFullAccess()) return true;
-  if(f==='barcode' || f==='live') return isPremium();
-  return true;
-}
-function lsPost(path, params){
-  return fetch(LS_API+path, {
-    method:'POST',
-    headers:{'Accept':'application/json','Content-Type':'application/x-www-form-urlencoded'},
-    body:new URLSearchParams(params).toString()
-  }).then(function(r){ return r.json(); });
-}
-function lsStoreOk(meta){
-  return !!(LS_STORE_ID && meta && +meta.store_id === +LS_STORE_ID);
-}
-function lsTier(meta){
-  meta = meta || {};
-  var vid = +meta.variant_id;
-  if(LS_VARIANTS.lifetime.indexOf(vid)>=0) return 'lifetime';
-  if(LS_VARIANTS.mini.indexOf(vid)>=0) return 'mini';
-  if(LS_VARIANTS.plus.indexOf(vid)>=0) return 'plus';
-  var n = String((meta.variant_name||'')+' '+(meta.product_name||'')).toLowerCase();
-  if(/mini/.test(n)) return 'mini';
-  if(/life|live|einmal|one.?time/.test(n)) return 'lifetime';
-  return 'plus';
-}
-function lsDeviceName(){
-  var ua = navigator.userAgent||'';
-  var os = /iPhone|iPad/.test(ua) ? 'iOS' : /Android/.test(ua) ? 'Android' : 'Web';
-  return 'Shortcut ' + os + ' ' + Date.now().toString(36);
-}
-function lsSetTier(tier){
-  P.tier = tier;
-  P.plan = tier==='mini' ? 'mini_m' : tier==='lifetime' ? 'lifetime' : 'plus_m';
-  P.premium = (tier!=='mini');
-}
-function lsRevoke(msg){
-  P.tier=null; P.plan=null; P.premium=false; P.licenseKey=null; P.instanceId=null; P.licenseChecked=0;
-  try{ save(); }catch(e){}
-  try{ updateSubStatusUI(); renderHome(); }catch(e){}
-  if(msg){ try{ toast(msg); }catch(e){} }
+function gateCall(action, code){
+  var base = (GATE && GATE.webAppUrl) ? String(GATE.webAppUrl).trim() : '';
+  if(!base) return Promise.reject(new Error('no-webapp'));
+  var url = base + (base.indexOf('?')>=0 ? '&' : '?') +
+    'action=' + encodeURIComponent(action) +
+    '&code=' + encodeURIComponent(code) +
+    '&device=' + encodeURIComponent(lsDeviceName());
+  return fetch(url, { method:'GET', credentials:'omit' })
+    .then(function(r){ return r.json(); });
 }
 function applyLicenseKey(raw){
-  var key = String(raw||'').trim();
-  if(key.length < 8){ try{ toast(lsT('Bitte gueltigen Lizenzschluessel eingeben','Enter a valid license key')); }catch(e){} return false; }
-  if(licBusy) return false;
-  if(!LS_STORE_ID){
-    setLicMsg(lsT('Lizenzpruefung nicht eingerichtet (LS_STORE_ID fehlt).','License check not configured (LS_STORE_ID missing).'));
+  var key = normalizePlayCode(raw);
+  if(!key || key.replace(/-/g,'').length < 8){
+    try{ toast(lsT('Bitte gueltigen Code eingeben (z. B. ABCD-EFGH-IJKL-MNOP)','Enter a valid code (e.g. ABCD-EFGH-IJKL-MNOP)')); }catch(e){}
     return false;
   }
-  licBusy = true;
-  setLicMsg(lsT('Pruefe Schluessel …','Checking key …'));
-  lsPost('activate', {license_key:key, instance_name:lsDeviceName()}).then(function(d){
-    if(!d || !d.activated){
-      setLicMsg((d && d.error) ? String(d.error) : lsT('Schluessel ungueltig.','Invalid key.'));
-      return;
-    }
-    if(!lsStoreOk(d.meta)){
-      setLicMsg(lsT('Dieser Schluessel gehoert nicht zu Shortcut Plus.','This key does not belong to Shortcut Plus.'));
-      if(d.instance && d.instance.id){ lsPost('deactivate',{license_key:key, instance_id:d.instance.id}).catch(function(){}); }
-      return;
-    }
-    lsSetTier(lsTier(d.meta));
-    P.licenseKey = key.slice(0,128);
-    P.instanceId = (d.instance && d.instance.id) || null;
-    P.licenseChecked = Date.now();
-    try{ save(); }catch(e){}
-    setLicMsg('');
-    forceHidePaywall(); hideWelcome(); hideCancelModal();
-    try{ toast(t('pay.thanks')); updateSubStatusUI(); renderHome(); }catch(e){}
-  }).catch(function(){
-    setLicMsg(lsT('Keine Verbindung. Bitte spaeter erneut versuchen.','No connection. Please try again later.'));
-  }).then(function(){ licBusy = false; });
+  if(licBusy) return false;
+
+    var hasWeb = !!(GATE && GATE.webAppUrl && String(GATE.webAppUrl).trim());
+  if(hasWeb){
+    licBusy = true;
+    setLicMsg(lsT('Pruefe Code …','Checking code …'));
+    gateCall('redeem', key).then(function(d){
+      if(!d || !d.ok){
+        setLicMsg((d && d.error) ? String(d.error) : lsT('Code ungueltig.','Invalid code.'));
+        return;
+      }
+      var tier = String(d.tier||'plus').toLowerCase();
+      if(tier!=='mini' && tier!=='lifetime') tier = 'plus';
+      lsSetTier(tier);
+      P.licenseKey = key.slice(0,64);
+      P.instanceId = d.instanceId || ('webapp-'+Date.now().toString(36));
+      P.licenseChecked = Date.now();
+      try{ save(); }catch(e){}
+      setLicMsg('');
+      forceHidePaywall(); hideWelcome(); hideCancelModal();
+      try{ toast(t('pay.thanks')); updateSubStatusUI(); renderHome(); }catch(e){}
+    }).catch(function(){
+            var tier = localTierFromCode(key);
+      if(tier){
+        lsSetTier(tier);
+        P.licenseKey = key.slice(0,64);
+        P.instanceId = 'local-'+Date.now().toString(36);
+        P.licenseChecked = Date.now();
+        try{ save(); }catch(e){}
+        setLicMsg('');
+        forceHidePaywall(); hideWelcome(); hideCancelModal();
+        try{ toast(t('pay.thanks')); updateSubStatusUI(); renderHome(); }catch(e){}
+      } else {
+        setLicMsg(lsT('Keine Verbindung und Code lokal nicht erkannt.','No connection and code not recognized offline.'));
+      }
+    }).then(function(){ licBusy = false; });
+    return true;
+  }
+
+    var tier = localTierFromCode(key);
+  if(!tier){
+    setLicMsg(lsT('Code ungueltig. Format: ABCD-EFGH-IJKL-MNOP','Invalid code. Format: ABCD-EFGH-IJKL-MNOP'));
+    return false;
+  }
+  lsSetTier(tier);
+  P.licenseKey = key.slice(0,64);
+  P.instanceId = 'local-'+Date.now().toString(36);
+  P.licenseChecked = Date.now();
+  try{ save(); }catch(e){}
+  setLicMsg('');
+  forceHidePaywall(); hideWelcome(); hideCancelModal();
+  try{ toast(t('pay.thanks')); updateSubStatusUI(); renderHome(); }catch(e){}
   return true;
 }
 function revalidateLicense(force){
   if(!isPaid()) return;
-  if(!P.licenseKey || !P.instanceId){ lsRevoke(); return; }   /* alte, ungepruefte Freischaltungen entfernen */
-  if(!force && Date.now() - (P.licenseChecked||0) < LS_RECHECK_MS) return;
-  lsPost('validate', {license_key:P.licenseKey, instance_id:P.instanceId}).then(function(d){
-    if(d && d.valid && lsStoreOk(d.meta)){
+  if(!P.licenseKey){ lsRevoke(); return; }
+  if(!force && Date.now() - (P.licenseChecked||0) < GATE_RECHECK_MS) return;
+  var hasWeb = !!(GATE && GATE.webAppUrl && String(GATE.webAppUrl).trim());
+  if(!hasWeb){
+        P.licenseChecked = Date.now();
+    try{ save(); }catch(e){}
+    return;
+  }
+  gateCall('validate', P.licenseKey).then(function(d){
+    if(d && d.ok){
       P.licenseChecked = Date.now();
-      var tr = lsTier(d.meta);
+      var tr = String(d.tier||P.tier||'plus').toLowerCase();
+      if(tr!=='mini' && tr!=='lifetime') tr = 'plus';
       if(tr !== P.tier) lsSetTier(tr);
       try{ save(); updateSubStatusUI(); renderHome(); }catch(e){}
-    }else if(d && d.valid === false){
-      lsRevoke(lsT('Abo abgelaufen oder gekuendigt.','Subscription ended or cancelled.'));
+    }else if(d && d.ok === false){
+      lsRevoke(lsT('Abo abgelaufen oder Code gesperrt.','Subscription ended or code revoked.'));
     }
   }).catch(function(){
-    if(Date.now() - (P.licenseChecked||0) > LS_GRACE_MS) lsRevoke();
+    if(Date.now() - (P.licenseChecked||0) > GATE_GRACE_MS) lsRevoke();
   });
 }
 function showLicenseAfterCheckout(){
   try{ showPaywall(); }catch(e){}
-  setLicMsg(lsT('Zahlung erhalten? Gib den Lizenzschluessel aus deiner E-Mail ein.','Paid? Enter the license key from your email.'));
+  setLicMsg(lsT('Code erhalten? Gib ihn hier im Google-Play-Stil ein.','Got a code? Enter it here (Google-Play style).'));
   var i = document.getElementById('licenseKeyIn'); if(i) try{ i.focus(); }catch(e){}
 }
 document.addEventListener('visibilitychange', function(){
@@ -3485,7 +3385,7 @@ function unlockPremium(){
   if(unlockPremium._t && Date.now()-unlockPremium._t<300) return; unlockPremium._t=Date.now();
   var inp=document.getElementById('licenseKeyIn');
   if(inp && inp.value.trim()) applyLicenseKey(inp.value);
-  else { setLicMsg(lsT('Bitte Lizenzschluessel eingeben (steht in deiner Kauf-E-Mail).','Please enter your license key (see your purchase email).')); if(inp) try{inp.focus();}catch(e){} }
+  else { setLicMsg(lsT('Bitte Code eingeben (z. B. ABCD-EFGH-IJKL-MNOP).','Please enter your code (e.g. ABCD-EFGH-IJKL-MNOP).')); if(inp) try{inp.focus();}catch(e){} }
 }
 function _unlockPremiumUnsafe(){
   var plan = selectedPlan || P.plan || 'prem_m';
@@ -3568,9 +3468,9 @@ function showCancelModal(){
   document.querySelectorAll('#cancelModal [data-i18n]').forEach(function(n){
     var k=n.getAttribute('data-i18n'); if(k) n.textContent=t(k);
   });
-  var portal = (LEMON.portal && LEMON.portal.trim())
-    ? LEMON.portal.trim()
-    : 'https://app.lemonsqueezy.com/my-orders';
+  var portal = (GATE.portal && GATE.portal.trim())
+    ? GATE.portal.trim()
+    : (GATE.orderUrl && GATE.orderUrl.trim() ? GATE.orderUrl.trim() : '#');
   var a = document.getElementById('btnCancelOpen');
   if(a){
     a.href = portal;
@@ -3588,8 +3488,7 @@ function showCancelModal(){
       e.preventDefault();
       hideCancelModal();
       if(isPaid()){
-        /* upgrade / change: open Lemon portal OR paywall plans */
-        try{ window.location.href = portal; }catch(err){}
+                try{ window.location.href = portal; }catch(err){}
       } else {
         showPaywall();
       }
@@ -3601,9 +3500,9 @@ function showCancelModal(){
   }
 }
 function openBillingPortal(){
-  var portal = (LEMON.portal && LEMON.portal.trim())
-    ? LEMON.portal.trim()
-    : 'https://app.lemonsqueezy.com/my-orders';
+  var portal = (GATE.portal && GATE.portal.trim())
+    ? GATE.portal.trim()
+    : (GATE.orderUrl && GATE.orderUrl.trim() ? GATE.orderUrl.trim() : '#');
   try{ window.location.href = portal; }catch(e){ window.open(portal, '_blank'); }
 }
 function hideCancelModal(){
@@ -3646,30 +3545,34 @@ function openSelectedPlanCheckout(){
   P.plan = selectedPlan;
   try{ save(); }catch(e){}
   var url = checkoutUrlForPlan(selectedPlan);
-  if(!url){ try{ toast('No checkout URL'); }catch(e){} return; }
   var un = document.getElementById('btnUnlockPaywall');
   if(un) un.hidden = false;
-  try{
-    var hint = document.getElementById('payCheckoutHint');
-    if(hint) hint.textContent = 'Opening Lemon Squeezy checkout… After payment, return and tap Unlock.';
-  }catch(e){}
-  /* Same-tab redirect — not blocked by popup blockers */
-  try{ window.location.href = url; }catch(e){
-    try{ window.open(url, '_blank'); }catch(e2){}
+  if(url){
+    try{
+      var hint = document.getElementById('payCheckoutHint');
+      if(hint) hint.textContent = lsT('Weiterleitung zum Code-Kauf … Danach Code hier eingeben.','Opening order page… Then enter your code here.');
+    }catch(e){}
+    try{ window.location.href = url; }catch(e){
+      try{ window.open(url, '_blank'); }catch(e2){}
+    }
+    return;
   }
+    try{
+    var hint = document.getElementById('payCheckoutHint');
+    if(hint) hint.textContent = lsT('Code im Google-Play-Stil eingeben (ABCD-EFGH-IJKL-MNOP).','Enter a Google-Play-style code (ABCD-EFGH-IJKL-MNOP).');
+  }catch(e){}
+  var inp = document.getElementById('licenseKeyIn');
+  if(inp){ try{ inp.focus(); inp.scrollIntoView({behavior:'smooth',block:'center'}); }catch(e){} }
+  try{ toast(lsT('Code eingeben zum Freischalten','Enter code to unlock')); }catch(e){}
 }
 function _applyLicenseKeyUnsafe(raw){
-  var key = String(raw||'').trim().toUpperCase().replace(/\s+/g,'');
-  if(!key || key.length < 8){ try{toast('Enter a valid license key');}catch(e){} return false; }
-  /* Accept LS-style keys or our prefixed keys: MINI-… BASIC-… LIFE-… */
-  var tier = 'plus';
-  var plan = 'plus_m';
-  if(/^MINI/.test(key) || key.indexOf('MINI')>=0){ tier='mini'; plan='mini_m'; }
-  else if(/^LIFE/.test(key) || key.indexOf('LIFE')>=0){ tier='lifetime'; plan='lifetime'; }
-  else { tier='plus'; plan='plus_m'; }
+  var key = normalizePlayCode(raw);
+  if(!key || key.replace(/-/g,'').length < 8){ try{toast('Enter a valid code');}catch(e){} return false; }
+  var tier = localTierFromCode(key) || 'plus';
+  if(tier === 'lifetime') tier = 'plus';   var plan = tier==='mini' ? 'mini_m' : 'plus_m';
   P.tier = tier;
   P.plan = plan;
-  P.premium = (tier==='plus'||tier==='lifetime');
+  P.premium = (tier==='plus');
   P.licenseKey = key.slice(0,64);
   try{ save(); }catch(e){}
   forceHidePaywall();
@@ -3680,7 +3583,7 @@ function _applyLicenseKeyUnsafe(raw){
 function handleCheckoutReturn(){
   try{
     var q = new URLSearchParams(location.search || '');
-    var ls = q.get('ls') || q.get('checkout') || q.get('lemon');
+    var ls = q.get('ls') || q.get('checkout') || q.get('code') || q.get('gate');
     var plan = q.get('plan') || q.get('p');
     if(!ls && !plan) return;
     if(plan){ selectedPlan = plan; P.plan = plan; }
@@ -3702,7 +3605,7 @@ function updateSubStatusUI(){
   var plansBtn = document.getElementById('btnSubPlans');
   var pill = document.getElementById('subPill');
   if(el){
-    if(isPlus()) el.textContent = (P.tier==='lifetime' ? t('pay.lifetime') : 'Basic');
+    if(isPlus()) el.textContent = 'Basic';
     else if(isMini()) el.textContent = 'Mini';
     else if(isTrialActive()) el.textContent = t('set.sub_status_trial').replace('{0}', String(trialDaysLeft()));
     else if(!hasStartedTrial()) el.textContent = t('set.sub_status_none');
@@ -3710,7 +3613,7 @@ function updateSubStatusUI(){
   }
   if(pill){
     pill.className = 'sub-s-pill';
-    if(isPlus()){ pill.textContent = P.tier==='lifetime'?'Life':'Basic'; pill.classList.add('ok'); }
+    if(isPlus()){ pill.textContent = 'Basic'; pill.classList.add('ok'); }
     else if(isMini()){ pill.textContent = 'Mini'; pill.classList.add('ok'); }
     else if(isTrialActive()){ pill.textContent = 'Trial'; pill.classList.add('warn'); }
     else if(!hasStartedTrial()){ pill.textContent = '—'; }
@@ -4292,7 +4195,6 @@ function setFooterVisible(on){
   }
 }
 
-/* ---------- Trial + Lemon Squeezy subscriptions ---------- */
 /* second trial system removed — using P.trialStart / gateAccess */
 function showHome(){
   try{
@@ -5050,10 +4952,10 @@ var UI_EN = {
   "set.info_body": "Shortcut — Codes (QR + Barcode) · Liquid Glass · some features need internet (Translate, QR, rates, fonts).",
   "nav.mic": "Mic",
   "set.subscription": "SUBSCRIPTION",
-  "set.sub_intro": "Free trial, then subscribe via Lemon Squeezy for full access on this device.",
+  "set.sub_intro": "Free trial, then unlock with a Google-Play-style code (or your Web App).",
   "set.sub_start": "Start free trial · 3 days",
   "set.sub_bmc": "Manage subscription",
-  "pay.need_lemon_urls": "Add your Lemon Squeezy checkout links in the LEMON config.",
+  "pay.need_lemon_urls": "Set GATE.webAppUrl (Google Web App) or GATE.orderUrl in the config.",
   "pay.after_checkout": "Finish checkout, then return and tap Unlock — or enter your license key.",
   "set.sub_unlock": "I’ve supported — unlock",
   "set.sub_manage": "Manage access",
@@ -5082,7 +4984,7 @@ var UI_EN = {
   "pay.per_year": "/ year",
   "pay.once": " one-time",
   "pay.popular": "Most popular",
-  "pay.bmc_hint": "Secure subscription checkout (Lemon Squeezy) · ad-free · cancel in the customer portal.",
+  "pay.bmc_hint": "Unlock with a Google-Play-style code · ad-free · managed via your own backend.",
   "pay.cancel_open": "Manage billing",
   "pay.continue": "Choose plan",
   "pay.open_bmc": "Continue to secure checkout",
@@ -5099,7 +5001,7 @@ var UI_EN = {
   "pay.text": "Stay ad-free. Free tools stay free — upgrade only for more.",
 
   "pay.cancel_title": "Manage subscription",
-  "pay.cancel_text": "Subscriptions are managed in the Lemon Squeezy customer portal.",
+  "pay.cancel_text": "Manage access via your code provider or contact support.",
   "pay.cancel_open": "Manage billing",
   "pay.cancel_back": "Back",
   "pay.preview_text": "Current plans — overview:",
@@ -5108,7 +5010,7 @@ var UI_EN = {
   "welcome.title": "All tools. Zero ads.",
   "welcome.text": "Start free for 3 days — no ads, no account. Then stay for the price of a coffee:",
   "welcome.start": "Start free · 3 days",
-  "welcome.foot": "Checkout via Lemon Squeezy · cancel anytime in the portal.",
+  "welcome.foot": "Unlock with a code (Google-Play style) · no account required.",
 
 
   "set.tutorial": "TUTORIAL: SIDE KEY → APP",
@@ -5286,10 +5188,10 @@ var UI_DE = {
   "set.info_body": "Shortcut — Codes (QR + Barcode) · Liquid Glass · einige Funktionen brauchen Internet (Übersetzer, QR, Kurse, Fonts).",
   "nav.mic": "Mikro",
   "set.subscription": "ABO",
-  "set.sub_intro": "Kostenlos testen, danach Abo über Lemon Squeezy für vollen Zugriff.",
+  "set.sub_intro": "Kostenlos testen, danach mit Code im Google-Play-Stil freischalten.",
   "set.sub_start": "Kostenlos testen · 3 Tage",
   "set.sub_bmc": "Manage subscription",
-  "pay.need_lemon_urls": "Add your Lemon Squeezy checkout links in the LEMON config.",
+  "pay.need_lemon_urls": "Set GATE.webAppUrl (Google Web App) or GATE.orderUrl in the config.",
   "pay.after_checkout": "Finish checkout, then return and tap Unlock — or enter your license key.",
   "set.sub_unlock": "Bereits unterstützt — freischalten",
   "set.sub_manage": "Zugriff verwalten",
@@ -5318,8 +5220,8 @@ var UI_DE = {
   "pay.per_year": "/ Jahr",
   "pay.once": " einmalig",
   "pay.popular": "Beliebteste Wahl",
-  "pay.bmc_hint": "Sicheres Abo-Checkout (Lemon Squeezy) · werbefrei · kündigen im Kundenportal.",
-  "pay.need_lemon_urls": "Lemon-Squeezy-Checkout-Links in der LEMON-Config eintragen.",
+  "pay.bmc_hint": "Freischalten mit Code im Google-Play-Stil · werbefrei · eigene Verwaltung.",
+  "pay.need_lemon_urls": "GATE.webAppUrl (Google Web App) oder GATE.orderUrl in der Config setzen.",
   "pay.after_checkout": "Checkout abschließen, dann hier freischalten — oder Lizenzschlüssel eingeben.",
   "pay.continue": "Plan wählen",
   "pay.open_bmc": "Continue to secure checkout",
@@ -5336,14 +5238,14 @@ var UI_DE = {
   "pay.text": "Werbefrei bleiben. Gratis-Tools bleiben frei — Upgrade nur für mehr.",
 
   "pay.cancel_title": "Abo verwalten",
-  "pay.cancel_text": "Abos werden im Lemon-Squeezy-Kundenportal verwaltet.",
+  "pay.cancel_text": "Zugang über deinen Code-Anbieter verwalten oder Support kontaktieren.",
   "pay.cancel_open": "Abo verwalten",
   "pay.cancel_back": "Zurück",
   "welcome.badge": "3 Tage gratis · Werbefrei",
   "welcome.title": "Alle Tools. Null Werbung.",
   "welcome.text": "3 Tage kostenlos — ohne Werbung, ohne Account. Danach bleibst du für den Preis eines Kaffees:",
   "welcome.start": "Gratis starten · 3 Tage",
-  "welcome.foot": "Checkout über Lemon Squeezy · kündigen im Portal.",
+  "welcome.foot": "Freischalten mit Code (Google-Play-Stil) · kein Account nötig.",
 
 
   "set.tutorial": "TUTORIAL: SEITENTASTE → APP",
@@ -7661,7 +7563,7 @@ function renderLegal(kind){
     h+='<h3>Controller</h3>'+contact+
       '<h3>Local storage</h3><p>Settings, timers, inputs and exchange-rate cache are stored exclusively locally in the browser (localStorage) on your device. There is no account, no tracking and no advertising cookies. Under Settings → Data you can delete everything.</p>'+
       '<h3>External services</h3><p>When you open the app and use certain features, connections to third parties are established and your IP address is transmitted as a technical necessity:</p>'+
-      '<p>• <b>Google Fonts</b> (fonts.googleapis.com): loading fonts on start.<br>• <b>MyMemory</b> (api.mymemory.translated.net): translator – the entered text and language pair are sent.<br>• <b>QR Server</b> (api.qrserver.com): QR code – the entered text is sent.<br>• <b>Frankfurter</b> (api.frankfurter.app): exchange rates – only the currency pair is requested.<br>• <b>Barcode</b> is generated offline on your device (Code 128, Code 39, EAN-13) – nothing is sent.<br>• <b>Image background removal</b> (@imgly via jsDelivr CDN): AI model is downloaded to your device; the photo is processed locally in the browser (not uploaded).<br>• <b>Lemon Squeezy</b> (checkout and api.lemonsqueezy.com license check): license key and a device name are sent; payment is handled by Lemon Squeezy.<br>• <b>Voice commands</b>: browser speech recognition via the Mic button (no cloud AI key).</p>'+
+      '<p>• <b>Google Fonts</b> (fonts.googleapis.com): loading fonts on start.<br>• <b>MyMemory</b> (api.mymemory.translated.net): translator – the entered text and language pair are sent.<br>• <b>QR Server</b> (api.qrserver.com): QR code – the entered text is sent.<br>• <b>Frankfurter</b> (api.frankfurter.app): exchange rates – only the currency pair is requested.<br>• <b>Barcode</b> is generated offline on your device (Code 128, Code 39, EAN-13) – nothing is sent.<br>• <b>Image background removal</b> (@imgly via jsDelivr CDN): AI model is downloaded to your device; the photo is processed locally in the browser (not uploaded).<br>• <b>License / codes</b> (optional Google Apps Script Web App): when you redeem a code, the code and a device name may be sent to your configured Web App for validation. Play-style codes can also be checked offline on the device.<br>• <b>Voice commands</b>: browser speech recognition via the Mic button (no cloud AI key).</p>'+
       '<p>Legal basis is Art. 6(1)(f) GDPR (providing the requested function). Services are contacted only when used or when the page loads.</p>'+
       '<h3>Your rights</h3><p>You have the right of access, rectification, erasure, restriction of processing, data portability and objection, as well as the right to lodge a complaint with a data protection supervisory authority (Art. 15 to 21, 77 GDPR).</p>';
   }
@@ -8049,8 +7951,7 @@ document.addEventListener('click', function(ev){
         ev.stopPropagation();
         var pl = planEl.getAttribute('data-plan');
         selectPlan(pl);
-        /* Tap plan → go straight to Lemon checkout */
-        try{ openSelectedPlanCheckout(); }catch(e){}
+                try{ openSelectedPlanCheckout(); }catch(e){}
         return;
       }
       var t = ev.target && ev.target.closest ? ev.target.closest('#btnStartTrial, #btnStartTrialSettings, #btnUnlockPaywall, #btnPayContinue, #btnSubPlans, #btnApplyLicense, #btnPaywallLater') : null;
@@ -8112,9 +8013,7 @@ document.addEventListener('click',function(e){
   deferredInstall.prompt();
   deferredInstall.userChoice.then(function(){deferredInstall=null;hideInstall();});
 });
-if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){
-  window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});
-}
+
 })();
 </script>
 <script>
@@ -8319,22 +8218,12 @@ if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){
         <li>Sensors &amp; everything else</li>
       </ul>
       </div>
-      <div class="price-card">
-        <h3>Lifetime</h3>
-        <div class="price-amount">€9.99<small>one-time</small></div>
-        
-      <ul class="price-feats">
-        <li>Same as Basic — all tools</li>
-        <li>Ad-free forever</li>
-        <li>Pay once · no subscription</li>
-      </ul>
-      </div>
     </div>
 
 
 
 <button type="button" class="btn sub-cta" id="btnStartTrial" data-i18n="welcome.start">Gratis starten · 3 Tage</button>
-    <p class="sub-fine" data-i18n="welcome.foot">Checkout via Lemon Squeezy · cancel anytime in the portal.</p>
+    <p class="sub-fine" data-i18n="welcome.foot">Unlock with a code (Google-Play style) · no account required.</p>
   </div>
 </div>
 
@@ -8377,17 +8266,6 @@ if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){
         <li>Sensors &amp; everything else</li>
       </ul>
       </button>
-      <button type="button" class="price-card" data-plan="lifetime" aria-pressed="false">
-        <h3>Lifetime</h3>
-        <div class="price-amount">€9.99<small>one-time</small></div>
-        <span class="price-cta-btn">Choose Lifetime</span>
-        
-      <ul class="price-feats">
-        <li>Same as Basic — all tools</li>
-        <li>Ad-free forever</li>
-        <li>Pay once · no subscription</li>
-      </ul>
-      </button>
     </div>
 
     <div class="sub-actions">
@@ -8396,14 +8274,14 @@ if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){
       <button type="button" class="btn ghost sub-secondary" id="btnPaywallLater">Continue with free tools</button>
       <p class="sub-fine" id="licMsg" style="min-height:16px"></p>
       <div class="pay-license">
-        <label for="licenseKeyIn">License key</label>
+        <label for="licenseKeyIn">Redeem code</label>
         <div class="pay-license-row">
-          <input id="licenseKeyIn" type="text" autocomplete="off" placeholder="XXXX-XXXX-XXXX" />
+          <input id="licenseKeyIn" type="text" autocomplete="off" placeholder="ABCD-EFGH-IJKL-MNOP" />
           <button type="button" class="btn" id="btnApplyLicense">Apply</button>
         </div>
       </div>
     </div>
-    <p class="sub-fine" id="payCheckoutHint">Secure checkout via Lemon Squeezy · ad-free · cancel anytime in the customer portal.</p>
+    <p class="sub-fine" id="payCheckoutHint">Enter a Google-Play-style code to unlock · ad-free · no account.</p>
   </div>
 </div>
 
@@ -8412,14 +8290,51 @@ if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){
     <div class="sub-handle" aria-hidden="true"></div>
     <p class="sub-kicker" data-i18n="pay.cancel_title">Manage subscription</p>
     <h2 class="sub-title">Billing</h2>
-    <p class="sub-lead" data-i18n="pay.cancel_text">Cancel, change plan or update payment in the Lemon Squeezy customer portal (same email you used to pay).</p>
+    <p class="sub-lead" data-i18n="pay.cancel_text">Manage access via your code provider or contact support. Codes look like Google Play redeem codes.</p>
     <div class="sub-actions" style="margin-top:8px">
-      <a class="btn sub-cta" id="btnCancelOpen" href="https://app.lemonsqueezy.com/my-orders" target="_blank" rel="noopener" style="text-align:center;text-decoration:none;line-height:48px">Cancel or change plan</a>
+      <a class="btn sub-cta" id="btnCancelOpen" href="#" target="_blank" rel="noopener" style="text-align:center;text-decoration:none;line-height:48px">Cancel or change plan</a>
       <button type="button" class="btn ghost sub-secondary" id="btnCancelChange">Open portal</button>
       <button type="button" class="btn ghost sub-secondary" id="btnCancelDismiss" data-i18n="pay.cancel_back">Close</button>
     </div>
-    <p class="sub-fine">Lemon Squeezy → My orders → Manage subscription</p>
+    <p class="sub-fine">Use your code provider / support to manage access</p>
   </div>
 </div>
+
+<script>
+(function(){
+var HOME='https://mgrafvonhansberg-web.github.io/Shortcut-Plus/';
+var man={"name":"Shortcut Plus","short_name":"Shortcut","description":"Everyday tools in one place","start_url":"https://mgrafvonhansberg-web.github.io/Shortcut-Plus/","scope":"https://mgrafvonhansberg-web.github.io/Shortcut-Plus/","id":"https://mgrafvonhansberg-web.github.io/Shortcut-Plus/","display":"standalone","orientation":"portrait","background_color":"#F2F2F7","theme_color":"#0071E3","lang":"en","icons":[{"src":"https://mgrafvonhansberg-web.github.io/Shortcut-Plus/icons/icon-192.png","sizes":"192x192","type":"image/png","purpose":"any"},{"src":"https://mgrafvonhansberg-web.github.io/Shortcut-Plus/icons/icon-512.png","sizes":"512x512","type":"image/png","purpose":"any"},{"src":"https://mgrafvonhansberg-web.github.io/Shortcut-Plus/icons/icon-192.png","sizes":"192x192","type":"image/png","purpose":"maskable"}]};
+try{
+  var b=new Blob([JSON.stringify(man)],{type:'application/json'});
+  var u=URL.createObjectURL(b);
+  var l=document.getElementById('appManifest');
+  if(l) l.setAttribute('href',u);
+}catch(e){}
+if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){
+  window.addEventListener('load',function(){
+    try{
+      var sw="var CACHE='sp1';\nvar HOME='https://mgrafvonhansberg-web.github.io/Shortcut-Plus/';\nself.addEventListener('install',function(e){e.waitUntil(caches.open(CACHE).then(function(c){return c.addAll([HOME,HOME+'index.html']).catch(function(){})}).then(function(){return self.skipWaiting()}))});\nself.addEventListener('activate',function(e){e.waitUntil(caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return k!==CACHE}).map(function(k){return caches.delete(k)}))}).then(function(){return self.clients.claim()}))});\nself.addEventListener('fetch',function(e){var req=e.request;if(req.method!=='GET')return;if(req.mode==='navigate'){e.respondWith(fetch(req).then(function(res){var x=res.clone();caches.open(CACHE).then(function(c){try{c.put(req,x)}catch(e){}});return res}).catch(function(){return caches.match(req).then(function(r){return r||caches.match(HOME)||caches.match(HOME+'index.html')})}));return}e.respondWith(caches.match(req).then(function(cached){var net=fetch(req).then(function(res){if(res&&res.ok){var x=res.clone();caches.open(CACHE).then(function(c){try{c.put(req,x)}catch(e){}})}return res}).catch(function(){return cached});return cached||net}))});";
+      var sb=new Blob([sw],{type:'text/javascript'});
+      var su=URL.createObjectURL(sb);
+      navigator.serviceWorker.register(su).catch(function(){});
+    }catch(e){}
+  });
+}
+})();
+(function(){
+  try{
+    var HOME = 'https://mgrafvonhansberg-web.github.io/Shortcut-Plus/';
+    var standalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches)
+      || window.navigator.standalone === true;
+    if(!standalone) return;
+    var here = location.href.split('#')[0].split('?')[0];
+    var homeNoSlash = HOME.replace(/\/$/,'');
+    if(here.indexOf(homeNoSlash) !== 0){
+      location.replace(HOME + (location.search||'') + (location.hash||''));
+    }
+  }catch(e){}
+})();
+</script>
+
 </body>
 </html>
