@@ -3092,6 +3092,127 @@ html[data-theme="dark"] .sub-handle{ background:rgba(255,255,255,.22); }
 /* No close control on hard paywall */
 #paywall .sub-close{ display:none !important; }
 
+
+/* —— Apple Clock–inspired Stopwatch & Timer —— */
+.apple-clock{
+  display:flex; flex-direction:column; align-items:center;
+  flex:1; min-height:0; width:100%; gap:0;
+  padding:8px 4px 0;
+}
+.apple-time, .sw.apple-time, .tm-disp.apple-time{
+  font-family:var(--mono), ui-monospace, Menlo, monospace !important;
+  font-variant-numeric:tabular-nums !important;
+  font-size:clamp(48px, 14vw, 72px) !important;
+  font-weight:200 !important;
+  letter-spacing:-.02em !important;
+  line-height:1.05 !important;
+  text-align:center !important;
+  margin:28px 0 8px !important;
+  padding:0 !important;
+  color:var(--ink) !important;
+  width:100%;
+}
+.apple-timer .tm-unit{
+  margin:0 0 18px !important;
+  font-size:13px !important;
+  font-weight:600 !important;
+  letter-spacing:.08em !important;
+  text-transform:uppercase;
+  color:var(--muted) !important;
+}
+.apple-btn-row{
+  display:flex; justify-content:space-between; align-items:center;
+  width:100%; max-width:340px; padding:18px 28px 8px; gap:24px;
+}
+.apple-btn{
+  width:88px; height:88px; border-radius:50% !important;
+  border:0 !important; font-size:16px !important; font-weight:600 !important;
+  display:grid; place-items:center; cursor:pointer;
+  box-shadow:none !important;
+  -webkit-backdrop-filter:none !important; backdrop-filter:none !important;
+  transition:transform .12s ease, filter .12s ease;
+}
+.apple-btn:active{ transform:scale(.94); }
+.apple-btn:disabled{ opacity:.35; cursor:default; }
+.apple-btn-side{
+  background:#E5E5EA !important; color:#1D1D1F !important;
+}
+html[data-theme="dark"] .apple-btn-side{
+  background:#2C2C2E !important; color:#F5F5F7 !important;
+}
+.apple-btn-start{
+  background:#34C759 !important; color:#fff !important;
+}
+.apple-btn-stop{
+  background:#FF3B30 !important; color:#fff !important;
+}
+html[data-theme="dark"] .apple-btn-start{ background:#30D158 !important; }
+html[data-theme="dark"] .apple-btn-stop{ background:#FF453A !important; }
+.apple-laps{
+  width:100%; max-width:340px; margin-top:12px; flex:1; min-height:0;
+  overflow-y:auto; border-top:1px solid var(--line);
+  padding:4px 4px 0;
+}
+.apple-lap{
+  display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px;
+  padding:12px 4px; border-bottom:1px solid var(--line);
+  font-family:var(--mono); font-variant-numeric:tabular-nums;
+  font-size:15px;
+}
+.apple-lap-n{ color:var(--muted); font-weight:500; }
+.apple-lap-d{ text-align:center; color:var(--ink); }
+.apple-lap-t{ text-align:right; color:var(--ink); font-weight:600; }
+.apple-numpad{
+  display:grid !important;
+  grid-template-columns:repeat(3,1fr) !important;
+  gap:12px !important;
+  width:100%; max-width:300px;
+  margin:0 auto;
+  flex:0 0 auto !important;
+  min-height:0 !important;
+}
+.apple-numpad button{
+  aspect-ratio:1/1 !important;
+  height:auto !important; min-height:0 !important;
+  border-radius:50% !important;
+  border:0 !important;
+  font-size:28px !important; font-weight:400 !important;
+  background:#F2F2F7 !important; color:#1D1D1F !important;
+  box-shadow:none !important;
+  -webkit-backdrop-filter:none !important; backdrop-filter:none !important;
+}
+.apple-numpad button:active{ filter:brightness(.92); transform:scale(.96); }
+.apple-numpad button.op,
+.apple-numpad button.apple-go{
+  background:#34C759 !important; color:#fff !important;
+  font-size:17px !important; font-weight:600 !important;
+}
+.apple-numpad button.ghost-k{
+  background:#F2F2F7 !important; color:#FF3B30 !important;
+  font-size:18px !important; font-weight:600 !important;
+}
+html[data-theme="dark"] .apple-numpad button{
+  background:#2C2C2E !important; color:#F5F5F7 !important;
+}
+html[data-theme="dark"] .apple-numpad button.op,
+html[data-theme="dark"] .apple-numpad button.apple-go{
+  background:#30D158 !important; color:#fff !important;
+}
+html[data-theme="dark"] .apple-numpad button.ghost-k{
+  background:#2C2C2E !important; color:#FF453A !important;
+}
+.apple-timer .apple-btn-row{ justify-content:center; padding-top:8px; }
+.apple-tm-list{ width:100%; max-width:340px; margin-top:12px; }
+/* Running timer cards — cleaner */
+.apple-tm-list .tm{
+  background:var(--surface) !important;
+  border:1px solid var(--line) !important;
+  border-radius:14px !important;
+  padding:12px 14px !important;
+  margin-bottom:8px !important;
+  box-shadow:none !important;
+}
+
 </style>
 </head>
 <body>
@@ -6490,31 +6611,40 @@ function renderZeit(tab){
   if(yTab==='stop'){
     var laps=swLaps.slice().reverse().map(function(l,i){
       var n=swLaps.length-i;
-      return '<div class="lap"><span>Lap '+n+'</span><span>+'+fmtSw(l.d)+'</span><span>'+fmtSw(l.t)+'</span></div>';
+      return '<div class="apple-lap"><span class="apple-lap-n">Lap '+n+'</span><span class="apple-lap-d">'+fmtSw(l.d)+'</span><span class="apple-lap-t">'+fmtSw(l.t)+'</span></div>';
     }).join('');
-    c=group(
-      '<div class="sw" id="swDisp" aria-live="off">'+fmtSw(swNow())+'</div>'+
-      '<div class="sw-pad" style="grid-template-columns:1fr 1fr 1fr">'+
-        '<button type="button" class="ghost-k" id="swLap" style="border-radius:10px"'+(swRun?'':' disabled')+'>Lap</button>'+
-        '<button type="button" class="op" id="swGo" style="border-radius:10px">'+(swRun?'Stop':(swAcc>0?'Resume':'Start'))+'</button>'+
-        '<button type="button" class="ghost-k" id="swReset" style="border-radius:10px">Reset</button>'+
-      '</div>'
-    )+(laps?groupTitle('Laps')+group(laps):'');
+    var leftLbl = swRun ? 'Lap' : (swAcc>0 ? 'Reset' : 'Lap');
+    var leftId = swRun ? 'swLap' : (swAcc>0 ? 'swReset' : 'swLap');
+    var leftDis = (!swRun && swAcc===0) ? ' disabled' : '';
+    var rightLbl = swRun ? 'Stop' : (swAcc>0 ? 'Resume' : 'Start');
+    var rightCls = swRun ? 'apple-btn apple-btn-stop' : 'apple-btn apple-btn-start';
+    c='<div class="apple-clock">'+
+        '<div class="sw apple-time" id="swDisp" aria-live="off">'+fmtSw(swNow())+'</div>'+
+        '<div class="apple-btn-row">'+
+          '<button type="button" class="apple-btn apple-btn-side" id="'+leftId+'"'+leftDis+'>'+leftLbl+'</button>'+
+          '<button type="button" class="'+rightCls+'" id="swGo">'+rightLbl+'</button>'+
+        '</div>'+
+        (laps?'<div class="apple-laps">'+laps+'</div>':'')+
+      '</div>';
   }else if(yTab==='timer'){
     var show=tmDigits||'0';
-    c='<div class="card-calc" style="display:flex;flex-direction:column;gap:8px;flex:1;min-height:0">'+
-      '<div style="text-align:center;padding:8px 0 0">'+
-        '<div class="tm-disp" id="tmDisp">'+esc(show)+'</div>'+
+    var mins=parseInt(show,10)||0;
+    var hh=Math.floor(mins/60), mm=mins%60;
+    var pretty = (hh?hh+':':'')+pad2(mm)+':00';
+    c='<div class="apple-clock apple-timer">'+
+        '<div class="tm-disp apple-time" id="tmDisp">'+esc(show)+'</div>'+
         '<div class="tm-unit">Minutes</div>'+
-      '</div>'+
-      '<div class="tm-pad" style="flex:1;grid-auto-rows:1fr;min-height:220px">'+
-        [1,2,3,4,5,6,7,8,9].map(function(n){return '<button type="button" data-tm="'+n+'">'+n+'</button>';}).join('')+
-        '<button type="button" class="ghost-k" data-tm="C">C</button>'+
-        '<button type="button" data-tm="0">0</button>'+
-        '<button type="button" class="op" data-tm="go">Start</button>'+
-      '</div>'+
-      groupTitle('History')+'<div id="tmList"></div>'+
-    '</div>';
+        '<div class="tm-pad apple-numpad">'+
+          [1,2,3,4,5,6,7,8,9].map(function(n){return '<button type="button" data-tm="'+n+'">'+n+'</button>';}).join('')+
+          '<button type="button" class="ghost-k" data-tm="C">C</button>'+
+          '<button type="button" data-tm="0">0</button>'+
+          '<button type="button" class="ghost-k apple-del" data-tm="C" aria-label="Clear">⌫</button>'+
+        '</div>'+
+        '<div class="apple-btn-row apple-timer-start">'+
+          '<button type="button" class="apple-btn apple-btn-start" data-tm="go">Start</button>'+
+        '</div>'+
+        '<div class="apple-tm-list" id="tmList"></div>'+
+      '</div>';
   }else{
     if(!P.dd.a) P.dd.a=todayIso(); if(!P.dd.b) P.dd.b=todayIso();
     c=groupTitle('Date range')+group(
@@ -8535,4 +8665,3 @@ document.addEventListener('click',function(e){
 
 </body>
 </html>
- 
