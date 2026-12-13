@@ -2,16 +2,135 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Dummy</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0D0D0F">
+<meta name="apple-mobile-web-app-title" content="Shortcut Plus">
+<title>Shortcut Plus</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;600;700;800&display=swap">
 <style>
-  body{font-family:system-ui,sans-serif;max-width:420px;margin:40px auto;padding:0 16px;color:#1d1d1f}
-  a{color:#0071E3}
+:root{
+  --ink:#1D1D1F; --muted:#6E6E73; --line:#E5E5EA; --bg:#F2F2F7;
+  --btn:#0071E3; --font:'Schibsted Grotesk',system-ui,-apple-system,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;font-family:var(--font);background:#07080c;color:var(--ink);overflow:hidden;-webkit-tap-highlight-color:transparent}
+
+.bg{
+  position:fixed;inset:0;
+  background:
+    radial-gradient(100% 70% at 15% -5%,rgba(77,176,255,.4),transparent 55%),
+    radial-gradient(80% 60% at 95% 5%,rgba(130,90,255,.28),transparent 50%),
+    linear-gradient(165deg,#eef1f8,#e4e9f2 45%,#d5dce8);
+  filter:blur(36px) saturate(1.15);transform:scale(1.12);
+}
+.veil{position:fixed;inset:0;background:rgba(8,10,16,.58);-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px)}
+
+.stage{
+  position:fixed;inset:0;z-index:2;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:16px;padding:32px 24px;text-align:center;color:#fff;
+}
+.mark{
+  width:92px;height:92px;border-radius:24px;
+  background:linear-gradient(145deg,#5BBCFF,#0062D6 70%);
+  box-shadow:0 16px 48px rgba(0,98,214,.42), inset 0 1px 0 rgba(255,255,255,.35);
+  display:grid;place-items:center;
+  font-size:36px;font-weight:800;letter-spacing:-.05em;
+}
+.stage h1{font-size:28px;font-weight:800;letter-spacing:-.035em}
+.stage p{font-size:15px;line-height:1.45;opacity:.86;max-width:280px;font-weight:500}
+.cta{
+  margin-top:10px;min-width:240px;height:52px;padding:0 28px;
+  border:0;border-radius:14px;cursor:pointer;font:inherit;
+  font-size:17px;font-weight:700;color:#fff;background:var(--btn);
+  box-shadow:0 10px 32px rgba(0,113,227,.38);
+  transition:transform .12s,filter .12s;
+}
+.cta:active{transform:scale(.97);filter:brightness(.94)}
+
+.sheet-root{
+  position:fixed;inset:0;z-index:10;display:none;
+  align-items:center;justify-content:center;padding:16px;
+  background:rgba(0,0,0,.4);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+}
+.sheet-root.on{display:flex}
+@media(max-width:599px){.sheet-root{align-items:flex-end;padding:0}}
+
+.sheet{
+  width:100%;max-width:400px;background:var(--bg);color:var(--ink);
+  border-radius:22px;padding:8px 16px 20px;
+  box-shadow:0 20px 50px rgba(0,0,0,.3);
+  animation:up .3s cubic-bezier(.22,1,.36,1) both;
+}
+@media(max-width:599px){
+  .sheet{max-width:100%;border-radius:20px 20px 0 0;padding:6px 16px calc(16px + env(safe-area-inset-bottom));box-shadow:0 -12px 40px rgba(0,0,0,.28)}
+}
+@keyframes up{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+
+.handle{
+  display:block;width:40px;height:5px;margin:10px auto 14px;border:0;border-radius:99px;
+  background:#C7C7CC;cursor:pointer;padding:0;
+}
+.handle:active{background:#A1A1A6}
+.kicker{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--btn);text-align:center}
+.sheet h2{font-size:21px;font-weight:800;letter-spacing:-.03em;text-align:center;margin:4px 0 16px}
+
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{
+  height:52px;width:100%;border:0;border-radius:14px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  font:inherit;font-size:17px;font-weight:700;color:#fff;background:var(--btn);
+  box-shadow:0 4px 16px rgba(0,113,227,.26);
+}
+.opt:active{transform:scale(.97);filter:brightness(.95)}
+.opt svg{width:22px;height:22px;fill:currentColor}
 </style>
 </head>
 <body>
-  <p>Dummy-Seite</p>
-  <p><a href="download.html">→ download.html</a></p>
-  <p><a href="https://mgrafvonhansberg-web.github.io/Shortcut-Plus/download.html">→ Live-Download</a></p>
+<div class="bg" aria-hidden="true"></div>
+<div class="veil" aria-hidden="true"></div>
+
+<main class="stage">
+  <div class="mark">S</div>
+  <h1>Shortcut Plus</h1>
+  <p>Alltags-Tools in einer App. Installieren, um fortzufahren.</p>
+  <button type="button" class="cta" id="open">Installieren</button>
+</main>
+
+<div class="sheet-root" id="root" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="t">
+    <button type="button" class="handle" id="close" aria-label="Schließen"></button>
+    <p class="kicker">Shortcut Plus</p>
+    <h2 id="t">App installieren</h2>
+    <div class="opts">
+      <button type="button" class="opt" data-p="ios">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.7 12.3c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.2-2.8.9-3.5.9s-1.8-.9-3-.8c-1.5.1-2.9.9-3.7 2.3-1.6 2.7-.4 6.7 1.1 8.9.8 1.1 1.7 2.3 2.9 2.2 1.2-.1 1.6-.7 3-.7s1.8.7 3 .7 2-.1 2.9-2.2c1.1-1.2 1.5-2.3 1.5-2.4-.1 0-2.9-1.1-2.8-4.6zM14.2 5.6c.6-.8 1.1-1.8.9-2.9-1 .1-2.1.7-2.7 1.5-.6.7-1.1 1.8-.9 2.8 1.1.1 2.1-.5 2.7-1.4z"/></svg>
+        iOS
+      </button>
+      <button type="button" class="opt" data-p="android">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.6 9.5l1.5-2.6a.5.5 0 0 0-.9-.5l-1.5 2.6A7.9 7.9 0 0 0 12 8a7.9 7.9 0 0 0-4.7 1.5L5.8 6.4a.5.5 0 1 0-.9.5l1.5 2.6A7.5 7.5 0 0 0 4 15.5V16a1 1 0 0 0 1 1h1v2.5a1.5 1.5 0 0 0 3 0V17h6v2.5a1.5 1.5 0 0 0 3 0V17h1a1 1 0 0 0 1-1v-.5a7.5 7.5 0 0 0-2.4-6zM9 13.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm6 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg>
+        Android
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+var FILES={ios:'files/Shortcut-Plus-iOS.ipa',android:'files/Shortcut-Plus.apk'};
+var root=document.getElementById('root');
+function show(on){root.hidden=!on;root.classList.toggle('on',on)}
+document.getElementById('open').onclick=function(){show(true)};
+document.getElementById('close').onclick=function(){show(false)};
+root.onclick=function(e){if(e.target===root)show(false)};
+document.querySelectorAll('.opt').forEach(function(b){
+  b.onclick=function(){
+    var u=FILES[b.dataset.p]; if(!u)return;
+    try{u=new URL(u,location.href).href}catch(e){}
+    var a=document.createElement('a'); a.href=u; a.download=''; a.rel='noopener';
+    document.body.appendChild(a); a.click(); a.remove();
+  };
+});
+</script>
 </body>
 </html>
