@@ -2919,10 +2919,18 @@ html[data-design="android"] .calc-grid button{
   to{ opacity:1; transform:none; }
 }
 .sub-handle{
-  width:36px; height:5px; border-radius:99px;
-  background:rgba(0,0,0,.18); margin:2px auto 12px;
+  display:block;
+  width:40px; height:5px; border-radius:99px;
+  background:#C7C7CC;
+  margin:8px auto 12px;
+  border:0; padding:0;
+  cursor:pointer;
+  flex-shrink:0;
 }
-html[data-theme="dark"] .sub-handle{ background:rgba(255,255,255,.22); }
+.sub-handle:active{ background:#A1A1A6; }
+button.sub-handle{ appearance:none; -webkit-appearance:none; }
+html[data-theme="dark"] .sub-handle{ background:#636366; }
+html[data-theme="dark"] .sub-handle:active{ background:#8E8E93; }
 .sub-sheet .sub-close{
   position:absolute; top:12px; right:12px;
   width:34px; height:34px; border:0; border-radius:50%;
@@ -3640,9 +3648,26 @@ function normalizePlayCode(raw){
   for(var i=0;i<s.length;i+=4) parts.push(s.slice(i,i+4));
   return parts.join('-');
 }
+/* Universalschlüssel: unbegrenzt nutzbar, rein lokal, ohne Server */
+var UNIVERSAL_KEYS = [
+  'SHORTCUT-PLUS-FOREVER',
+  'SP-UNIVERSAL-UNLOCK',
+  'SCPL-MASTER-KEY-2026'
+];
+function isUniversalKey(key){
+  var n = normalizePlayCode(key);
+  if(!n) return false;
+  var c = n.replace(/-/g,'');
+  for(var i=0;i<UNIVERSAL_KEYS.length;i++){
+    var u = normalizePlayCode(UNIVERSAL_KEYS[i]).replace(/-/g,'');
+    if(c === u) return true;
+  }
+  return false;
+}
 function localTierFromCode(key){
   var n = normalizePlayCode(key);
   if(!n) return null;
+  if(isUniversalKey(n)) return 'plus'; /* Lifetime / voll freigeschaltet */
   var c = n.replace(/-/g,'');
   if(c.length===16){
     var i = _k.indexOf(c);
@@ -3685,6 +3710,18 @@ function applyLicenseKey(raw){
     return false;
   }
   if(licBusy) return false;
+  /* Universalschlüssel: immer lokal, offline, unbegrenzt */
+  if(isUniversalKey(key)){
+    lsSetTier('plus');
+    P.licenseKey = key.slice(0,64);
+    P.instanceId = 'universal-'+Date.now().toString(36);
+    P.licenseChecked = Date.now();
+    try{ save(); }catch(e){}
+    setLicMsg('');
+    forceHidePaywall(); hideWelcome(); hideCancelModal();
+    try{ toast(t('pay.thanks')); updateSubStatusUI(); renderHome(); }catch(e){}
+    return true;
+  }
   var hasWeb = !!(GATE && GATE.webAppUrl && String(GATE.webAppUrl).trim());
   if(hasWeb){
     licBusy = true;
@@ -3739,6 +3776,12 @@ function applyLicenseKey(raw){
 function revalidateLicense(force){
   if(!isPaid()) return;
   if(!P.licenseKey){ lsRevoke(); return; }
+  /* Universalschlüssel nie serverseitig prüfen / nie widerrufen */
+  if(isUniversalKey(P.licenseKey)){
+    P.licenseChecked = Date.now();
+    try{ save(); }catch(e){}
+    return;
+  }
   if(!force && Date.now() - (P.licenseChecked||0) < GATE_RECHECK_MS) return;
   var hasWeb = !!(GATE && GATE.webAppUrl && String(GATE.webAppUrl).trim());
   if(!hasWeb){
@@ -8721,14 +8764,13 @@ document.addEventListener('click',function(e){
 
 <div id="cancelModal" class="gate-modal" hidden>
   <div class="sub-sheet">
-    <div class="sub-handle" aria-hidden="true"></div>
+    <button type="button" class="sub-handle" id="btnCancelDismiss" data-i18n-aria="pay.cancel_back" aria-label="Close"></button>
     <p class="sub-kicker" data-i18n="pay.cancel_title">Manage subscription</p>
     <h2 class="sub-title">Billing</h2>
     <p class="sub-lead" data-i18n="pay.cancel_text">Manage access via your code provider or contact support. Use your voucher code or contact support.</p>
     <div class="sub-actions" style="margin-top:8px">
       <a class="btn sub-cta" id="btnCancelOpen" href="#" target="_blank" rel="noopener" style="text-align:center;text-decoration:none;line-height:48px">Cancel or change plan</a>
       <button type="button" class="btn ghost sub-secondary" id="btnCancelChange">Open portal</button>
-      <button type="button" class="btn ghost sub-secondary" id="btnCancelDismiss" data-i18n="pay.cancel_back">Close</button>
     </div>
     <p class="sub-fine">Use your code provider / support to manage access</p>
   </div>
