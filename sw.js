@@ -1,5 +1,5 @@
 /* Shortcut Plus – Service Worker */
-const CACHE = 'shortcut-plus-v1';
+const CACHE = 'shortcut-plus-v2';
 const PRECACHE = [
   './',
   './index.html',
@@ -12,7 +12,7 @@ const PRECACHE = [
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE).then((cache) => cache.addAll(PRECACHE)).then(() => self.skipWaiting())
+    caches.open(CACHE).then((cache) => cache.addAll(PRECACHE).catch(() => {})).then(() => self.skipWaiting())
   );
 });
 
@@ -29,18 +29,21 @@ self.addEventListener('fetch', (event) => {
   if (req.method !== 'GET') return;
 
   const url = new URL(req.url);
-
-  // Skip cross-origin APIs (translate, exchange rates, etc.)
   if (url.origin !== self.location.origin) return;
 
   event.respondWith(
     caches.match(req).then((cached) => {
       const network = fetch(req)
         .then((res) => {
-          if (res && res.ok && (req.mode === 'navigate' || req.destination === 'document' ||
-              req.destination === 'script' || req.destination === 'style' ||
-              req.destination === 'image' || req.destination === 'font' ||
-              url.pathname.endsWith('.json'))) {
+          if (res && res.ok && (
+            req.mode === 'navigate' ||
+            req.destination === 'document' ||
+            req.destination === 'script' ||
+            req.destination === 'style' ||
+            req.destination === 'image' ||
+            req.destination === 'font' ||
+            url.pathname.endsWith('.json')
+          )) {
             const copy = res.clone();
             caches.open(CACHE).then((c) => c.put(req, copy));
           }
