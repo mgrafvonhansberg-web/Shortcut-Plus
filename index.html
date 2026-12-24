@@ -6,6 +6,7 @@
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#F2F2F7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0D0D0F" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.json">
 <link rel="manifest" id="appManifest">
 <script>
 (function(){
@@ -24,7 +25,7 @@
   })();
   var man={
     name:'Shortcut Plus',
-    short_name:'Shortcut',
+    short_name:'Shortcut Plus',
     description:'Everyday tools in one place',
     start_url:HOME,
     scope:HOME,
@@ -33,7 +34,7 @@
     display_override:['standalone','minimal-ui'],
     orientation:'any',
     background_color:'#F2F2F7',
-    theme_color:'#0071E3',
+    theme_color:'#F2F2F7',
     lang:'de',
     icons:[
       {src:HOME+'icons/icon-192.png', sizes:'192x192', type:'image/png', purpose:'any'},
@@ -57,8 +58,9 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Shortcut">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Shortcut Plus">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" id="metaThemeColor" content="#F2F2F7">
 <title>Shortcut Plus</title>
 <script>
 /* Single design mode (Apple look) — no OS switch */
@@ -156,9 +158,10 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .brand-wrap{display:flex;align-items:center;gap:6px}
 .app-logo{width:26px;height:26px;border-radius:7px;background:var(--btn);color:var(--btn-ink);display:grid;place-items:center;font-weight:800;font-size:12px}
 img.app-logo{background:none;display:block;object-fit:contain}
-.home-brand{display:flex;align-items:center;gap:10px;margin:2px 0 10px}
-.home-brand img{width:36px;height:36px;border-radius:9px;display:block;box-shadow:0 2px 8px rgba(0,98,214,.28)}
-.home-brand h1{margin:0!important}
+.home-brand{display:flex;align-items:center;gap:12px;margin:4px 0 16px;padding:4px 2px 2px}
+.home-brand img{width:40px;height:40px;border-radius:11px;display:block;box-shadow:0 4px 14px rgba(0,98,214,.22)}
+.home-brand h1{margin:0!important;font-size:26px!important;font-weight:800!important;letter-spacing:-.04em!important;line-height:1.15}
+.home-brand .home-sub{display:block;font-size:12px;font-weight:500;color:var(--muted);margin-top:2px;letter-spacing:0}
 .topbar h2{margin:0;font-size:16px;font-weight:700;letter-spacing:-.02em}
 
 .content{flex:1;display:flex;flex-direction:column;min-height:0;overflow:hidden}
@@ -635,10 +638,10 @@ html[data-theme="dark"] .qr-box{background:#000 !important;border-color:#333 !im
   padding:0 !important;
 }
 #home h1{
-  font-size:28px !important;
-  font-weight:700 !important;
-  letter-spacing:-.03em;
-  margin:8px 0 14px !important;
+  font-size:26px !important;
+  font-weight:800 !important;
+  letter-spacing:-.04em;
+  margin:0 !important;
 }
 
 
@@ -3369,7 +3372,7 @@ html[data-theme="dark"] .apple-numpad button.ghost-k{
 <div class="phone-frame">
   <div class="app-container">
     <main id="home">
-      <div class="home-brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM0REIwRkYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMwMDYyRDYiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjExMiIgZmlsbD0idXJsKCNnKSIvPjxnPjxwYXRoIGQ9Ik0zNDYgMTkwQzMzNiAxNTIgMzAwIDEzNCAyNTYgMTM0QzIwNiAxMzQgMTcyIDE1OCAxNzIgMTk0QzE3MiAyMzAgMjA0IDI0NCAyNTYgMjU4QzMwOCAyNzIgMzQwIDI4NiAzNDAgMzIyQzM0MCAzNTggMzA2IDM4MCAyNTYgMzgwQzIxMiAzODAgMTc2IDM2MiAxNjYgMzI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iNDIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxjaXJjbGUgY3g9IjM3MiIgY3k9IjEzMiIgcj0iMjIiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii45Ii8+PC9nPjwvc3ZnPg==" alt="" width="36" height="36"><h1 style="font-size:20px;font-weight:800;letter-spacing:-.03em">Shortcut Plus</h1></div>
+      <div class="home-brand"><img src="icons/icon-192.png" alt="" width="40" height="40" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiM0REIwRkYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMwMDYyRDYiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz48cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjExMiIgZmlsbD0idXJsKCNnKSIvPjxnPjxwYXRoIGQ9Ik0zNDYgMTkwQzMzNiAxNTIgMzAwIDEzNCAyNTYgMTM0QzIwNiAxMzQgMTcyIDE1OCAxNzIgMTk0QzE3MiAyMzAgMjA0IDI0NCAyNTYgMjU4QzMwOCAyNzIgMzQwIDI4NiAzNDAgMzIyQzM0MCAzNTggMzA2IDM4MCAyNTYgMzgwQzIxMiAzODAgMTc2IDM2MiAxNjYgMzI0IiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iNDIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxjaXJjbGUgY3g9IjM3MiIgY3k9IjEzMiIgcj0iMjIiIGZpbGw9IiNmZmYiIG9wYWNpdHk9Ii45Ii8+PC9nPjwvc3ZnPg=='"><div><h1>Shortcut Plus</h1><span class="home-sub">Alltags-Tools · eine App</span></div></div>
       <div class="tiles" id="tiles"></div>
     </main>
 
@@ -4585,6 +4588,22 @@ function applyTheme(mode){
   var isDark=mode==='dark'||(mode==='system'&&mq&&mq.matches);
   if(isDark) document.documentElement.setAttribute('data-theme','dark'); else document.documentElement.removeAttribute('data-theme');
   document.querySelectorAll('[data-theme-btn]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.themeBtn===mode));});
+  /* Sync browser top/bottom chrome with app light/dark */
+  var tc=isDark?'#0D0D0F':'#F2F2F7';
+  try{
+    var m=document.getElementById('metaThemeColor');
+    if(m) m.setAttribute('content',tc);
+    document.querySelectorAll('meta[name="theme-color"]').forEach(function(el){
+      if(el.id==='metaThemeColor') return;
+      var media=el.getAttribute('media')||'';
+      if(media.indexOf('dark')>=0) el.setAttribute('content', isDark?tc:el.getAttribute('content'));
+      else if(media.indexOf('light')>=0) el.setAttribute('content', !isDark?tc:el.getAttribute('content'));
+      else el.setAttribute('content',tc);
+    });
+    /* Always force primary theme-color to current */
+    var primary=document.querySelector('meta[name="theme-color"]:not([media])')||document.getElementById('metaThemeColor');
+    if(primary) primary.setAttribute('content',tc);
+  }catch(e){}
   if(cur==='tools'&&tTab==='qr') makeQR(P.qr.text);
   if(cur==='tools'&&tTab==='barcode') makeBarcode();
 }
@@ -8518,7 +8537,7 @@ var deferredInstall=null;
 function hideInstall(){var c=$('installCard'); if(c) c.hidden=true;}
 function showInstallCard(){var c=$('installCard'); if(c) c.hidden=false;}
 window.addEventListener('beforeinstallprompt',function(e){
-  e.preventDefault(); deferredInstall=e; showInstallCard();
+  e.preventDefault(); deferredInstall=e; try{window.deferredInstall=e;}catch(x){} showInstallCard();
 });
 window.addEventListener('appinstalled',function(){ deferredInstall=null; hideInstall(); });
 document.addEventListener('click',function(e){
@@ -8529,6 +8548,40 @@ document.addEventListener('click',function(e){
     deferredInstall.userChoice.then(function(){ deferredInstall=null; hideInstall(); });
   }catch(err){}
 });
+
+/* Auto-install from download page (?install=1) — nothing deleted */
+(function(){
+  try{
+    if(new URLSearchParams(location.search).get('install')!=='1') return;
+    if(history.replaceState){
+      history.replaceState(null,'',location.pathname+(location.hash||''));
+    }
+    function tryPrompt(){
+      if(!deferredInstall) return false;
+      try{
+        deferredInstall.prompt();
+        deferredInstall.userChoice.finally(function(){
+          deferredInstall=null;
+          hideInstall();
+        });
+      }catch(e){}
+      return true;
+    }
+    if(!tryPrompt()){
+      var n=0;
+      var t=setInterval(function(){
+        n++;
+        if(tryPrompt()||n>15){
+          clearInterval(t);
+          if(!deferredInstall){
+            showInstallCard();
+            try{toast('Tippe auf „Installieren“ oder Menü ⋮ → App installieren');}catch(e){}
+          }
+        }
+      },400);
+    }
+  }catch(e){}
+})();
 
 
 })();
@@ -8799,7 +8852,7 @@ document.addEventListener('click',function(e){
     var base=pageBase();
     var man={
       name:'Shortcut Plus',
-      short_name:'Shortcut',
+      short_name:'Shortcut Plus',
       description:'Everyday tools in one place',
       start_url: base,
       scope: base,
@@ -8817,7 +8870,7 @@ document.addEventListener('click',function(e){
         {src:ICON512, sizes:'512x512', type:'image/png', purpose:'maskable'}
       ]
     };
-    var l=document.getElementById('appManifest'); 
+    var l=document.getElementById('appManifest');
     if(l){
       var blob=new Blob([JSON.stringify(man)],{type:'application/manifest+json'});
       l.setAttribute('href', URL.createObjectURL(blob));
@@ -8847,6 +8900,87 @@ document.addEventListener('click',function(e){
       }
     }
   }catch(e){}
+})();
+</script>
+
+
+<!-- PWA install overlay (Android) — uses same deferredInstall as Settings -->
+<div id="pwaInstallOverlay" hidden style="position:fixed;inset:0;z-index:99999;display:none;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.45);padding:16px;padding-bottom:calc(16px + env(safe-area-inset-bottom));box-sizing:border-box">
+  <div style="width:100%;max-width:400px;background:#fff;color:#1D1D1F;border-radius:20px;padding:20px 18px 18px;box-shadow:0 20px 50px rgba(0,0,0,.25);font-family:system-ui,-apple-system,sans-serif">
+    <div style="display:flex;gap:12px;align-items:center;margin-bottom:14px">
+      <img src="icons/icon-192.png" width="48" height="48" alt="" style="width:48px;height:48px;border-radius:12px;object-fit:cover;flex-shrink:0">
+      <div>
+        <div style="font-weight:800;font-size:17px">Shortcut Plus installieren</div>
+        <div style="font-size:13px;color:#6E6E73;margin-top:2px">Wie in den Einstellungen – ein Tipp genügt</div>
+      </div>
+    </div>
+    <button type="button" id="pwaInstallNow" style="width:100%;height:48px;border:0;border-radius:12px;background:#0A84FF;color:#fff;font-size:16px;font-weight:700;cursor:pointer">Installieren</button>
+    <button type="button" id="pwaInstallLater" style="width:100%;height:44px;border:0;border-radius:12px;background:transparent;color:#6E6E73;font-size:14px;font-weight:600;cursor:pointer;margin-top:6px">Später</button>
+    <p id="pwaInstallHint" style="display:none;margin:10px 0 0;font-size:13px;line-height:1.45;color:#6E6E73;text-align:center">Falls kein Dialog kommt: Einstellungen → Install app, oder Chrome <b>⋮</b> → <b>App installieren</b></p>
+  </div>
+</div>
+<script>
+(function(){
+  if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost')){
+    navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(function(){});
+  }
+
+  var overlay=document.getElementById('pwaInstallOverlay');
+  var hint=document.getElementById('pwaInstallHint');
+  var want=false;
+  try{ want=new URLSearchParams(location.search).get('install')==='1'; }catch(e){}
+
+  function showOverlay(){
+    if(!overlay) return;
+    overlay.hidden=false;
+    overlay.style.display='flex';
+  }
+  function hideOverlay(){
+    if(!overlay) return;
+    overlay.hidden=true;
+    overlay.style.display='none';
+  }
+
+  /* Same event the Settings button uses */
+  window.addEventListener('beforeinstallprompt',function(e){
+    e.preventDefault();
+    try{ deferredInstall=e; }catch(err){ window.deferredInstall=e; }
+    try{ if(typeof showInstallCard==='function') showInstallCard(); }catch(err){}
+    if(want) showOverlay();
+  });
+
+  if(want){
+    try{ if(history.replaceState) history.replaceState(null,'',location.pathname+(location.hash||'')); }catch(e){}
+    setTimeout(showOverlay, 200);
+    setTimeout(function(){
+      var d=(typeof deferredInstall!=='undefined')?deferredInstall:window.deferredInstall;
+      if(!d && hint) hint.style.display='block';
+    }, 3000);
+  }
+
+  function runInstall(){
+    var d=(typeof deferredInstall!=='undefined')?deferredInstall:window.deferredInstall;
+    if(d){
+      d.prompt();
+      d.userChoice.finally(function(){
+        try{ deferredInstall=null; }catch(e){}
+        try{ window.deferredInstall=null; }catch(e){}
+        hideOverlay();
+        try{ if(typeof hideInstall==='function') hideInstall(); }catch(e){}
+      });
+      return;
+    }
+    /* Fallback: click the real Settings install button if present */
+    var real=document.getElementById('installBtn');
+    if(real){ real.click(); return; }
+    if(hint) hint.style.display='block';
+    try{ if(typeof toast==='function') toast('Einstellungen → Install app'); }catch(e){}
+  }
+
+  var btn=document.getElementById('pwaInstallNow');
+  var later=document.getElementById('pwaInstallLater');
+  if(btn) btn.addEventListener('click', runInstall);
+  if(later) later.addEventListener('click', hideOverlay);
 })();
 </script>
 
