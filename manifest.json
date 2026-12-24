@@ -1,7 +1,7 @@
 {
   "id": "https://mgrafvonhansberg-web.github.io/Shortcut-Plus/",
   "name": "Shortcut Plus",
-  "short_name": "Shortcut",
+  "short_name": "Shortcut Plus",
   "description": "Everyday tools in one place",
   "lang": "de",
   "dir": "ltr",
@@ -11,7 +11,7 @@
   "display_override": ["standalone", "minimal-ui"],
   "orientation": "any",
   "background_color": "#F2F2F7",
-  "theme_color": "#0071E3",
+  "theme_color": "#F2F2F7",
   "categories": ["utilities", "productivity"],
   "prefer_related_applications": false,
   "icons": [
