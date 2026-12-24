@@ -1,240 +1,131 @@
 <!doctype html>
 <html lang="de">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#F2F2F7" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0B0C10" media="(prefers-color-scheme: dark)">
-<title>Shortcut Plus</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet">
-<style>
-:root{
-  --btn:#0A84FF;
-  --ink:#1D1D1F;
-  --muted:#6E6E73;
-  --bg:#F2F2F7;
-  --panel:#F2F2F7;
-  --line:#E5E5EA;
-  --hero:#1D1D1F;
-  --hero-muted:rgba(29,29,31,.62);
-  --foot:rgba(29,29,31,.4);
-  --foot-active:rgba(29,29,31,.7);
-  --veil:rgba(242,244,248,.55);
-  --handle:#C7C7CC;
-  --f:Inter,system-ui,-apple-system,sans-serif;
-  --warn-bg:#fff3cd; --warn-ink:#664d03;
-}
-@media (prefers-color-scheme: dark){
-  :root{
-    --ink:#F5F5F7;
-    --muted:#98989F;
-    --bg:#1C1C1E;
-    --panel:#1C1C1E;
-    --line:#38383A;
-    --hero:#F5F5F7;
-    --hero-muted:rgba(245,245,247,.68);
-    --foot:rgba(245,245,247,.38);
-    --foot-active:rgba(245,245,247,.7);
-    --veil:rgba(5,6,10,.55);
-    --handle:#636366;
-    --warn-bg:#3A3000; --warn-ink:#FFE08A;
-  }
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%;font-family:var(--f);background:var(--bg);color:var(--ink);overflow:hidden;-webkit-tap-highlight-color:transparent}
-
-.bg{
-  position:fixed;inset:-8%;
-  background:
-    radial-gradient(ellipse 90% 60% at 20% 0%,rgba(10,132,255,.28),transparent 55%),
-    radial-gradient(ellipse 70% 50% at 90% 10%,rgba(94,92,230,.16),transparent 50%),
-    radial-gradient(ellipse 60% 40% at 50% 100%,rgba(10,132,255,.08),transparent 50%),
-    var(--bg);
-  filter:blur(40px);transform:scale(1.05);
-}
-@media (prefers-color-scheme: dark){
-  .bg{
-    background:
-      radial-gradient(ellipse 90% 60% at 20% 0%,rgba(10,132,255,.42),transparent 55%),
-      radial-gradient(ellipse 70% 50% at 90% 10%,rgba(94,92,230,.26),transparent 50%),
-      radial-gradient(ellipse 60% 40% at 50% 100%,rgba(10,132,255,.12),transparent 50%),
-      #0c0e14;
-  }
-}
-.veil{
-  position:fixed;inset:0;
-  background:var(--veil);
-  -webkit-backdrop-filter:blur(24px) saturate(1.15);
-  backdrop-filter:blur(24px) saturate(1.15);
-}
-
-.wrap{
-  position:fixed;inset:0;z-index:2;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;
-  padding:32px 24px 72px;text-align:center;color:var(--hero);
-}
-.icon{
-  width:96px;height:96px;border-radius:26px;
-  background:linear-gradient(145deg,#64B5FF,#0A84FF 62%,#0060DF);
-  box-shadow:0 20px 50px rgba(10,132,255,.28),inset 0 1px 0 rgba(255,255,255,.4);
-  display:grid;place-items:center;color:#fff;
-  font-size:38px;font-weight:800;letter-spacing:-.06em;
-}
-h1{margin-top:20px;font-size:30px;font-weight:800;letter-spacing:-.04em;color:var(--hero)}
-.sub{margin-top:10px;font-size:15px;line-height:1.5;color:var(--hero-muted);max-width:300px;font-weight:500}
-.btn{
-  margin-top:28px;height:54px;min-width:248px;padding:0 32px;
-  border:0;border-radius:14px;cursor:pointer;font:inherit;
-  font-size:17px;font-weight:700;color:#fff;background:var(--btn);
-  box-shadow:0 12px 36px rgba(10,132,255,.32);
-}
-.btn:active{transform:scale(.98);filter:brightness(.95)}
-
-.foot{
-  position:fixed;left:0;right:0;bottom:0;z-index:3;
-  padding:0 20px calc(16px + env(safe-area-inset-bottom));
-  text-align:center;
-}
-.foot a{
-  font-size:12px;font-weight:500;letter-spacing:.02em;
-  color:var(--foot);text-decoration:none;
-}
-.foot a:active{color:var(--foot-active)}
-
-.modal{
-  position:fixed;inset:0;z-index:20;display:none;
-  align-items:center;justify-content:center;padding:20px;
-  background:rgba(0,0,0,.35);
-  -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
-}
-@media (prefers-color-scheme: dark){
-  .modal{background:rgba(0,0,0,.55)}
-}
-.modal.on{display:flex}
-@media(max-width:599px){.modal{align-items:flex-end;padding:0}}
-
-.panel{
-  width:100%;max-width:400px;background:var(--panel);color:var(--ink);
-  border-radius:24px;padding:10px 18px 22px;
-  box-shadow:0 24px 60px rgba(0,0,0,.2);
-  animation:rise .32s cubic-bezier(.22,1,.36,1) both;
-  max-height:min(88dvh,640px);overflow:auto;
-  border:1px solid var(--line);
-}
-@media(max-width:599px){
-  .panel{max-width:100%;border-radius:22px 22px 0 0;border:0;padding:8px 16px calc(20px + env(safe-area-inset-bottom));box-shadow:0 -12px 40px rgba(0,0,0,.18)}
-}
-@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
-
-.bar{display:block;width:42px;height:5px;margin:10px auto 16px;border:0;border-radius:99px;background:var(--handle);cursor:pointer}
-.tag{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--btn);text-align:center}
-.panel h2{font-size:22px;font-weight:800;letter-spacing:-.03em;text-align:center;margin:6px 0 18px;color:var(--ink)}
-
-.list{display:flex;flex-direction:column;gap:10px}
-.row{
-  height:54px;width:100%;border:0;border-radius:14px;cursor:pointer;
-  display:flex;align-items:center;justify-content:center;gap:10px;
-  font:inherit;font-size:17px;font-weight:700;color:#fff;background:var(--btn);
-  box-shadow:0 6px 20px rgba(10,132,255,.24);
-}
-.row:active{transform:scale(.98);filter:brightness(.95)}
-.row svg{width:22px;height:22px;fill:currentColor}
-
-.legal-body{font-size:13px;line-height:1.55;color:var(--muted);text-align:left}
-.legal-body strong{color:var(--ink);font-weight:600}
-.legal-body h3{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin:16px 0 6px}
-.legal-body h3:first-child{margin-top:0}
-.legal-body p{margin:0 0 12px}
-.legal-body .warn{background:var(--warn-bg);color:var(--warn-ink);padding:10px 12px;border-radius:10px;margin-bottom:12px;font-size:12.5px}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#F2F2F7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0B0C10" media="(prefers-color-scheme: dark)">
+  <title>Shortcut Plus – Installieren</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--btn:#0A84FF;--ink:#1D1D1F;--muted:#6E6E73;--bg:#F2F2F7;--panel:#F2F2F7;--line:#E5E5EA;--hero:#1D1D1F;--hero-muted:rgba(29,29,31,.62);--foot:rgba(29,29,31,.4);--handle:#C7C7CC;--f:Inter,system-ui,-apple-system,sans-serif}
+    @media(prefers-color-scheme:dark){:root{--ink:#F5F5F7;--muted:#98989F;--bg:#1C1C1E;--panel:#1C1C1E;--line:#38383A;--hero:#F5F5F7;--hero-muted:rgba(245,245,247,.68);--foot:rgba(245,245,247,.38);--handle:#636366}}
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%;font-family:var(--f);background:var(--bg);color:var(--ink);overflow:hidden}
+    .bg{position:fixed;inset:-8%;background:radial-gradient(ellipse 90% 60% at 20% 0%,rgba(10,132,255,.28),transparent 55%),radial-gradient(ellipse 70% 50% at 90% 10%,rgba(94,92,230,.16),transparent 50%),var(--bg);filter:blur(40px);transform:scale(1.05)}
+    @media(prefers-color-scheme:dark){.bg{background:radial-gradient(ellipse 90% 60% at 20% 0%,rgba(10,132,255,.42),transparent 55%),radial-gradient(ellipse 70% 50% at 90% 10%,rgba(94,92,230,.26),transparent 50%),#0c0e14}}
+    .veil{position:fixed;inset:0;background:rgba(242,244,248,.55);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px)}
+    @media(prefers-color-scheme:dark){.veil{background:rgba(5,6,10,.55)}}
+    .wrap{position:fixed;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px 24px 72px;text-align:center;color:var(--hero)}
+    .icon{width:96px;height:96px;border-radius:26px;background:linear-gradient(145deg,#64B5FF,#0A84FF 62%,#0060DF);box-shadow:0 20px 50px rgba(10,132,255,.28),inset 0 1px 0 rgba(255,255,255,.4);display:grid;place-items:center;color:#fff;font-size:38px;font-weight:800}
+    h1{margin-top:20px;font-size:30px;font-weight:800;letter-spacing:-.04em}
+    .sub{margin-top:10px;font-size:15px;line-height:1.5;color:var(--hero-muted);max-width:300px;font-weight:500}
+    .btn{margin-top:28px;height:54px;min-width:248px;padding:0 32px;border:0;border-radius:14px;cursor:pointer;font:inherit;font-size:17px;font-weight:700;color:#fff;background:var(--btn);box-shadow:0 12px 36px rgba(10,132,255,.32)}
+    .btn:active{transform:scale(.98)}
+    .foot{position:fixed;left:0;right:0;bottom:0;z-index:3;padding:0 20px calc(16px + env(safe-area-inset-bottom));text-align:center}
+    .foot a{font-size:12px;font-weight:500;color:var(--foot);text-decoration:none}
+    .modal{position:fixed;inset:0;z-index:20;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(0,0,0,.35);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+    .modal.on{display:flex}
+    @media(max-width:599px){.modal{align-items:flex-end;padding:0}}
+    .panel{width:100%;max-width:400px;background:var(--panel);border-radius:24px;padding:10px 18px 22px;box-shadow:0 24px 60px rgba(0,0,0,.2);border:1px solid var(--line);max-height:min(88dvh,640px);overflow:auto}
+    @media(max-width:599px){.panel{max-width:100%;border-radius:22px 22px 0 0;border:0;padding:8px 16px calc(20px + env(safe-area-inset-bottom))}}
+    .bar{display:block;width:42px;height:5px;margin:10px auto 16px;border:0;border-radius:99px;background:var(--handle);cursor:pointer}
+    .tag{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--btn);text-align:center}
+    .panel h2{font-size:22px;font-weight:800;text-align:center;margin:6px 0 18px}
+    .list{display:flex;flex-direction:column;gap:10px}
+    .row{height:54px;width:100%;border:0;border-radius:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;font:inherit;font-size:17px;font-weight:700;color:#fff;background:var(--btn);box-shadow:0 6px 20px rgba(10,132,255,.24);text-decoration:none}
+    .row:active{transform:scale(.98)}
+    .row svg{width:22px;height:22px;fill:currentColor}
+    .guide{display:none;margin-top:10px;text-align:left;font-size:14px;line-height:1.55;color:var(--muted)}
+    .guide.on{display:block}
+    .guide ol{margin:12px 0 0 18px}
+    .guide li{margin-bottom:8px}
+    .guide strong{color:var(--ink)}
+    .tip{margin-top:14px;padding:10px 12px;border-radius:10px;background:rgba(10,132,255,.08);color:var(--ink);font-size:13px}
+    .legal-body{font-size:13px;line-height:1.55;color:var(--muted);text-align:left}
+    .legal-body h3{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin:16px 0 6px}
+    .legal-body h3:first-child{margin-top:0}
+    .legal-body p{margin:0 0 12px}
+  </style>
 </head>
 <body>
-<div class="bg" aria-hidden="true"></div>
-<div class="veil" aria-hidden="true"></div>
+  <div class="bg"></div>
+  <div class="veil"></div>
 
-<div class="wrap">
-  <div class="icon">S</div>
-  <h1>Shortcut Plus</h1>
-  <p class="sub">Alltags-Tools in einer App. Bitte installieren, um fortzufahren.</p>
-  <button type="button" class="btn" id="go">Installieren</button>
-</div>
+  <div class="wrap">
+    <div class="icon">S</div>
+    <h1>Shortcut Plus</h1>
+    <p class="sub">Alltags-Tools in einer App – bitte installieren, um fortzufahren.</p>
+    <button type="button" class="btn" id="go">Installieren</button>
+  </div>
 
-<div class="foot">
-  <a href="#" id="imp">Impressum</a>
-</div>
+  <div class="foot"><a href="#" id="imp">Impressum</a></div>
 
-<div class="modal" id="m" hidden>
-  <div class="panel" role="dialog" aria-modal="true">
-    <button type="button" class="bar" id="x" aria-label="Schließen"></button>
-    <p class="tag">Shortcut Plus</p>
-    <h2>App installieren</h2>
-    <div class="list">
-      <button type="button" class="row" data-p="ios">
-        <svg viewBox="0 0 24 24"><path d="M16.7 12.3c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.2-2.8.9-3.5.9s-1.8-.9-3-.8c-1.5.1-2.9.9-3.7 2.3-1.6 2.7-.4 6.7 1.1 8.9.8 1.1 1.7 2.3 2.9 2.2 1.2-.1 1.6-.7 3-.7s1.8.7 3 .7 2-.1 2.9-2.2c1.1-1.2 1.5-2.3 1.5-2.4-.1 0-2.9-1.1-2.8-4.6zM14.2 5.6c.6-.8 1.1-1.8.9-2.9-1 .1-2.1.7-2.7 1.5-.6.7-1.1 1.8-.9 2.8 1.1.1 2.1-.5 2.7-1.4z"/></svg>
-        iOS
-      </button>
-      <button type="button" class="row" data-p="android">
-        <svg viewBox="0 0 24 24"><path d="M17.6 9.5l1.5-2.6a.5.5 0 0 0-.9-.5l-1.5 2.6A7.9 7.9 0 0 0 12 8a7.9 7.9 0 0 0-4.7 1.5L5.8 6.4a.5.5 0 1 0-.9.5l1.5 2.6A7.5 7.5 0 0 0 4 15.5V16a1 1 0 0 0 1 1h1v2.5a1.5 1.5 0 0 0 3 0V17h6v2.5a1.5 1.5 0 0 0 3 0V17h1a1 1 0 0 0 1-1v-.5a7.5 7.5 0 0 0-2.4-6zM9 13.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm6 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg>
-        Android
-      </button>
+  <div class="modal" id="m">
+    <div class="panel">
+      <button type="button" class="bar" id="x" aria-label="Schließen"></button>
+      <p class="tag">Shortcut Plus</p>
+      <h2>App installieren</h2>
+      <div class="list">
+        <button type="button" class="row" data-p="ios">
+          <svg viewBox="0 0 24 24"><path d="M16.7 12.3c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.2-2.8.9-3.5.9s-1.8-.9-3-.8c-1.5.1-2.9.9-3.7 2.3-1.6 2.7-.4 6.7 1.1 8.9.8 1.1 1.7 2.3 2.9 2.2 1.2-.1 1.6-.7 3-.7s1.8.7 3 .7 2-.1 2.9-2.2c1.1-1.2 1.5-2.3 1.5-2.4-.1 0-2.9-1.1-2.8-4.6zM14.2 5.6c.6-.8 1.1-1.8.9-2.9-1 .1-2.1.7-2.7 1.5-.6.7-1.1 1.8-.9 2.8 1.1.1 2.1-.5 2.7-1.4z"/></svg>
+          iOS / iPhone
+        </button>
+        <a class="row" href="https://mgrafvonhansberg-web.github.io/Shortcut-Plus/?install=1">
+          <svg viewBox="0 0 24 24"><path d="M17.6 9.5l1.5-2.6a.5.5 0 0 0-.9-.5l-1.5 2.6A7.9 7.9 0 0 0 12 8a7.9 7.9 0 0 0-4.7 1.5L5.8 6.4a.5.5 0 1 0-.9.5l1.5 2.6A7.5 7.5 0 0 0 4 15.5V16a1 1 0 0 0 1 1h1v2.5a1.5 1.5 0 0 0 3 0V17h6v2.5a1.5 1.5 0 0 0 3 0V17h1a1 1 0 0 0 1-1v-.5a7.5 7.5 0 0 0-2.4-6zM9 13.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm6 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg>
+          Android
+        </a>
+      </div>
+      <div class="guide" id="g-ios">
+        <ol>
+          <li>Öffne die Web-App in <strong>Safari</strong>.</li>
+          <li>Tippe auf das <strong>Teilen</strong>-Symbol (□↑).</li>
+          <li>Wähle <strong>„Zum Home-Bildschirm“</strong>.</li>
+          <li>Tippe auf <strong>Hinzufügen</strong>.</li>
+        </ol>
+        <div class="tip">Danach erscheint Shortcut Plus wie eine echte App.</div>
+        <a class="row" style="margin-top:16px" href="https://mgrafvonhansberg-web.github.io/Shortcut-Plus/">Web-App öffnen</a>
+      </div>
     </div>
   </div>
-</div>
 
-<div class="modal" id="impM" hidden>
-  <div class="panel" role="dialog" aria-modal="true">
-    <button type="button" class="bar" id="impX" aria-label="Schließen"></button>
-    <p class="tag">Rechtliches</p>
-    <h2>Impressum</h2>
-    <div class="legal-body" id="impBody"></div>
+  <div class="modal" id="impM">
+    <div class="panel">
+      <button type="button" class="bar" id="impX" aria-label="Schließen"></button>
+      <p class="tag">Rechtliches</p>
+      <h2>Impressum</h2>
+      <div class="legal-body">
+        <h3>Angaben gemäß § 5 DDG</h3>
+        <p>Shortcut Tools UG<br>Represented by: Matteo Elias Neumann<br>Lüneburger Straße 2<br>21335 Lüneburg<br>Deutschland<br>Email: Shortcut@info.com</p>
+        <h3>Verantwortlich für den Inhalt</h3>
+        <p>Matteo Elias Neumann (§ 18 Abs. 2 MStV)</p>
+        <h3>Haftung für Inhalte</h3>
+        <p>Die Inhalte wurden mit Sorgfalt erstellt. Für Richtigkeit, Vollständigkeit und Aktualität – insbesondere von Berechnungs-, Umrechnungs-, Übersetzungs- und Wechselkurs-Ergebnissen – wird keine Gewähr übernommen.</p>
+        <h3>Haftung für Dienste Dritter</h3>
+        <p>Die App nutzt externe Dienste. Auf deren Inhalte und Verfügbarkeit hat der Betreiber keinen Einfluss.</p>
+        <h3>Urheberrecht</h3>
+        <p>Inhalte und Werke unterliegen dem deutschen Urheberrecht. Schriftarten: Schibsted Grotesk und IBM Plex Mono (SIL Open Font License).</p>
+      </div>
+    </div>
   </div>
-</div>
 
-<script>
-var IMPRESSUM={
-  name:'Shortcut Tools UG\nRepresented by: Matteo Elias Neumann',
-  strasse:'Lüneburger Straße 2',
-  plzOrt:'21335 Lüneburg',
-  land:'Deutschland',
-  email:'Shortcut@info.com',
-  telefon:'',
-  ustId:'',
-  verantwortlich:'Matteo Elias Neumann'
-};
-function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
-function iv(k,label){var v=String(IMPRESSUM[k]||'').trim();return v?esc(v).replace(/\n/g,'<br>'):'<span style="background:var(--warn-bg)">['+esc(label)+']</span>'}
-function impressumHtml(){
-  var complete=['name','strasse','plzOrt','email'].every(function(k){return String(IMPRESSUM[k]||'').trim()});
-  var contact='<p>'+iv('name','Full name')+'<br>'+iv('strasse','Street and number')+'<br>'+iv('plzOrt','ZIP and city')+'<br>'+esc(IMPRESSUM.land||'Germany')+'<br>Email: '+iv('email','Email address')+(IMPRESSUM.telefon?'<br>Phone: '+esc(IMPRESSUM.telefon):'')+'</p>';
-  var h='';
-  if(!complete) h+='<div class="warn">Placeholders active: Enter your real details in the <b>IMPRESSUM</b> constant.</div>';
-  h+='<h3>Information pursuant to § 5 DDG</h3>'+contact;
-  if(IMPRESSUM.ustId) h+='<h3>VAT ID</h3><p>VAT identification number pursuant to § 27a UStG: '+esc(IMPRESSUM.ustId)+'</p>';
-  if(IMPRESSUM.verantwortlich) h+='<h3>Responsible for content</h3><p>'+esc(IMPRESSUM.verantwortlich)+' (§ 18 Abs. 2 MStV)</p>';
-  h+='<h3>Liability for content</h3><p>The content of this app has been prepared with care. No warranty is given for accuracy, completeness or currency, in particular of calculation, conversion, translation and exchange-rate results. The operator is responsible for its own content under general law, but pursuant to §§ 8 to 10 DDG is not obliged to monitor transmitted or stored third-party information.</p>'+
-    '<h3>Liability for third-party services</h3><p>The app uses external services (see Privacy). The operator has no influence on their content or availability; responsibility lies solely with the respective providers.</p>'+
-    '<h3>Copyright</h3><p>Content and works created by the operator are subject to German copyright law. Fonts used: Schibsted Grotesk and IBM Plex Mono (SIL Open Font License).</p>'+
-    '<h3>Tip: Quick access on iPhone</h3>'+
-    '<p><b>Action Button (iPhone 15 Pro, 16, 17, 18):</b> Settings → Action Button → Shortcut → choose your own shortcut that opens this web app (as a home-screen app or URL).</p>'+
-    '<p><b>Back Tap:</b> Settings → Accessibility → Touch → Back Tap → Double Tap / Triple Tap → assign a shortcut linked to this app.</p>'+
-    '<p><b>Create a Shortcut:</b> Shortcuts app → new shortcut → action “Open URL” with the address of this web app (or “Open App” if installed via “Add to Home Screen”) → save and assign to the Action Button or Back Tap.</p>'+
-    '<p><b>Add to Home Screen:</b> In Safari share → “Add to Home Screen” – then Shortcut behaves like a standalone app.</p>';
-  return h;
-}
-var F={ios:'files/Shortcut-Plus-iOS.ipa',android:'files/Shortcut-Plus.apk'};
-function sheet(id,on){var el=document.getElementById(id);el.hidden=!on;el.classList.toggle('on',on)}
-document.getElementById('go').onclick=function(){sheet('m',true)};
-document.getElementById('x').onclick=function(){sheet('m',false)};
-document.getElementById('m').onclick=function(e){if(e.target===this)sheet('m',false)};
-document.getElementById('imp').onclick=function(e){e.preventDefault();document.getElementById('impBody').innerHTML=impressumHtml();sheet('impM',true)};
-document.getElementById('impX').onclick=function(){sheet('impM',false)};
-document.getElementById('impM').onclick=function(e){if(e.target===this)sheet('impM',false)};
-document.querySelectorAll('.row').forEach(function(b){b.onclick=function(){
-  var u=F[b.dataset.p];if(!u)return;try{u=new URL(u,location.href).href}catch(e){}
-  var a=document.createElement('a');a.href=u;a.download='';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();
-}});
-</script>
+  <script>
+    const $ = id => document.getElementById(id);
+    const open = id => $(id).classList.add('on');
+    const close = id => $(id).classList.remove('on');
+
+    $('go').onclick = () => open('m');
+    $('x').onclick = () => close('m');
+    $('m').onclick = e => { if (e.target === $('m')) close('m'); };
+
+    $('imp').onclick = e => { e.preventDefault(); open('impM'); };
+    $('impX').onclick = () => close('impM');
+    $('impM').onclick = e => { if (e.target === $('impM')) close('impM'); };
+
+    document.querySelector('[data-p="ios"]').onclick = () => {
+      $('g-ios').classList.add('on');
+    };
+  </script>
 </body>
 </html>
