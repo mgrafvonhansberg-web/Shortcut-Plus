@@ -8817,7 +8817,7 @@ document.addEventListener('click',function(e){
         {src:ICON512, sizes:'512x512', type:'image/png', purpose:'maskable'}
       ]
     };
-    var l=document.getElementById('appManifest');
+    var l=document.getElementById('appManifest'); 
     if(l){
       var blob=new Blob([JSON.stringify(man)],{type:'application/manifest+json'});
       l.setAttribute('href', URL.createObjectURL(blob));
