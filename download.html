@@ -7,6 +7,10 @@
   <meta name="theme-color" content="#F2F2F7" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0B0C10" media="(prefers-color-scheme: dark)">
   <title>Shortcut Plus – Installieren</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root{--btn:#0A84FF;--ink:#1D1D1F;--muted:#6E6E73;--bg:#F2F2F7;--panel:#F2F2F7;--line:#E5E5EA;--hero:#1D1D1F;--hero-muted:rgba(29,29,31,.62);--foot:rgba(29,29,31,.4);--handle:#C7C7CC;--f:Inter,system-ui,-apple-system,sans-serif}
@@ -43,11 +47,18 @@
     .guide li{margin-bottom:8px}
     .guide strong{color:var(--ink)}
     .tip{margin-top:14px;padding:10px 12px;border-radius:10px;background:rgba(10,132,255,.08);color:var(--ink);font-size:13px}
+    .status{margin-top:12px;font-size:13px;color:var(--muted);min-height:20px;text-align:center}
     .legal-body{font-size:13px;line-height:1.55;color:var(--muted);text-align:left}
     .legal-body h3{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin:16px 0 6px}
     .legal-body h3:first-child{margin-top:0}
     .legal-body p{margin:0 0 12px}
   </style>
+  <script>
+    /* Same origin SW so Chrome can install from this page */
+    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+      navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(function () {});
+    }
+  </script>
 </head>
 <body>
   <div class="bg"></div>
@@ -68,15 +79,16 @@
       <p class="tag">Shortcut Plus</p>
       <h2>App installieren</h2>
       <div class="list">
-        <button type="button" class="row" data-p="ios">
+        <button type="button" class="row" id="btnIos" data-p="ios">
           <svg viewBox="0 0 24 24"><path d="M16.7 12.3c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.2-2.8.9-3.5.9s-1.8-.9-3-.8c-1.5.1-2.9.9-3.7 2.3-1.6 2.7-.4 6.7 1.1 8.9.8 1.1 1.7 2.3 2.9 2.2 1.2-.1 1.6-.7 3-.7s1.8.7 3 .7 2-.1 2.9-2.2c1.1-1.2 1.5-2.3 1.5-2.4-.1 0-2.9-1.1-2.8-4.6zM14.2 5.6c.6-.8 1.1-1.8.9-2.9-1 .1-2.1.7-2.7 1.5-.6.7-1.1 1.8-.9 2.8 1.1.1 2.1-.5 2.7-1.4z"/></svg>
           iOS / iPhone
         </button>
-        <a class="row" href="https://mgrafvonhansberg-web.github.io/Shortcut-Plus/?install=1">
+        <button type="button" class="row" id="btnAndroid">
           <svg viewBox="0 0 24 24"><path d="M17.6 9.5l1.5-2.6a.5.5 0 0 0-.9-.5l-1.5 2.6A7.9 7.9 0 0 0 12 8a7.9 7.9 0 0 0-4.7 1.5L5.8 6.4a.5.5 0 1 0-.9.5l1.5 2.6A7.5 7.5 0 0 0 4 15.5V16a1 1 0 0 0 1 1h1v2.5a1.5 1.5 0 0 0 3 0V17h6v2.5a1.5 1.5 0 0 0 3 0V17h1a1 1 0 0 0 1-1v-.5a7.5 7.5 0 0 0-2.4-6zM9 13.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm6 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg>
           Android
-        </a>
+        </button>
       </div>
+      <p class="status" id="androidStatus"></p>
       <div class="guide" id="g-ios">
         <ol>
           <li>Öffne die Web-App in <strong>Safari</strong>.</li>
@@ -101,19 +113,36 @@
         <h3>Verantwortlich für den Inhalt</h3>
         <p>Matteo Elias Neumann (§ 18 Abs. 2 MStV)</p>
         <h3>Haftung für Inhalte</h3>
-        <p>Die Inhalte wurden mit Sorgfalt erstellt. Für Richtigkeit, Vollständigkeit und Aktualität – insbesondere von Berechnungs-, Umrechnungs-, Übersetzungs- und Wechselkurs-Ergebnissen – wird keine Gewähr übernommen.</p>
+        <p>Die Inhalte wurden mit Sorgfalt erstellt. Für Richtigkeit, Vollständigkeit und Aktualität wird keine Gewähr übernommen.</p>
         <h3>Haftung für Dienste Dritter</h3>
         <p>Die App nutzt externe Dienste. Auf deren Inhalte und Verfügbarkeit hat der Betreiber keinen Einfluss.</p>
         <h3>Urheberrecht</h3>
-        <p>Inhalte und Werke unterliegen dem deutschen Urheberrecht. Schriftarten: Schibsted Grotesk und IBM Plex Mono (SIL Open Font License).</p>
+        <p>Inhalte und Werke unterliegen dem deutschen Urheberrecht.</p>
       </div>
     </div>
   </div>
 
   <script>
+    const APP = 'https://mgrafvonhansberg-web.github.io/Shortcut-Plus/';
     const $ = id => document.getElementById(id);
     const open = id => $(id).classList.add('on');
     const close = id => $(id).classList.remove('on');
+
+    /* Same mechanism as Settings → Install app */
+    let deferredInstall = null;
+
+    window.addEventListener('beforeinstallprompt', function (e) {
+      e.preventDefault();
+      deferredInstall = e;
+      const s = $('androidStatus');
+      if (s) s.textContent = 'Bereit zur Installation';
+    });
+
+    window.addEventListener('appinstalled', function () {
+      deferredInstall = null;
+      const s = $('androidStatus');
+      if (s) s.textContent = 'Installiert';
+    });
 
     $('go').onclick = () => open('m');
     $('x').onclick = () => close('m');
@@ -123,8 +152,48 @@
     $('impX').onclick = () => close('impM');
     $('impM').onclick = e => { if (e.target === $('impM')) close('impM'); };
 
-    document.querySelector('[data-p="ios"]').onclick = () => {
+    $('btnIos').onclick = () => {
       $('g-ios').classList.add('on');
+      $('androidStatus').textContent = '';
+    };
+
+    $('btnAndroid').onclick = function () {
+      $('g-ios').classList.remove('on');
+      const s = $('androidStatus');
+
+      /* 1) Native install dialog — same as Settings */
+      if (deferredInstall) {
+        s.textContent = 'Install-Dialog…';
+        deferredInstall.prompt();
+        deferredInstall.userChoice.then(function (choice) {
+          deferredInstall = null;
+          if (choice && choice.outcome === 'accepted') {
+            s.textContent = 'Installiert';
+          } else {
+            s.textContent = 'Abgebrochen – du kannst es erneut versuchen';
+          }
+        }).catch(function () {
+          s.textContent = 'Bitte Chrome-Menü ⋮ → App installieren';
+        });
+        return;
+      }
+
+      /* 2) Event not ready yet: wait briefly, then prompt or fallback */
+      s.textContent = 'Vorbereitung…';
+      var n = 0;
+      var t = setInterval(function () {
+        n++;
+        if (deferredInstall) {
+          clearInterval(t);
+          $('btnAndroid').click();
+          return;
+        }
+        if (n >= 10) {
+          clearInterval(t);
+          s.textContent = 'Öffne App – dort Installieren tippen (wie in den Einstellungen)';
+          location.href = APP + '?install=1';
+        }
+      }, 300);
     };
   </script>
 </body>
