@@ -36,8 +36,8 @@
       transition:transform .18s ease,box-shadow .18s ease;
     }
     .btn:active{transform:scale(.97);box-shadow:0 6px 18px rgba(10,132,255,.28)}
+    .btn:disabled{opacity:.7;cursor:default;transform:none}
 
-    /* Unavailable message instead of the button */
     .unavailable{
       margin-top:28px;
       min-height:54px;
@@ -53,10 +53,29 @@
       line-height:1.4;
     }
 
+    .status{
+      margin-top:14px;
+      font-size:14px;
+      color:var(--muted);
+      min-height:22px;
+      text-align:center;
+      opacity:0;
+      transform:translateY(6px);
+      transition:opacity .25s ease,transform .25s ease;
+    }
+    .status.show{
+      opacity:1;
+      transform:translateY(0);
+    }
+    .status.error{
+      color:#FF453A;
+      font-weight:600;
+    }
+
     .foot{position:fixed;left:0;right:0;bottom:0;z-index:3;padding:0 20px calc(16px + env(safe-area-inset-bottom));text-align:center}
     .foot a{font-size:12px;font-weight:500;color:var(--foot);text-decoration:none}
 
-    /* Modal Animation */
+    /* Legal Modal only */
     .modal{
       position:fixed;inset:0;z-index:20;
       display:flex;align-items:center;justify-content:center;
@@ -115,38 +134,6 @@
     .tag{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--btn);text-align:center}
     .panel h2{font-size:22px;font-weight:800;text-align:center;margin:6px 0 18px}
 
-    .list{display:flex;flex-direction:column;gap:10px}
-    .row{
-      height:54px;width:100%;border:0;border-radius:14px;cursor:pointer;
-      display:flex;align-items:center;justify-content:center;gap:10px;
-      font:inherit;font-size:17px;font-weight:700;color:#fff;
-      background:var(--btn);box-shadow:0 6px 20px rgba(10,132,255,.24);
-      text-decoration:none;
-      opacity:0;
-      transform:translateY(12px);
-      transition:transform .22s ease,box-shadow .22s ease,opacity .3s ease;
-    }
-    .modal.on .row{
-      opacity:1;
-      transform:translateY(0);
-      transition-delay:.1s;
-    }
-    .row:active{transform:scale(.97);box-shadow:0 3px 12px rgba(10,132,255,.2)}
-    .row svg{width:22px;height:22px;fill:currentColor}
-
-    .status{
-      margin-top:14px;font-size:14px;color:var(--muted);min-height:22px;text-align:center;
-      opacity:0;transform:translateY(6px);
-      transition:opacity .25s ease,transform .25s ease;
-    }
-    .status.show{
-      opacity:1;transform:translateY(0);
-    }
-    .status.error{
-      color:#FF453A;
-      font-weight:600;
-    }
-
     .legal-body{font-size:13px;line-height:1.55;color:var(--muted);text-align:left}
     .legal-body h3{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin:16px 0 6px}
     .legal-body h3:first-child{margin-top:0}
@@ -169,30 +156,16 @@
     <h1>Shortcut Plus</h1>
     <p class="sub">Everyday tools in one app – please install to continue.</p>
 
-    <!-- Either the Install button OR the unavailable text -->
     <div id="actionArea">
       <button type="button" class="btn" id="go">Install</button>
     </div>
+
+    <p class="status" id="status"></p>
   </div>
 
   <div class="foot"><a href="#" id="imp">Legal Notice</a></div>
 
-  <!-- Install Modal (only for iOS / Android) -->
-  <div class="modal" id="m">
-    <div class="panel">
-      <button type="button" class="bar" id="x" aria-label="Close"></button>
-      <p class="tag">Shortcut Plus</p>
-      <h2>Install App</h2>
-
-      <div class="list" id="installList">
-        <!-- Single Install button injected by JS -->
-      </div>
-
-      <p class="status" id="status"></p>
-    </div>
-  </div>
-
-  <!-- Legal Modal -->
+  <!-- Legal Modal only -->
   <div class="modal" id="impM">
     <div class="panel">
       <button type="button" class="bar" id="impX" aria-label="Close"></button>
@@ -219,14 +192,11 @@
     const open = id => $(id).classList.add('on');
     const close = id => $(id).classList.remove('on');
 
-    // ---- Platform Detection ----
     function detectPlatform() {
       const ua = navigator.userAgent || navigator.vendor || window.opera;
-      // iOS (incl. iPad on iOS 13+)
       if (/iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) {
         return 'ios';
       }
-      // Android
       if (/android/i.test(ua)) {
         return 'android';
       }
@@ -236,71 +206,51 @@
     const platform = detectPlatform();
     let deferredInstall = null;
 
-    // ---- Main page: replace Install button if not supported ----
+    function showStatus(text, isError) {
+      const s = $('status');
+      s.textContent = text;
+      s.classList.add('show');
+      if (isError) s.classList.add('error');
+      else s.classList.remove('error');
+    }
+
     function setupMainAction() {
       const area = $('actionArea');
 
+      // Not supported → replace button with message
       if (platform === 'other') {
         area.innerHTML = `<div class="unavailable">App for this device not available</div>`;
         return;
       }
 
-      // Supported → keep the Install button
       const btn = $('go');
-      btn.onclick = () => {
-        buildInstallUI();
-        open('m');
-      };
-    }
 
-    // ---- Modal content ----
-    function buildInstallUI() {
-      const list = $('installList');
-      list.innerHTML = '';
-      const s = $('status');
-      s.textContent = '';
-      s.classList.remove('show', 'error');
-
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'row';
-      btn.id = 'btnInstall';
-      btn.innerHTML = `
-        <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
-          <path d="M12 2a1 1 0 0 1 1 1v10.59l3.3-3.3a1 1 0 1 1 1.4 1.42l-5 5a1 1 0 0 1-1.4 0l-5-5a1 1 0 1 1 1.4-1.42L11 13.59V3a1 1 0 0 1 1-1zM5 18a1 1 0 0 1 1 1v1h12v-1a1 1 0 1 1 2 0v2a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-2a1 1 0 0 1 1-1z"/>
-        </svg>
-        Install
-      `;
-      list.appendChild(btn);
-
-      btn.onclick = () => {
-        s.classList.add('show');
-        s.classList.remove('error');
-
+      btn.onclick = function () {
+        // iOS
         if (platform === 'ios') {
-          s.textContent = 'Not yet available';
-          s.classList.add('error');
+          showStatus('Not yet available', true);
           return;
         }
 
         // Android
         if (deferredInstall) {
-          s.textContent = 'Opening install dialog…';
+          showStatus('Opening install dialog…');
           deferredInstall.prompt();
           deferredInstall.userChoice.then(function (choice) {
             deferredInstall = null;
             if (choice && choice.outcome === 'accepted') {
-              s.textContent = 'Installed';
+              showStatus('Installed');
             } else {
-              s.textContent = 'Cancelled – you can try again';
+              showStatus('Cancelled – you can try again');
             }
           }).catch(function () {
-            s.textContent = 'Please use Chrome menu ⋮ → Install app';
+            showStatus('Please use Chrome menu ⋮ → Install app');
           });
           return;
         }
 
-        s.textContent = 'Preparing…';
+        // Wait briefly for beforeinstallprompt
+        showStatus('Preparing…');
         let n = 0;
         const t = setInterval(function () {
           n++;
@@ -311,14 +261,13 @@
           }
           if (n >= 10) {
             clearInterval(t);
-            s.textContent = 'Opening app – tap Install there (same as in Settings)';
+            showStatus('Opening app – tap Install there (same as in Settings)');
             location.href = APP + '?install=1';
           }
         }, 300);
       };
     }
 
-    // ---- Events ----
     window.addEventListener('beforeinstallprompt', function (e) {
       e.preventDefault();
       deferredInstall = e;
@@ -326,22 +275,14 @@
 
     window.addEventListener('appinstalled', function () {
       deferredInstall = null;
-      const s = $('status');
-      if (s) {
-        s.textContent = 'Installed';
-        s.classList.add('show');
-        s.classList.remove('error');
-      }
+      showStatus('Installed');
     });
 
-    $('x').onclick = () => close('m');
-    $('m').onclick = e => { if (e.target === $('m')) close('m'); };
-
+    // Legal only
     $('imp').onclick = e => { e.preventDefault(); open('impM'); };
     $('impX').onclick = () => close('impM');
     $('impM').onclick = e => { if (e.target === $('impM')) close('impM'); };
 
-    // Run on load
     setupMainAction();
   </script>
 </body>
