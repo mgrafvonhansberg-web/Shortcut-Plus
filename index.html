@@ -1978,7 +1978,7 @@ html[data-design="android"] .tm-pad button{
 footer[hidden], footer.tool-hidden{display:none !important;}
 
 
-#orientGuard{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;flex-direction:column;gap:20px;padding:28px 24px;text-align:center;color:#fff;font-family:"Schibsted Grotesk",system-ui,-apple-system,sans-serif;background:rgba(0,0,0,.58);-webkit-backdrop-filter:blur(64px) saturate(1.25);backdrop-filter:blur(64px) saturate(1.25)}html.og-on #orientGuard{display:flex}html.og-on .phone-frame{filter:blur(36px);pointer-events:none;user-select:none;-webkit-user-select:none}#orientGuard .og-icon{width:140px;height:140px;display:grid;place-items:center;margin:4px 0 2px}#orientGuard .og-icon svg{width:120px;height:120px;overflow:visible;color:#fff}#orientGuard .og-icon svg *{fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}#orientGuard .og-icon svg .og-fill{fill:currentColor;stroke:none}#orientGuard .og-device{transform-box:fill-box;transform-origin:center center;animation:ogRot 2.6s cubic-bezier(.4,.05,.2,1) infinite}#orientGuard b{font-size:21px;font-weight:700;letter-spacing:-.02em}#orientGuard p{font-size:14px;opacity:.88;max-width:300px;line-height:1.45;margin:0}#orientGuard .og-device-name{display:inline-block;margin-top:2px;font-size:12.5px;font-weight:600;opacity:.7;letter-spacing:.02em}@keyframes ogRot{0%,14%{transform:rotate(-90deg)}58%,100%{transform:rotate(0deg)}}
+#orientGuard{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;flex-direction:column;gap:20px;padding:28px 24px;text-align:center;color:#fff;font-family:"Schibsted Grotesk",system-ui,-apple-system,sans-serif;background:rgba(0,0,0,.58);-webkit-backdrop-filter:blur(64px) saturate(1.25);backdrop-filter:blur(64px) saturate(1.25)}html.og-on #orientGuard{display:flex}html.og-on .phone-frame{filter:blur(36px);pointer-events:none;user-select:none;-webkit-user-select:none}#orientGuard .og-icon{width:140px;height:140px;display:grid;place-items:center;margin:4px 0 2px}#orientGuard .og-icon svg{width:120px;height:120px;overflow:visible;color:#fff}#orientGuard .og-icon svg *{fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}#orientGuard .og-icon svg .og-fill{fill:currentColor;stroke:none}#orientGuard .og-device{transform-box:fill-box;transform-origin:center center;animation:ogRot 2.6s cubic-bezier(.4,.05,.2,1) infinite}#orientGuard b{font-size:21px;font-weight:700;letter-spacing:-.02em}#orientGuard p{font-size:14px;opacity:.88;max-width:300px;line-height:1.45;margin:0}#orientGuard .og-device-name{display:none!important}@keyframes ogRot{0%,14%{transform:rotate(-90deg)}58%,100%{transform:rotate(0deg)}}
 
 /* ---------- Footer: compact pill (hug buttons, readable size) ---------- */
 :root{
@@ -8408,8 +8408,15 @@ function bindSwipe(el, onSwipe, opts){
 /* Body / tool content: swipe between sub-tools */
 bindSwipe(document.querySelector('.phone-frame'),function(delta){
   if($('screen').hidden) return;
+  /* delta < 0 = Finger nach rechts → zurück zum Start */
+  if(delta < 0){
+    showHome();
+    try{if(navigator.vibrate) navigator.vibrate(8);}catch(e){}
+    return;
+  }
+  /* Finger nach links → nächster Unter-Tab (falls vorhanden) */
   switchToolTab(delta);
-},{ignore:function(e){ return !!(e.target.closest('footer')||e.target.closest('.calc-grid')||e.target.closest('.sw-pad')||e.target.closest('.tm-pad')||e.target.closest('input[type=range]')); }});
+},{ignore:function(e){ return !!(e.target.closest('footer')||e.target.closest('input[type=range]')||e.target.closest('input')||e.target.closest('textarea')||e.target.closest('select')); }});
 /* Footer: swipe Home ↔ Settings */
 bindSwipe(document.querySelector('footer'),function(delta){
   switchFooter(delta);
@@ -8694,16 +8701,12 @@ document.addEventListener('click',function(e){
       return '<svg viewBox="0 0 100 100" aria-hidden="true">' +
         '<g class="og-device">' +
         '<rect x="34" y="14" width="32" height="72" rx="7"/>' +
-        '<rect class="og-fill" x="42" y="18.5" width="16" height="5.5" rx="2.75"/>' +
-        '<rect class="og-fill" x="44" y="80" width="12" height="2.2" rx="1.1" opacity=".7"/>' +
         '</g></svg>';
     }
     function svgAndroid() {
       return '<svg viewBox="0 0 100 100" aria-hidden="true">' +
         '<g class="og-device">' +
         '<rect x="34" y="14" width="32" height="72" rx="6"/>' +
-        '<circle class="og-fill" cx="50" cy="21" r="2.3"/>' +
-        '<rect class="og-fill" x="44" y="80.5" width="12" height="1.8" rx="0.9" opacity=".55"/>' +
         '</g></svg>';
     }
     function svgTablet() {
@@ -8720,7 +8723,7 @@ document.addEventListener('click',function(e){
       else if (info.brand === 'iphone') html = svgIPhone();
       else html = svgAndroid();
       iconWrap.innerHTML = html;
-      if (nameEl) nameEl.textContent = info.label;
+      if (nameEl) { nameEl.textContent = ""; nameEl.style.display = "none"; }
     }
 
     function check() {
