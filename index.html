@@ -35,7 +35,7 @@
     orientation:'any',
     background_color:'#F2F2F7',
     theme_color:'#F2F2F7',
-    lang:'de',
+    lang:'en',
     icons:[
       {src:HOME+'icons/icon-192.png', sizes:'192x192', type:'image/png', purpose:'any'},
       {src:HOME+'icons/icon-512.png', sizes:'512x512', type:'image/png', purpose:'any'},
@@ -3413,7 +3413,7 @@ html[data-theme="dark"] .apple-numpad button.ghost-k{
           </div>
           <div class="sub-s-actions">
             <button type="button" class="btn" id="btnSubPlans" data-i18n="set.sub_plans">Manage unlock</button>
-            <button type="button" class="btn ghost" id="btnStartTrialSettings" data-i18n="set.sub_start" hidden>Kostenlos testen · 3 Tage</button>
+            <button type="button" class="btn ghost" id="btnStartTrialSettings" data-i18n="set.sub_start" hidden>Start free · 3 days</button>
           </div>
         </div>
         <div class="setting-card">
@@ -3518,7 +3518,7 @@ function defaults(){
     zufallHist:[],
     dbHist:[],
     fx:{},
-    uiLang:null,
+    uiLang:'en',
     locAsked:false,
     locCountry:'',
     locLang:'',
@@ -3635,7 +3635,7 @@ var GATE_RECHECK_MS = 24*60*60*1000;
 var GATE_GRACE_MS = 7*24*60*60*1000;
 var licBusy = false;
 
-function lsDe(){ return currentUiLang()==='de'; }
+function lsDe(){ return false; }
 function lsT(de,en){ return lsDe()?de:en; }
 function setLicMsg(m){ var e=document.getElementById('licMsg'); if(e) e.textContent=m||''; var s=document.getElementById('settingsLicMsg'); if(s) s.textContent=m||''; }
 
@@ -3941,7 +3941,7 @@ function showCancelModal(){
   document.querySelectorAll('#cancelModal [data-i18n]').forEach(function(n){
     var k=n.getAttribute('data-i18n'); if(k) n.textContent=t(k);
   });
-  /* Primary: re-enter unlock code (one-time purchase, no subscription portal) */
+  /* Primary: re-enter unlock code (code unlock, no subscription portal) */
   var a = document.getElementById('btnCancelOpen');
   if(a){
     a.onclick = function(e){
@@ -4217,7 +4217,7 @@ function tutorialBlocks(de){
     return {
       apple:[
         {t:'iPhone: Back Tap', s:'Einstellungen → Bedienungshilfen → Tippen → <b>Tippen auf die Rückseite</b> → Doppeltippen oder Dreifachtippen → Kurzbefehl oder App wählen.', u:'Zwei- oder dreimal auf die Rückseite des iPhones tippen.'},
-        {t:'iPhone: Action Button (15 Pro / 16)', s:'Einstellungen → <b>Action Button</b> → zu <b>Kurzbefehl</b> wischen → gewünschte Funktion oder App wählen.', u:'Action Button links am Gerät gedrückt halten.'}
+        {t:'iPhone: Action Button (15 Pro / 16)', s:'Settings → <b>Action Button</b> → choose a <b>Shortcut</b> → gewünschte Funktion oder App wählen.', u:'Action Button links am Gerät gedrückt halten.'}
       ],
       samsung:[
         {t:'Samsung Galaxy: Seitentaste', s:'Einstellungen → Erweiterte Funktionen → <b>Seitentaste</b> → „Doppelt drücken“ → <b>App öffnen</b> und App wählen.', u:'Power-Taste zweimal kurz drücken.'}
@@ -5467,13 +5467,13 @@ var UI_EN = {
   "set.sub_countdown": "Trial ends in {0}",
   "pay.badge": "Keep it ad-free",
   "pay.title": "Unlock forever",
-  "pay.text": "Your trial ended. Unlock everything forever for €0.27 once — no subscription.",
+  "pay.text": "Your trial ended. Unlock everything forever with a code — no subscription.",
   "pay.monthly": "Monthly",
   "pay.yearly": "Yearly",
   "pay.lifetime": "Lifetime",
   "pay.per_month": "/ month",
   "pay.per_year": "/ year",
-  "pay.once": " one-time",
+  "pay.once": "",
   "pay.popular": "Most popular",
     "pay.subscribe": "Unlock now",
   "pay.choose_mini": "Subscribe",
@@ -5489,7 +5489,7 @@ var UI_EN = {
   "pay.cancel_open": "Enter code again",
   "pay.continue": "Choose plan",
   "pay.open_bmc": "Continue to secure checkout",
-  "pay.unlock": "I’ve paid — unlock now",
+  "pay.unlock": "I’ve unlocked — continue",
   "pay.pick": "Please select a plan",
   "pay.thanks": "Unlocked — thank you!",
   "pay.note_free": "Calculator · Time · Random — always free",
@@ -5502,19 +5502,19 @@ var UI_EN = {
   "pay.text": "Stay ad-free. Free tools stay free — upgrade only for more.",
 
   "pay.cancel_title": "Manage unlock",
-  "pay.cancel_heading": "One-time unlock",
-  "pay.cancel_fine": "No recurring billing · code works offline on this device",
+  "pay.cancel_heading": "Unlock",
+  "pay.cancel_fine": "Code works offline on this device",
   "pay.cancel_support": "Contact support",
-  "pay.cancel_text": "Shortcut Plus is a one-time unlock (€0.27) — no subscription. Re-enter your code anytime or email support.",
+  "pay.cancel_text": "Unlock with a code — no subscription. Re-enter your code anytime or email support.",
   "pay.cancel_open": "Enter code again",
   "pay.cancel_back": "Back",
   "pay.preview_text": "Current plans — overview:",
-  "pay.preview_foot": "One-time unlock · no recurring billing.",
+  "pay.preview_foot": "Unlock with a code · no account needed.",
   "welcome.badge": "3 days free · Ad-free",
   "welcome.title": "All tools. Zero ads.",
-  "welcome.text": "Try free for 3 days — then unlock forever for €0.27 once. No subscription.",
+  "welcome.text": "Try free for 3 days — then unlock forever with a code. No subscription.",
   "welcome.start": "Start free · 3 days",
-  "welcome.foot": "Unlock with a code · one-time · no account.",
+  "welcome.foot": "Unlock with a code · no account.",
 
 
   "set.tutorial": "TUTORIAL: SIDE KEY → APP",
@@ -5716,20 +5716,20 @@ var UI_DE = {
   "set.sub_countdown": "Testphase endet in {0}",
   "pay.badge": "Weiter werbefrei",
   "pay.title": "Freischalten",
-  "pay.text": "Testphase vorbei. Einmalig €0,27 — danach dauerhaft alle Tools, werbefrei.",
+  "pay.text": "Your trial ended. Unlock everything forever with a code — ad-free.",
   "pay.monthly": "Monatlich",
   "pay.yearly": "Jährlich",
   "pay.lifetime": "Dauerhaft",
   "pay.per_month": "/ Monat",
   "pay.per_year": "/ Jahr",
-  "pay.once": " einmalig",
+  "pay.once": "",
   "pay.popular": "Beliebteste Wahl",
     "pay.subscribe": "Jetzt freischalten",
   "pay.choose_mini": "Abonnieren",
   "pay.choose_basic": "Freischalten",
-  "pay.hint_plans": "Code eingeben und dauerhaft freischalten.",
+  "pay.hint_plans": "Enter your code to unlock forever.",
   "pay.code_title": "Gutscheincode eingeben",
-  "pay.code_lead": "Code eingeben und dauerhaft freischalten.",
+  "pay.code_lead": "Enter your code to unlock forever.",
   "pay.code_lead_plan": "Code für {0} eingeben.",
   "pay.code_label": "Gutscheincode",
   "pay.redeem": "Einlösen",
@@ -5739,7 +5739,7 @@ var UI_DE = {
   "pay.after_checkout": "Checkout abschließen, dann hier freischalten — oder Lizenzschlüssel eingeben.",
   "pay.continue": "Plan wählen",
   "pay.open_bmc": "Continue to secure checkout",
-  "pay.unlock": "Bezahlt — jetzt freischalten",
+  "pay.unlock": "Freigeschaltet — weiter",
   "pay.pick": "Bitte einen Plan wählen",
   "pay.thanks": "Freigeschaltet — danke!",
   "pay.note_free": "Rechner · Zeit · Zufall — immer gratis",
@@ -5752,17 +5752,17 @@ var UI_DE = {
   "pay.text": "Werbefrei bleiben. Gratis-Tools bleiben frei — Upgrade nur für mehr.",
 
   "pay.cancel_title": "Freischaltung verwalten",
-  "pay.cancel_heading": "Einmalige Freischaltung",
-  "pay.cancel_fine": "Keine laufenden Kosten · Code gilt offline auf diesem Gerät",
+  "pay.cancel_heading": "Freischaltung",
+  "pay.cancel_fine": "Code gilt offline auf diesem Gerät",
   "pay.cancel_support": "Support kontaktieren",
-  "pay.cancel_text": "Shortcut Plus ist eine einmalige Freischaltung (€0,27) — kein Abo. Code jederzeit erneut eingeben oder Support schreiben.",
+  "pay.cancel_text": "Mit Code freischalten — kein Abo. Code jederzeit erneut eingeben oder Support schreiben.",
   "pay.cancel_open": "Code erneut eingeben",
   "pay.cancel_back": "Zurück",
   "welcome.badge": "3 Tage gratis · Werbefrei",
   "welcome.title": "Alle Tools. Null Werbung.",
-  "welcome.text": "3 Tage testen — danach einmalig €0,27 und du hast alles dauerhaft. Kein Abo.",
+  "welcome.text": "Try free for 3 days — then unlock forever with a code. No subscription.",
   "welcome.start": "Gratis starten · 3 Tage",
-  "welcome.foot": "Mit Code freischalten · einmalig · kein Account.",
+  "welcome.foot": "Unlock with a code · no account.",
 
 
   "set.tutorial": "TUTORIAL: SEITENTASTE → APP",
@@ -5815,7 +5815,7 @@ var UI_DE = {
   "common.save_note": "Notiz speichern",
   "common.save_changes": "Änderungen speichern",
   "common.note_deleted": "Notiz gelöscht",
-  "common.please_enter": "Bitte zuerst etwas eingeben",
+  "common.please_enter": "Please enter something first",
   "common.password_copied": "Passwort kopiert",
   "common.strength": "Stärke",
   "common.weak": "Schwach",
@@ -5907,13 +5907,7 @@ var UI_TR = {"nav.home": "Home", "nav.settings": "Settings", "nav.back": "Back",
 var UI_RU = {"nav.home": "Home", "nav.settings": "Settings", "nav.back": "Back", "nav.app": "App", "w.rechner": "Calculator", "w.rechner.sub": "Scientific calculator", "w.zeit": "Time", "w.zeit.sub": "Stopwatch · Timer · Date", "w.uebersetzer": "Translate", "w.uebersetzer.sub": "Text · Live interpreter · 40+ languages", "w.bilder": "Image Edit", "w.bilder.sub": "Filters · Crop · Background", "w.finanzen": "Finance", "w.finanzen.sub": "Percent · Tax · Split · Currency", "w.tools": "Codes", "w.tools.sub": "QR · Barcode", "w.zufall": "Random", "w.zufall.sub": "Wheel · Coin flip", "w.dbmeter": "dB Meter", "w.dbmeter.sub": "Sound level · Spirit level", "set.title": "Settings", "set.appearance": "APPEARANCE", "set.system": "System", "set.dark": "Dark", "set.light": "Light", "set.sound": "SOUND & HAPTICS", "set.on": "On", "set.off": "Off", "set.install": "INSTALL", "set.install_btn": "Install app", "set.language": "LANGUAGE", "set.preferred": "Preferred language", "set.detect": "Detect from browser", "set.lang_hint": "Choose a language — all app texts will update.", "set.data": "DATA", "set.delete": "Delete all saved data", "set.legal": "LEGAL", "set.legal_notice": "Legal notice", "set.privacy": "Privacy", "set.info": "INFO", "set.info_body": "Shortcut — Codes (QR + Barcode) · Liquid Glass · some features need internet (Translate, QR, rates, fonts).", "set.tutorial": "TUTORIAL: SIDE KEY → APP", "set.data_cleared": "Data cleared", "set.confirm_delete": "Really delete all saved data?", "set.lang_ready": "Language: {0} · UI updated", "set.lang_fail": "Could not detect language", "set.lang_current": "Current: {0}. Translator: {1} → {2}.", "set.lang_none": "No language set yet. Choose one below or detect from browser.", "common.history": "History", "common.start": "Start", "common.stop": "Stop", "common.reset": "Reset", "common.resume": "Resume", "common.save": "Save", "common.cancel": "Cancel", "common.delete": "Delete", "common.edit": "Edit", "common.copy": "Copy", "common.copied": "Copied", "common.copy_fail": "Copy failed", "common.download": "Download", "common.from": "From", "common.to": "To", "common.value": "Value", "common.options": "Options", "common.content": "Content", "common.result": "Result", "common.ready": "Ready", "common.spin": "Spin", "common.flip": "Flip", "common.generate": "Generate new", "common.length": "Length", "common.characters": "characters", "common.minutes": "Minutes", "common.lap": "Lap", "common.laps": "Laps", "common.swap": "Swap", "common.convert": "Convert", "common.log": "Log", "common.speak": "Speak", "common.dictate": "Dictate", "common.translation": "Translation", "common.enter_text": "Enter text", "common.enter_value": "Enter value…", "common.enter_link": "Enter link or text…", "common.no_notes": "No notes.", "common.new_note": "New note", "common.edit_note": "Edit note", "common.save_note": "Save note", "common.save_changes": "Save changes", "common.note_deleted": "Note deleted", "common.please_enter": "Please enter something first", "common.password_copied": "Password copied", "common.strength": "Strength", "common.weak": "Weak", "common.medium": "Medium", "common.strong": "Strong", "common.very_strong": "Very strong", "common.bits": "bits", "common.pw_hint": "Without easily confused characters (l, I, O, 0, 1).", "common.at_least_one": "At least one character type required", "tab.stopwatch": "Stopwatch", "tab.timer": "Timer", "tab.date": "Date", "tab.wheel": "Wheel", "tab.coin": "Coin", "tab.qr": "QR", "tab.barcode": "Barcode", "tab.text": "Text", "tab.live": "Live", "tab.sound": "Sound", "tab.level": "Level", "tab.calc": "Percent", "tab.split": "Split", "tab.fx": "Currency", "tab.len": "Length", "tab.mass": "Mass", "tab.vol": "Volume", "tab.temp": "Temp", "tab.spd": "Speed", "tab.ruler": "Ruler", "calc.deg": "DEG", "calc.rad": "RAD", "zeit.date_range": "Date range", "zeit.weeks": "Weeks", "zeit.calendar": "Calendar", "zeit.weekday": "Weekday of “To”", "zeit.day": "day", "zeit.days": "days", "zeit.to_before": "“To” is before “From”.", "ruler.hint": "Align the edge with the screen edge · scale in cm", "coin.heads": "Heads", "coin.tails": "Tails", "wheel.spin": "Spin!", "wheel.placeholder": "e.g. Yes, No, Maybe", "db.sound_level": "Sound level", "db.peak": "Peak", "db.hint_start": "Relative level (not calibrated SPL). Start and allow microphone access.", "db.quiet": "Quiet / silence", "db.soft": "Soft speech / quiet room", "db.normal": "Normal conversation", "db.loud": "Loud / music nearby", "db.very_loud": "Very loud – protect your hearing", "db.mic_denied": "Microphone permission denied", "db.mic_unsupported": "Microphone not supported", "db.nothing_log": "Nothing to log", "level.title": "Spirit level", "level.tap": "Tap Start and allow motion access", "level.hold": "Level · hold steady", "level.almost": "Almost level", "level.left": "Tilt left", "level.right": "Tilt right", "level.stopped": "Stopped", "level.denied": "Motion permission denied", "level.failed": "Motion permission failed", "level.unsupported": "Orientation sensor not supported", "level.not_supported": "Not supported on this device", "level.hint": "Hold the phone flat or upright. Green when within ±1.5°.", "level.pitch": "Pitch (β)", "level.roll": "Roll (γ)", "level.move": "Move phone to level…", "trans.source": "Source language", "trans.target": "Target language", "trans.person_a": "Person A", "trans.person_b": "Person B", "qr.text_or_link": "Text or link", "fin.percent": "Percent", "fin.tax": "Tax", "fin.split_bill": "Split bill", "fin.currency": "Currency", "unit.align": "Align the edge with the screen edge · scale in cm"};
 var UI_PACKS = { en: UI_EN, de: UI_DE, fr: UI_FR, es: UI_ES, it: UI_IT, pl: UI_PL, nl: UI_NL, pt: UI_PT, tr: UI_TR, ru: UI_RU };
 
-function currentUiLang(){
-  var l = (P && P.uiLang) || (P && P.locLang) || 'en';
-  l = String(l||'en').toLowerCase().replace('_','-').split('-')[0];
-  if(l==='nb'||l==='nn') l='no';
-  if(!l || l.length!==2) l='en';
-  return l;
-}
+function currentUiLang(){ return 'en'; }
 function t(key){
   var lang = currentUiLang();
   if(lang==='en'){
@@ -6146,6 +6140,8 @@ function detectLocation(force, silent){
   updateLocStatus();
 }
 function maybeAutoDetectLang(){
+  if(!P.uiLang) P.uiLang = 'en';
+  if(!P.locLang) P.locLang = 'en';
   if(P.uiLang || P.locLang){ updateLocStatus(); applyUiLang(); return; }
   setTimeout(function(){ detectLocation(false, true); }, 300);
 }
@@ -6392,7 +6388,7 @@ function makeBarcode(){
     else { modules=modulesFromC39(s); label=s; }
   }else if(fmt==='ean13'){
     var d=ean13Encode(text);
-    if(!d) err='Bitte 12 oder 13 Ziffern eingeben (Produktnummer).';
+    if(!d) err='Please enter 12 or 13 digits (product number).';
     else { modules=modulesFromEAN13(d); label=d; }
   }
   if(err||!modules){
@@ -8429,7 +8425,9 @@ setInterval(function(){
   }catch(e){}
 }, 2000);
  applyTheme(P.theme); applySound();
-if(P.uiLang){ try{ document.documentElement.lang=P.uiLang; }catch(e){} }
+P.uiLang = P.uiLang || 'en';
+P.locLang = P.locLang || 'en';
+try{ document.documentElement.lang='en'; }catch(e){}
 applyUiLang();
 updateLocStatus();
 showHome();
@@ -8579,7 +8577,7 @@ document.addEventListener('click',function(e){
           clearInterval(t);
           if(!deferredInstall){
             showInstallCard();
-            try{toast('Tippe auf „Installieren“ oder Menü ⋮ → App installieren');}catch(e){}
+            try{toast('Tap Install or Chrome menu ⋮ → Install app');}catch(e){}
           }
         }
       },400);
@@ -8729,13 +8727,8 @@ document.addEventListener('click',function(e){
       if (!block) return;
       var info = detectDevice();
       setDeviceVisual(info);
-      if (de) {
-        title.textContent = 'Bitte ' + info.label + ' drehen';
-        text.textContent = 'Shortcut Plus ist nur im Hochformat nutzbar.';
-      } else {
-        title.textContent = 'Please rotate your ' + info.label;
-        text.textContent = 'Shortcut Plus works in portrait mode only.';
-      }
+      title.textContent = 'Please rotate your ' + info.label;
+      text.textContent = 'Shortcut Plus works in portrait mode only.';
     }
 
     window.addEventListener('resize', check);
@@ -8756,23 +8749,23 @@ document.addEventListener('click',function(e){
     <div class="sub-handle" aria-hidden="true"></div>
     <p class="sub-kicker" data-i18n="welcome.badge">3 days free · Ad-free</p>
     <h2 class="sub-title" data-i18n="welcome.title">All tools. Zero ads.</h2>
-    <p class="sub-lead" data-i18n="welcome.text">3 Tage testen — danach einmalig €0,27 und du hast alles dauerhaft. Kein Abo.</p>
+    <p class="sub-lead" data-i18n="welcome.text">Try free for 3 days — then unlock forever with a code. No subscription.</p>
     <div class="price-stack single-plan">
 
       <div class="price-card price-card-rec">
         <div class="price-card-badge">Lifetime</div>
-        <h3>Basic</h3>
-        <div class="price-amount">€0,27<small>einmalig · kein Abo</small></div>
+        <h3>Plus</h3>
+        <div class="price-amount">Pl<small></small></div>
         <ul class="price-feats">
-          <li>Alle Tools freigeschaltet</li>
-          <li>Dauerhaft werbefrei</li>
-          <li>Kein Account nötig</li>
-          <li>Einmal zahlen, für immer nutzen</li>
+          <li>All tools unlocked</li>
+          <li>Permanently ad-free</li>
+          <li>No account needed</li>
+          <li>Unlock once, use forever</li>
         </ul>
       </div>
     </div>
-    <button type="button" class="btn sub-cta" id="btnStartTrial" data-i18n="welcome.start">Gratis starten · 3 Tage</button>
-    <p class="sub-fine" data-i18n="welcome.foot">Mit Code freischalten · einmalig · kein Account.</p>
+    <button type="button" class="btn sub-cta" id="btnStartTrial" data-i18n="welcome.start">Start free · 3 days</button>
+    <p class="sub-fine" data-i18n="welcome.foot">Unlock with a code · no account.</p>
   </div>
 </div>
 
@@ -8780,28 +8773,28 @@ document.addEventListener('click',function(e){
   <div class="sub-sheet">
     <div class="sub-handle" aria-hidden="true"></div>
     <p class="sub-kicker danger" data-i18n="pay.badge">Trial ended</p>
-    <h2 class="sub-title" data-i18n="pay.title">Freischalten</h2>
-    <p class="sub-lead" data-i18n="pay.text">Testphase vorbei. Einmalig €0,27 — danach dauerhaft alle Tools, werbefrei.</p>
+    <h2 class="sub-title" data-i18n="pay.title">Unlock</h2>
+    <p class="sub-lead" data-i18n="pay.text">Your trial ended. Unlock everything forever with a code — ad-free.</p>
         <div class="price-stack single-plan" id="payPlanList">
       <button type="button" class="price-card price-card-rec" data-plan="plus_m" aria-pressed="true">
         <div class="price-card-badge">Lifetime</div>
-        <h3>Basic</h3>
-        <div class="price-amount">€0,27<small>einmalig · kein Abo</small></div>
+        <h3>Plus</h3>
+        <div class="price-amount">Plus<small></small></div>
         <ul class="price-feats">
-          <li>Alle Tools freigeschaltet</li>
-          <li>Dauerhaft werbefrei</li>
-          <li>Kein Account nötig</li>
-          <li>Einmal zahlen, für immer nutzen</li>
+          <li>All tools unlocked</li>
+          <li>Permanently ad-free</li>
+          <li>No account needed</li>
+          <li>Unlock once, use forever</li>
         </ul>
       </button>
     </div>
     <div class="sub-actions" id="planStep">
-      <button type="button" class="btn sub-cta" id="btnPayContinue" data-i18n="pay.subscribe">Jetzt freischalten</button>
-      <p class="sub-fine" id="payCheckoutHint" data-i18n="pay.hint_plans">Code eingeben und dauerhaft freischalten.</p>
+      <button type="button" class="btn sub-cta" id="btnPayContinue" data-i18n="pay.subscribe">Unlock now</button>
+      <p class="sub-fine" id="payCheckoutHint" data-i18n="pay.hint_plans">Enter your code to unlock forever.</p>
     </div>
     <div id="codeStep">
-      <p class="code-step-title" data-i18n="pay.code_title">Code eingeben</p>
-      <p class="code-step-lead" id="codeStepLead" data-i18n="pay.code_lead">Code eingeben und dauerhaft freischalten.</p>
+      <p class="code-step-title" data-i18n="pay.code_title">Enter voucher code</p>
+      <p class="code-step-lead" id="codeStepLead" data-i18n="pay.code_lead">Enter your code to unlock forever.</p>
       <div class="pay-license" style="margin-top:0">
         <label for="licenseKeyIn" data-i18n="pay.code_label">Voucher code</label>
         <div class="pay-license-row">
@@ -8810,7 +8803,7 @@ document.addEventListener('click',function(e){
         </div>
       </div>
       <p class="sub-fine" id="licMsg" style="min-height:16px;margin-top:8px"></p>
-      <button type="button" class="btn ghost code-step-back" id="btnCodeBack" data-i18n="pay.back_plans">Zurück</button>
+      <button type="button" class="btn ghost code-step-back" id="btnCodeBack" data-i18n="pay.back_plans">Back</button>
     </div>
   </div>
 </div>
@@ -8819,13 +8812,13 @@ document.addEventListener('click',function(e){
   <div class="sub-sheet">
     <button type="button" class="sub-handle" id="btnCancelDismiss" data-i18n-aria="pay.cancel_back" aria-label="Close"></button>
     <p class="sub-kicker" data-i18n="pay.cancel_title">Manage unlock</p>
-    <h2 class="sub-title" data-i18n="pay.cancel_heading">One-time unlock</h2>
-    <p class="sub-lead" data-i18n="pay.cancel_text">Shortcut Plus is a one-time unlock (€0.27) — no subscription. Re-enter your code anytime or email support.</p>
+    <h2 class="sub-title" data-i18n="pay.cancel_heading">Unlock</h2>
+    <p class="sub-lead" data-i18n="pay.cancel_text">Unlock with a code — no subscription. Re-enter your code anytime or email support.</p>
     <div class="sub-actions" style="margin-top:8px">
       <button type="button" class="btn sub-cta" id="btnCancelOpen" data-i18n="pay.cancel_open">Enter code again</button>
       <a class="btn ghost sub-secondary" id="btnCancelChange" data-i18n="pay.cancel_support" href="mailto:Shortcut@info.com" style="text-align:center;text-decoration:none;line-height:48px">Contact support</a>
     </div>
-    <p class="sub-fine" data-i18n="pay.cancel_fine">No recurring billing · code works offline on this device</p>
+    <p class="sub-fine" data-i18n="pay.cancel_fine">Code works offline on this device</p>
   </div>
 </div>
 
@@ -8862,7 +8855,7 @@ document.addEventListener('click',function(e){
       orientation:'any',
       background_color:'#F2F2F7',
       theme_color:'#0071E3',
-      lang:'de',
+      lang:'en',
       icons:[
         {src:ICON192, sizes:'192x192', type:'image/png', purpose:'any'},
         {src:ICON512, sizes:'512x512', type:'image/png', purpose:'any'},
@@ -8910,13 +8903,13 @@ document.addEventListener('click',function(e){
     <div style="display:flex;gap:12px;align-items:center;margin-bottom:14px">
       <img src="icons/icon-192.png" width="48" height="48" alt="" style="width:48px;height:48px;border-radius:12px;object-fit:cover;flex-shrink:0">
       <div>
-        <div style="font-weight:800;font-size:17px">Shortcut Plus installieren</div>
-        <div style="font-size:13px;color:#6E6E73;margin-top:2px">Wie in den Einstellungen – ein Tipp genügt</div>
+        <div style="font-weight:800;font-size:17px">Install Shortcut Plus</div>
+        <div style="font-size:13px;color:#6E6E73;margin-top:2px">Same as in Settings — one tap is enough</div>
       </div>
     </div>
-    <button type="button" id="pwaInstallNow" style="width:100%;height:48px;border:0;border-radius:12px;background:#0A84FF;color:#fff;font-size:16px;font-weight:700;cursor:pointer">Installieren</button>
-    <button type="button" id="pwaInstallLater" style="width:100%;height:44px;border:0;border-radius:12px;background:transparent;color:#6E6E73;font-size:14px;font-weight:600;cursor:pointer;margin-top:6px">Später</button>
-    <p id="pwaInstallHint" style="display:none;margin:10px 0 0;font-size:13px;line-height:1.45;color:#6E6E73;text-align:center">Falls kein Dialog kommt: Einstellungen → Install app, oder Chrome <b>⋮</b> → <b>App installieren</b></p>
+    <button type="button" id="pwaInstallNow" style="width:100%;height:48px;border:0;border-radius:12px;background:#0A84FF;color:#fff;font-size:16px;font-weight:700;cursor:pointer">Install</button>
+    <button type="button" id="pwaInstallLater" style="width:100%;height:44px;border:0;border-radius:12px;background:transparent;color:#6E6E73;font-size:14px;font-weight:600;cursor:pointer;margin-top:6px">Later</button>
+    <p id="pwaInstallHint" style="display:none;margin:10px 0 0;font-size:13px;line-height:1.45;color:#6E6E73;text-align:center">If no dialog appears: Settings → Install app, or Chrome <b>⋮</b> → <b>Install app</b></p>
   </div>
 </div>
 <script>
@@ -8974,7 +8967,7 @@ document.addEventListener('click',function(e){
     var real=document.getElementById('installBtn');
     if(real){ real.click(); return; }
     if(hint) hint.style.display='block';
-    try{ if(typeof toast==='function') toast('Einstellungen → Install app'); }catch(e){}
+    try{ if(typeof toast==='function') toast('Settings → Install app'); }catch(e){}
   }
 
   var btn=document.getElementById('pwaInstallNow');
