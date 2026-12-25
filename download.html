@@ -1,17 +1,16 @@
 <!doctype html>
-<html lang="de">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#F2F2F7" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0B0C10" media="(prefers-color-scheme: dark)">
-  <title>Shortcut Plus – Installieren</title>
+  <title>Shortcut Plus – Install</title>
   <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
   <link rel="icon" type="image/png" href="icons/icon-192.png">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
   <link rel="manifest" href="manifest.json">
-  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -29,36 +28,131 @@
     .icon img{width:100%;height:100%;object-fit:cover;display:block}
     h1{margin-top:20px;font-size:30px;font-weight:800;letter-spacing:-.04em}
     .sub{margin-top:10px;font-size:15px;line-height:1.5;color:var(--hero-muted);max-width:300px;font-weight:500}
-    .btn{margin-top:28px;height:54px;min-width:248px;padding:0 32px;border:0;border-radius:14px;cursor:pointer;font:inherit;font-size:17px;font-weight:700;color:#fff;background:var(--btn);box-shadow:0 12px 36px rgba(10,132,255,.32)}
-    .btn:active{transform:scale(.98)}
+
+    .btn{
+      margin-top:28px;height:54px;min-width:248px;padding:0 32px;border:0;border-radius:14px;
+      cursor:pointer;font:inherit;font-size:17px;font-weight:700;color:#fff;
+      background:var(--btn);box-shadow:0 12px 36px rgba(10,132,255,.32);
+      transition:transform .18s ease,box-shadow .18s ease;
+    }
+    .btn:active{transform:scale(.97);box-shadow:0 6px 18px rgba(10,132,255,.28)}
+
+    /* Unavailable message instead of the button */
+    .unavailable{
+      margin-top:28px;
+      min-height:54px;
+      min-width:248px;
+      padding:0 24px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:15px;
+      font-weight:600;
+      color:var(--muted);
+      text-align:center;
+      line-height:1.4;
+    }
+
     .foot{position:fixed;left:0;right:0;bottom:0;z-index:3;padding:0 20px calc(16px + env(safe-area-inset-bottom));text-align:center}
     .foot a{font-size:12px;font-weight:500;color:var(--foot);text-decoration:none}
-    .modal{position:fixed;inset:0;z-index:20;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(0,0,0,.35);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
-    .modal.on{display:flex}
-    @media(max-width:599px){.modal{align-items:flex-end;padding:0}}
-    .panel{width:100%;max-width:400px;background:var(--panel);border-radius:24px;padding:10px 18px 22px;box-shadow:0 24px 60px rgba(0,0,0,.2);border:1px solid var(--line);max-height:min(88dvh,640px);overflow:auto}
-    @media(max-width:599px){.panel{max-width:100%;border-radius:22px 22px 0 0;border:0;padding:8px 16px calc(20px + env(safe-area-inset-bottom))}}
+
+    /* Modal Animation */
+    .modal{
+      position:fixed;inset:0;z-index:20;
+      display:flex;align-items:center;justify-content:center;
+      padding:20px;
+      background:rgba(0,0,0,0);
+      -webkit-backdrop-filter:blur(0);
+      backdrop-filter:blur(0);
+      opacity:0;
+      visibility:hidden;
+      pointer-events:none;
+      transition:opacity .32s ease,background .32s ease,backdrop-filter .32s ease,visibility .32s;
+    }
+    .modal.on{
+      opacity:1;
+      visibility:visible;
+      pointer-events:auto;
+      background:rgba(0,0,0,.38);
+      -webkit-backdrop-filter:blur(16px);
+      backdrop-filter:blur(16px);
+    }
+    @media(max-width:599px){
+      .modal{align-items:flex-end;padding:0}
+    }
+
+    .panel{
+      width:100%;max-width:400px;
+      background:var(--panel);
+      border-radius:24px;
+      padding:10px 18px 22px;
+      box-shadow:0 24px 60px rgba(0,0,0,.2);
+      border:1px solid var(--line);
+      max-height:min(88dvh,640px);
+      overflow:auto;
+      transform:translateY(28px) scale(.96);
+      opacity:0;
+      transition:transform .38s cubic-bezier(.22,1,.36,1),opacity .32s ease;
+    }
+    .modal.on .panel{
+      transform:translateY(0) scale(1);
+      opacity:1;
+    }
+    @media(max-width:599px){
+      .panel{
+        max-width:100%;
+        border-radius:22px 22px 0 0;
+        border:0;
+        padding:8px 16px calc(20px + env(safe-area-inset-bottom));
+        transform:translateY(100%);
+      }
+      .modal.on .panel{
+        transform:translateY(0);
+      }
+    }
+
     .bar{display:block;width:42px;height:5px;margin:10px auto 16px;border:0;border-radius:99px;background:var(--handle);cursor:pointer}
     .tag{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--btn);text-align:center}
     .panel h2{font-size:22px;font-weight:800;text-align:center;margin:6px 0 18px}
+
     .list{display:flex;flex-direction:column;gap:10px}
-    .row{height:54px;width:100%;border:0;border-radius:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;font:inherit;font-size:17px;font-weight:700;color:#fff;background:var(--btn);box-shadow:0 6px 20px rgba(10,132,255,.24);text-decoration:none}
-    .row:active{transform:scale(.98)}
+    .row{
+      height:54px;width:100%;border:0;border-radius:14px;cursor:pointer;
+      display:flex;align-items:center;justify-content:center;gap:10px;
+      font:inherit;font-size:17px;font-weight:700;color:#fff;
+      background:var(--btn);box-shadow:0 6px 20px rgba(10,132,255,.24);
+      text-decoration:none;
+      opacity:0;
+      transform:translateY(12px);
+      transition:transform .22s ease,box-shadow .22s ease,opacity .3s ease;
+    }
+    .modal.on .row{
+      opacity:1;
+      transform:translateY(0);
+      transition-delay:.1s;
+    }
+    .row:active{transform:scale(.97);box-shadow:0 3px 12px rgba(10,132,255,.2)}
     .row svg{width:22px;height:22px;fill:currentColor}
-    .guide{display:none;margin-top:10px;text-align:left;font-size:14px;line-height:1.55;color:var(--muted)}
-    .guide.on{display:block}
-    .guide ol{margin:12px 0 0 18px}
-    .guide li{margin-bottom:8px}
-    .guide strong{color:var(--ink)}
-    .tip{margin-top:14px;padding:10px 12px;border-radius:10px;background:rgba(10,132,255,.08);color:var(--ink);font-size:13px}
-    .status{margin-top:12px;font-size:13px;color:var(--muted);min-height:20px;text-align:center}
+
+    .status{
+      margin-top:14px;font-size:14px;color:var(--muted);min-height:22px;text-align:center;
+      opacity:0;transform:translateY(6px);
+      transition:opacity .25s ease,transform .25s ease;
+    }
+    .status.show{
+      opacity:1;transform:translateY(0);
+    }
+    .status.error{
+      color:#FF453A;
+      font-weight:600;
+    }
+
     .legal-body{font-size:13px;line-height:1.55;color:var(--muted);text-align:left}
     .legal-body h3{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin:16px 0 6px}
     .legal-body h3:first-child{margin-top:0}
     .legal-body p{margin:0 0 12px}
   </style>
   <script>
-    /* Same origin SW so Chrome can install from this page */
     if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
       navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(function () {});
     }
@@ -73,50 +167,48 @@
       <img src="icons/icon-192.png" alt="Shortcut Plus" width="96" height="96">
     </div>
     <h1>Shortcut Plus</h1>
-    <p class="sub">Alltags-Tools in einer App – bitte installieren, um fortzufahren.</p>
-    <button type="button" class="btn" id="go">Installieren</button>
-  </div>
+    <p class="sub">Everyday tools in one app – please install to continue.</p>
 
-  <div class="foot"><a href="#" id="imp">Impressum</a></div>
-
-  <div class="modal" id="m">
-    <div class="panel">
-      <button type="button" class="bar" id="x" aria-label="Schließen"></button>
-      <p class="tag">Shortcut Plus</p>
-      <h2>App installieren</h2>
-      <div class="list">
-        <button type="button" class="row" id="btnIos" data-p="ios">
-          <svg viewBox="0 0 24 24"><path d="M16.7 12.3c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.2-2.8.9-3.5.9s-1.8-.9-3-.8c-1.5.1-2.9.9-3.7 2.3-1.6 2.7-.4 6.7 1.1 8.9.8 1.1 1.7 2.3 2.9 2.2 1.2-.1 1.6-.7 3-.7s1.8.7 3 .7 2-.1 2.9-2.2c1.1-1.2 1.5-2.3 1.5-2.4-.1 0-2.9-1.1-2.8-4.6zM14.2 5.6c.6-.8 1.1-1.8.9-2.9-1 .1-2.1.7-2.7 1.5-.6.7-1.1 1.8-.9 2.8 1.1.1 2.1-.5 2.7-1.4z"/></svg>
-          iOS
-        </button>
-        <button type="button" class="row" id="btnAndroid">
-          <svg viewBox="0 0 24 24"><path d="M17.6 9.5l1.5-2.6a.5.5 0 0 0-.9-.5l-1.5 2.6A7.9 7.9 0 0 0 12 8a7.9 7.9 0 0 0-4.7 1.5L5.8 6.4a.5.5 0 1 0-.9.5l1.5 2.6A7.5 7.5 0 0 0 4 15.5V16a1 1 0 0 0 1 1h1v2.5a1.5 1.5 0 0 0 3 0V17h6v2.5a1.5 1.5 0 0 0 3 0V17h1a1 1 0 0 0 1-1v-.5a7.5 7.5 0 0 0-2.4-6zM9 13.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm6 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg>
-          Android
-        </button>
-      </div>
-      <p class="status" id="androidStatus"></p>
-      <div class="guide" id="g-ios">
-        <!-- iOS guide entfernt – Meldung über Status -->
-      </div>
+    <!-- Either the Install button OR the unavailable text -->
+    <div id="actionArea">
+      <button type="button" class="btn" id="go">Install</button>
     </div>
   </div>
 
+  <div class="foot"><a href="#" id="imp">Legal Notice</a></div>
+
+  <!-- Install Modal (only for iOS / Android) -->
+  <div class="modal" id="m">
+    <div class="panel">
+      <button type="button" class="bar" id="x" aria-label="Close"></button>
+      <p class="tag">Shortcut Plus</p>
+      <h2>Install App</h2>
+
+      <div class="list" id="installList">
+        <!-- Single Install button injected by JS -->
+      </div>
+
+      <p class="status" id="status"></p>
+    </div>
+  </div>
+
+  <!-- Legal Modal -->
   <div class="modal" id="impM">
     <div class="panel">
-      <button type="button" class="bar" id="impX" aria-label="Schließen"></button>
-      <p class="tag">Rechtliches</p>
-      <h2>Impressum</h2>
+      <button type="button" class="bar" id="impX" aria-label="Close"></button>
+      <p class="tag">Legal</p>
+      <h2>Legal Notice</h2>
       <div class="legal-body">
-        <h3>Angaben gemäß § 5 DDG</h3>
-        <p>Shortcut Tools UG<br>Represented by: Matteo Elias Neumann<br>Lüneburger Straße 2<br>21335 Lüneburg<br>Deutschland<br>Email: Shortcut@info.com</p>
-        <h3>Verantwortlich für den Inhalt</h3>
+        <h3>Information according to § 5 DDG</h3>
+        <p>Shortcut Tools UG<br>Represented by: Matteo Elias Neumann<br>Lüneburger Straße 2<br>21335 Lüneburg<br>Germany<br>Email: Shortcut@info.com</p>
+        <h3>Responsible for content</h3>
         <p>Matteo Elias Neumann (§ 18 Abs. 2 MStV)</p>
-        <h3>Haftung für Inhalte</h3>
-        <p>Die Inhalte wurden mit Sorgfalt erstellt. Für Richtigkeit, Vollständigkeit und Aktualität wird keine Gewähr übernommen.</p>
-        <h3>Haftung für Dienste Dritter</h3>
-        <p>Die App nutzt externe Dienste. Auf deren Inhalte und Verfügbarkeit hat der Betreiber keinen Einfluss.</p>
-        <h3>Urheberrecht</h3>
-        <p>Inhalte und Werke unterliegen dem deutschen Urheberrecht.</p>
+        <h3>Liability for content</h3>
+        <p>The content has been created with care. No guarantee is given for accuracy, completeness or topicality.</p>
+        <h3>Liability for third-party services</h3>
+        <p>The app uses external services. The operator has no influence on their content or availability.</p>
+        <h3>Copyright</h3>
+        <p>Content and works are subject to German copyright law.</p>
       </div>
     </div>
   </div>
@@ -127,23 +219,121 @@
     const open = id => $(id).classList.add('on');
     const close = id => $(id).classList.remove('on');
 
-    /* Same mechanism as Settings → Install app */
+    // ---- Platform Detection ----
+    function detectPlatform() {
+      const ua = navigator.userAgent || navigator.vendor || window.opera;
+      // iOS (incl. iPad on iOS 13+)
+      if (/iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) {
+        return 'ios';
+      }
+      // Android
+      if (/android/i.test(ua)) {
+        return 'android';
+      }
+      return 'other';
+    }
+
+    const platform = detectPlatform();
     let deferredInstall = null;
 
+    // ---- Main page: replace Install button if not supported ----
+    function setupMainAction() {
+      const area = $('actionArea');
+
+      if (platform === 'other') {
+        area.innerHTML = `<div class="unavailable">App for this device not available</div>`;
+        return;
+      }
+
+      // Supported → keep the Install button
+      const btn = $('go');
+      btn.onclick = () => {
+        buildInstallUI();
+        open('m');
+      };
+    }
+
+    // ---- Modal content ----
+    function buildInstallUI() {
+      const list = $('installList');
+      list.innerHTML = '';
+      const s = $('status');
+      s.textContent = '';
+      s.classList.remove('show', 'error');
+
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'row';
+      btn.id = 'btnInstall';
+      btn.innerHTML = `
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+          <path d="M12 2a1 1 0 0 1 1 1v10.59l3.3-3.3a1 1 0 1 1 1.4 1.42l-5 5a1 1 0 0 1-1.4 0l-5-5a1 1 0 1 1 1.4-1.42L11 13.59V3a1 1 0 0 1 1-1zM5 18a1 1 0 0 1 1 1v1h12v-1a1 1 0 1 1 2 0v2a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-2a1 1 0 0 1 1-1z"/>
+        </svg>
+        Install
+      `;
+      list.appendChild(btn);
+
+      btn.onclick = () => {
+        s.classList.add('show');
+        s.classList.remove('error');
+
+        if (platform === 'ios') {
+          s.textContent = 'Not yet available';
+          s.classList.add('error');
+          return;
+        }
+
+        // Android
+        if (deferredInstall) {
+          s.textContent = 'Opening install dialog…';
+          deferredInstall.prompt();
+          deferredInstall.userChoice.then(function (choice) {
+            deferredInstall = null;
+            if (choice && choice.outcome === 'accepted') {
+              s.textContent = 'Installed';
+            } else {
+              s.textContent = 'Cancelled – you can try again';
+            }
+          }).catch(function () {
+            s.textContent = 'Please use Chrome menu ⋮ → Install app';
+          });
+          return;
+        }
+
+        s.textContent = 'Preparing…';
+        let n = 0;
+        const t = setInterval(function () {
+          n++;
+          if (deferredInstall) {
+            clearInterval(t);
+            btn.click();
+            return;
+          }
+          if (n >= 10) {
+            clearInterval(t);
+            s.textContent = 'Opening app – tap Install there (same as in Settings)';
+            location.href = APP + '?install=1';
+          }
+        }, 300);
+      };
+    }
+
+    // ---- Events ----
     window.addEventListener('beforeinstallprompt', function (e) {
       e.preventDefault();
       deferredInstall = e;
-      const s = $('androidStatus');
-      if (s) s.textContent = 'Bereit zur Installation';
     });
 
     window.addEventListener('appinstalled', function () {
       deferredInstall = null;
-      const s = $('androidStatus');
-      if (s) s.textContent = 'Installiert';
+      const s = $('status');
+      if (s) {
+        s.textContent = 'Installed';
+        s.classList.add('show');
+        s.classList.remove('error');
+      }
     });
 
-    $('go').onclick = () => open('m');
     $('x').onclick = () => close('m');
     $('m').onclick = e => { if (e.target === $('m')) close('m'); };
 
@@ -151,49 +341,8 @@
     $('impX').onclick = () => close('impM');
     $('impM').onclick = e => { if (e.target === $('impM')) close('impM'); };
 
-    $('btnIos').onclick = () => {
-      $('g-ios').classList.remove('on');
-      $('androidStatus').textContent = 'Noch nicht verfügbar';
-    };
-
-    $('btnAndroid').onclick = function () {
-      $('g-ios').classList.remove('on');
-      const s = $('androidStatus');
-
-      /* 1) Native install dialog — same as Settings */
-      if (deferredInstall) {
-        s.textContent = 'Install-Dialog…';
-        deferredInstall.prompt();
-        deferredInstall.userChoice.then(function (choice) {
-          deferredInstall = null;
-          if (choice && choice.outcome === 'accepted') {
-            s.textContent = 'Installiert';
-          } else {
-            s.textContent = 'Abgebrochen – du kannst es erneut versuchen';
-          }
-        }).catch(function () {
-          s.textContent = 'Bitte Chrome-Menü ⋮ → App installieren';
-        });
-        return;
-      }
-
-      /* 2) Event not ready yet: wait briefly, then prompt or fallback */
-      s.textContent = 'Vorbereitung…';
-      var n = 0;
-      var t = setInterval(function () {
-        n++;
-        if (deferredInstall) {
-          clearInterval(t);
-          $('btnAndroid').click();
-          return;
-        }
-        if (n >= 10) {
-          clearInterval(t);
-          s.textContent = 'Öffne App – dort Installieren tippen (wie in den Einstellungen)';
-          location.href = APP + '?install=1';
-        }
-      }, 300);
-    };
+    // Run on load
+    setupMainAction();
   </script>
 </body>
 </html>
