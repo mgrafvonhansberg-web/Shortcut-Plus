@@ -8,8 +8,8 @@
   <meta name="theme-color" content="#0B0C10" media="(prefers-color-scheme: dark)">
   <title>Shortcut Plus – Installieren</title>
   <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
-<link rel="icon" type="image/png" href="icons/icon-192.png">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
   <link rel="manifest" href="manifest.json">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -25,7 +25,8 @@
     .veil{position:fixed;inset:0;background:rgba(242,244,248,.55);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px)}
     @media(prefers-color-scheme:dark){.veil{background:rgba(5,6,10,.55)}}
     .wrap{position:fixed;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px 24px 72px;text-align:center;color:var(--hero)}
-    .icon{width:96px;height:96px;border-radius:26px;background:linear-gradient(145deg,#64B5FF,#0A84FF 62%,#0060DF);box-shadow:0 20px 50px rgba(10,132,255,.28),inset 0 1px 0 rgba(255,255,255,.4);display:grid;place-items:center;color:#fff;font-size:38px;font-weight:800}
+    .icon{width:96px;height:96px;border-radius:26px;overflow:hidden;box-shadow:0 20px 50px rgba(10,132,255,.28);display:grid;place-items:center}
+    .icon img{width:100%;height:100%;object-fit:cover;display:block}
     h1{margin-top:20px;font-size:30px;font-weight:800;letter-spacing:-.04em}
     .sub{margin-top:10px;font-size:15px;line-height:1.5;color:var(--hero-muted);max-width:300px;font-weight:500}
     .btn{margin-top:28px;height:54px;min-width:248px;padding:0 32px;border:0;border-radius:14px;cursor:pointer;font:inherit;font-size:17px;font-weight:700;color:#fff;background:var(--btn);box-shadow:0 12px 36px rgba(10,132,255,.32)}
@@ -68,7 +69,9 @@
   <div class="veil"></div>
 
   <div class="wrap">
-    <div class="icon">S</div>
+    <div class="icon">
+      <img src="icons/icon-192.png" alt="Shortcut Plus" width="96" height="96">
+    </div>
     <h1>Shortcut Plus</h1>
     <p class="sub">Alltags-Tools in einer App – bitte installieren, um fortzufahren.</p>
     <button type="button" class="btn" id="go">Installieren</button>
@@ -84,7 +87,7 @@
       <div class="list">
         <button type="button" class="row" id="btnIos" data-p="ios">
           <svg viewBox="0 0 24 24"><path d="M16.7 12.3c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.2-2.8.9-3.5.9s-1.8-.9-3-.8c-1.5.1-2.9.9-3.7 2.3-1.6 2.7-.4 6.7 1.1 8.9.8 1.1 1.7 2.3 2.9 2.2 1.2-.1 1.6-.7 3-.7s1.8.7 3 .7 2-.1 2.9-2.2c1.1-1.2 1.5-2.3 1.5-2.4-.1 0-2.9-1.1-2.8-4.6zM14.2 5.6c.6-.8 1.1-1.8.9-2.9-1 .1-2.1.7-2.7 1.5-.6.7-1.1 1.8-.9 2.8 1.1.1 2.1-.5 2.7-1.4z"/></svg>
-          iOS / iPhone
+          iOS
         </button>
         <button type="button" class="row" id="btnAndroid">
           <svg viewBox="0 0 24 24"><path d="M17.6 9.5l1.5-2.6a.5.5 0 0 0-.9-.5l-1.5 2.6A7.9 7.9 0 0 0 12 8a7.9 7.9 0 0 0-4.7 1.5L5.8 6.4a.5.5 0 1 0-.9.5l1.5 2.6A7.5 7.5 0 0 0 4 15.5V16a1 1 0 0 0 1 1h1v2.5a1.5 1.5 0 0 0 3 0V17h6v2.5a1.5 1.5 0 0 0 3 0V17h1a1 1 0 0 0 1-1v-.5a7.5 7.5 0 0 0-2.4-6zM9 13.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2zm6 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2z"/></svg>
@@ -93,14 +96,7 @@
       </div>
       <p class="status" id="androidStatus"></p>
       <div class="guide" id="g-ios">
-        <ol>
-          <li>Öffne die Web-App in <strong>Safari</strong>.</li>
-          <li>Tippe auf das <strong>Teilen</strong>-Symbol (□↑).</li>
-          <li>Wähle <strong>„Zum Home-Bildschirm“</strong>.</li>
-          <li>Tippe auf <strong>Hinzufügen</strong>.</li>
-        </ol>
-        <div class="tip">Danach erscheint Shortcut Plus wie eine echte App.</div>
-        <a class="row" style="margin-top:16px" href="https://mgrafvonhansberg-web.github.io/Shortcut-Plus/">Web-App öffnen</a>
+        <!-- iOS guide entfernt – Meldung über Status -->
       </div>
     </div>
   </div>
@@ -156,8 +152,8 @@
     $('impM').onclick = e => { if (e.target === $('impM')) close('impM'); };
 
     $('btnIos').onclick = () => {
-      $('g-ios').classList.add('on');
-      $('androidStatus').textContent = '';
+      $('g-ios').classList.remove('on');
+      $('androidStatus').textContent = 'Noch nicht verfügbar';
     };
 
     $('btnAndroid').onclick = function () {
