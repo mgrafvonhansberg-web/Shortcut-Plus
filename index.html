@@ -3412,7 +3412,7 @@ html[data-theme="dark"] .apple-numpad button.ghost-k{
             <span class="sub-s-pill" id="subPill">—</span>
           </div>
           <div class="sub-s-actions">
-            <button type="button" class="btn" id="btnSubPlans" data-i18n="set.sub_plans">Manage subscription</button>
+            <button type="button" class="btn" id="btnSubPlans" data-i18n="set.sub_plans">Manage unlock</button>
             <button type="button" class="btn ghost" id="btnStartTrialSettings" data-i18n="set.sub_start" hidden>Kostenlos testen · 3 Tage</button>
           </div>
         </div>
@@ -3941,32 +3941,23 @@ function showCancelModal(){
   document.querySelectorAll('#cancelModal [data-i18n]').forEach(function(n){
     var k=n.getAttribute('data-i18n'); if(k) n.textContent=t(k);
   });
-  var portal = (GATE.portal && GATE.portal.trim())
-    ? GATE.portal.trim()
-    : (GATE.orderUrl && GATE.orderUrl.trim() ? GATE.orderUrl.trim() : '#');
+  /* Primary: re-enter unlock code (one-time purchase, no subscription portal) */
   var a = document.getElementById('btnCancelOpen');
   if(a){
-    a.href = portal;
-    a.target = '_blank';
-    a.rel = 'noopener';
     a.onclick = function(e){
-      /* ensure navigation */
       e.preventDefault();
-      try{ window.location.href = portal; }catch(err){ window.open(portal, '_blank'); }
+      hideCancelModal();
+      try{
+        showPaywall();
+        if(typeof openSelectedPlanCheckout==='function') openSelectedPlanCheckout();
+        else if(typeof showCodeStep==='function') showCodeStep();
+      }catch(err){ try{ showPaywall(); }catch(x){} }
     };
   }
   var change = document.getElementById('btnCancelChange');
   if(change){
-    change.onclick = function(e){
-      e.preventDefault();
-      hideCancelModal();
-      if(isPaid()){
-        /* upgrade / change: open portal OR paywall plans */
-        try{ window.location.href = portal; }catch(err){}
-      } else {
-        showPaywall();
-      }
-    };
+    change.setAttribute('href', 'mailto:Shortcut@info.com?subject=Shortcut%20Plus%20Support');
+    change.onclick = null;
   }
   var dis = document.getElementById('btnCancelDismiss');
   if(dis){
@@ -5471,12 +5462,12 @@ var UI_EN = {
   "set.sub_detail_hours": "{0} hour(s) remaining on this device.",
   "set.sub_detail_none": "Start the free 3-day trial to use all tools.",
   "set.sub_detail_locked": "Trial ended · unlock to stay ad-free.",
-  "set.sub_plans": "Manage subscription",
-  "set.sub_cancel": "Cancel subscription",
+  "set.sub_plans": "Manage unlock",
+  "set.sub_cancel": "Remove unlock",
   "set.sub_countdown": "Trial ends in {0}",
   "pay.badge": "Keep it ad-free",
   "pay.title": "Unlock forever",
-  "pay.text": "Your trial ended. Unlock everything forever for €0.49 once — no subscription.",
+  "pay.text": "Your trial ended. Unlock everything forever for €0.27 once — no subscription.",
   "pay.monthly": "Monthly",
   "pay.yearly": "Yearly",
   "pay.lifetime": "Lifetime",
@@ -5495,7 +5486,7 @@ var UI_EN = {
   "pay.redeem": "Redeem",
   "pay.back_plans": "Back to plans",
 "pay.bmc_hint": "Unlock with a code · ad-free · no account.",
-  "pay.cancel_open": "Manage billing",
+  "pay.cancel_open": "Enter code again",
   "pay.continue": "Choose plan",
   "pay.open_bmc": "Continue to secure checkout",
   "pay.unlock": "I’ve paid — unlock now",
@@ -5510,15 +5501,18 @@ var UI_EN = {
   "pay.upgrade_tool": "This tool needs Mini or Premium",
   "pay.text": "Stay ad-free. Free tools stay free — upgrade only for more.",
 
-  "pay.cancel_title": "Manage subscription",
-  "pay.cancel_text": "Manage access via your code provider or contact support.",
-  "pay.cancel_open": "Manage billing",
+  "pay.cancel_title": "Manage unlock",
+  "pay.cancel_heading": "One-time unlock",
+  "pay.cancel_fine": "No recurring billing · code works offline on this device",
+  "pay.cancel_support": "Contact support",
+  "pay.cancel_text": "Shortcut Plus is a one-time unlock (€0.27) — no subscription. Re-enter your code anytime or email support.",
+  "pay.cancel_open": "Enter code again",
   "pay.cancel_back": "Back",
   "pay.preview_text": "Current plans — overview:",
-  "pay.preview_foot": "Cancel or change billing in the customer portal.",
+  "pay.preview_foot": "One-time unlock · no recurring billing.",
   "welcome.badge": "3 days free · Ad-free",
   "welcome.title": "All tools. Zero ads.",
-  "welcome.text": "Try free for 3 days — then unlock forever for €0.49 once. No subscription.",
+  "welcome.text": "Try free for 3 days — then unlock forever for €0.27 once. No subscription.",
   "welcome.start": "Start free · 3 days",
   "welcome.foot": "Unlock with a code · one-time · no account.",
 
@@ -5717,12 +5711,12 @@ var UI_DE = {
   "set.sub_detail_hours": "Noch {0} Stunde(n) auf diesem Gerät.",
   "set.sub_detail_none": "Starte die 3-Tage-Testphase, um alle Tools zu nutzen.",
   "set.sub_detail_locked": "Testphase vorbei · freischalten für werbefreien Zugang.",
-  "set.sub_plans": "Abo verwalten",
-  "set.sub_cancel": "Abo kündigen",
+  "set.sub_plans": "Freischaltung verwalten",
+  "set.sub_cancel": "Freischaltung entfernen",
   "set.sub_countdown": "Testphase endet in {0}",
   "pay.badge": "Weiter werbefrei",
   "pay.title": "Freischalten",
-  "pay.text": "Testphase vorbei. Einmalig €0,49 — danach dauerhaft alle Tools, werbefrei.",
+  "pay.text": "Testphase vorbei. Einmalig €0,27 — danach dauerhaft alle Tools, werbefrei.",
   "pay.monthly": "Monatlich",
   "pay.yearly": "Jährlich",
   "pay.lifetime": "Dauerhaft",
@@ -5757,13 +5751,16 @@ var UI_DE = {
   "pay.upgrade_tool": "Dieses Tool braucht Mini oder Premium",
   "pay.text": "Werbefrei bleiben. Gratis-Tools bleiben frei — Upgrade nur für mehr.",
 
-  "pay.cancel_title": "Abo verwalten",
-  "pay.cancel_text": "Zugang über deinen Code-Anbieter verwalten oder Support kontaktieren.",
-  "pay.cancel_open": "Abo verwalten",
+  "pay.cancel_title": "Freischaltung verwalten",
+  "pay.cancel_heading": "Einmalige Freischaltung",
+  "pay.cancel_fine": "Keine laufenden Kosten · Code gilt offline auf diesem Gerät",
+  "pay.cancel_support": "Support kontaktieren",
+  "pay.cancel_text": "Shortcut Plus ist eine einmalige Freischaltung (€0,27) — kein Abo. Code jederzeit erneut eingeben oder Support schreiben.",
+  "pay.cancel_open": "Code erneut eingeben",
   "pay.cancel_back": "Zurück",
   "welcome.badge": "3 Tage gratis · Werbefrei",
   "welcome.title": "Alle Tools. Null Werbung.",
-  "welcome.text": "3 Tage testen — danach einmalig €0,49 und du hast alles dauerhaft. Kein Abo.",
+  "welcome.text": "3 Tage testen — danach einmalig €0,27 und du hast alles dauerhaft. Kein Abo.",
   "welcome.start": "Gratis starten · 3 Tage",
   "welcome.foot": "Mit Code freischalten · einmalig · kein Account.",
 
@@ -8759,13 +8756,13 @@ document.addEventListener('click',function(e){
     <div class="sub-handle" aria-hidden="true"></div>
     <p class="sub-kicker" data-i18n="welcome.badge">3 days free · Ad-free</p>
     <h2 class="sub-title" data-i18n="welcome.title">All tools. Zero ads.</h2>
-    <p class="sub-lead" data-i18n="welcome.text">3 Tage testen — danach einmalig €0,49 und du hast alles dauerhaft. Kein Abo.</p>
+    <p class="sub-lead" data-i18n="welcome.text">3 Tage testen — danach einmalig €0,27 und du hast alles dauerhaft. Kein Abo.</p>
     <div class="price-stack single-plan">
 
       <div class="price-card price-card-rec">
         <div class="price-card-badge">Lifetime</div>
         <h3>Basic</h3>
-        <div class="price-amount">€0,49<small>einmalig · kein Abo</small></div>
+        <div class="price-amount">€0,27<small>einmalig · kein Abo</small></div>
         <ul class="price-feats">
           <li>Alle Tools freigeschaltet</li>
           <li>Dauerhaft werbefrei</li>
@@ -8784,12 +8781,12 @@ document.addEventListener('click',function(e){
     <div class="sub-handle" aria-hidden="true"></div>
     <p class="sub-kicker danger" data-i18n="pay.badge">Trial ended</p>
     <h2 class="sub-title" data-i18n="pay.title">Freischalten</h2>
-    <p class="sub-lead" data-i18n="pay.text">Testphase vorbei. Einmalig €0,49 — danach dauerhaft alle Tools, werbefrei.</p>
+    <p class="sub-lead" data-i18n="pay.text">Testphase vorbei. Einmalig €0,27 — danach dauerhaft alle Tools, werbefrei.</p>
         <div class="price-stack single-plan" id="payPlanList">
       <button type="button" class="price-card price-card-rec" data-plan="plus_m" aria-pressed="true">
         <div class="price-card-badge">Lifetime</div>
         <h3>Basic</h3>
-        <div class="price-amount">€0,49<small>einmalig · kein Abo</small></div>
+        <div class="price-amount">€0,27<small>einmalig · kein Abo</small></div>
         <ul class="price-feats">
           <li>Alle Tools freigeschaltet</li>
           <li>Dauerhaft werbefrei</li>
@@ -8821,14 +8818,14 @@ document.addEventListener('click',function(e){
 <div id="cancelModal" class="gate-modal" hidden>
   <div class="sub-sheet">
     <button type="button" class="sub-handle" id="btnCancelDismiss" data-i18n-aria="pay.cancel_back" aria-label="Close"></button>
-    <p class="sub-kicker" data-i18n="pay.cancel_title">Manage subscription</p>
-    <h2 class="sub-title">Billing</h2>
-    <p class="sub-lead" data-i18n="pay.cancel_text">Manage access via your code provider or contact support. Use your voucher code or contact support.</p>
+    <p class="sub-kicker" data-i18n="pay.cancel_title">Manage unlock</p>
+    <h2 class="sub-title" data-i18n="pay.cancel_heading">One-time unlock</h2>
+    <p class="sub-lead" data-i18n="pay.cancel_text">Shortcut Plus is a one-time unlock (€0.27) — no subscription. Re-enter your code anytime or email support.</p>
     <div class="sub-actions" style="margin-top:8px">
-      <a class="btn sub-cta" id="btnCancelOpen" href="#" target="_blank" rel="noopener" style="text-align:center;text-decoration:none;line-height:48px">Cancel or change plan</a>
-      <button type="button" class="btn ghost sub-secondary" id="btnCancelChange">Open portal</button>
+      <button type="button" class="btn sub-cta" id="btnCancelOpen" data-i18n="pay.cancel_open">Enter code again</button>
+      <a class="btn ghost sub-secondary" id="btnCancelChange" data-i18n="pay.cancel_support" href="mailto:Shortcut@info.com" style="text-align:center;text-decoration:none;line-height:48px">Contact support</a>
     </div>
-    <p class="sub-fine">Use your code provider / support to manage access</p>
+    <p class="sub-fine" data-i18n="pay.cancel_fine">No recurring billing · code works offline on this device</p>
   </div>
 </div>
 
