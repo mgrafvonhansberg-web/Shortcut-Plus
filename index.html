@@ -12,7 +12,7 @@
 })();
 </script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="light dark" id="metaColorScheme">
 <meta name="theme-color" content="#F2F2F7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0D0D0F" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href="manifest.json">
@@ -85,6 +85,17 @@
 </script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <style>
+
+/* Samsung/Android: prevent double-dark & force-dark fighting app theme */
+html{color-scheme:light dark;}
+html[data-theme="light"]{color-scheme:only light;}
+html[data-theme="dark"]{color-scheme:only dark;}
+html[data-theme="light"] body,
+html[data-theme="light"] .phone-frame{
+  background:#F2F2F7 !important;
+  color:#1D1D1F !important;
+}
+
 :root{
   --bg:#000000; --phone-bg:#F2F2F7; --surface:#FFFFFF; --ink:#1D1D1F; --muted:#6E6E73; --line:#E5E5EA; --field:#F2F2F7;
   --btn:#0071E3; --btn-ink:#FFFFFF; --danger:#FF3B30; --scrim:rgba(0,0,0,.3);
@@ -2900,6 +2911,7 @@ html[data-design="android"] .calc-grid button{
   }
 }
 .sub-sheet{
+  touch-action: pan-y;
   width:100%; max-width:440px;
   max-height:min(94dvh, 800px);
   overflow-y:auto; -webkit-overflow-scrolling:touch;
@@ -2908,7 +2920,7 @@ html[data-design="android"] .calc-grid button{
   border-radius:24px;
   padding:18px 20px 22px;
   box-shadow:0 12px 40px rgba(0,0,0,.22);
-  animation:subSheetIn .32s cubic-bezier(.22,1,.36,1) both;
+  animation:subSheetIn .32s cubic-bezier(.22,1,.36,1);
   position:relative;
   margin:0 auto;
 }
@@ -2928,18 +2940,47 @@ html[data-design="android"] .calc-grid button{
   .gate-modal{ align-items:center !important; padding:16px !important; }
   .sub-sheet{ border-radius:24px; padding:18px 20px 22px; max-width:460px; }
 }
+
+.sub-sheet.dragging{ animation:none !important; transition:none !important; }
+#cancelModal .sub-sheet, #paywall .sub-sheet, #welcomeTrial .sub-sheet{
+  animation: subSheetIn .32s cubic-bezier(.22,1,.36,1);
+}
+
 @keyframes subSheetIn{
   from{ opacity:0; transform:translateY(28px); }
   to{ opacity:1; transform:none; }
 }
+
+#cancelModal .sub-sheet,
+#paywall .sub-sheet,
+#welcomeTrial .sub-sheet{
+  will-change: transform;
+  touch-action: none;
+}
+#cancelModal .sub-sheet > *:not(.sub-handle),
+#paywall .sub-sheet > *:not(.sub-handle),
+#welcomeTrial .sub-sheet > *:not(.sub-handle){
+  touch-action: pan-y;
+}
+
 .sub-handle{
   display:block;
-  width:40px; height:5px; border-radius:99px;
+  width:36px; height:4px; border-radius:99px;
   background:#C7C7CC;
-  margin:8px auto 12px;
+  margin:4px auto 10px;
   border:0; padding:0;
   cursor:pointer;
   flex-shrink:0;
+  /* larger touch target without thicker bar */
+  box-shadow:0 0 0 12px transparent;
+  position:relative;
+}
+.sub-handle::after{
+  content:"";
+  position:absolute;
+  left:50%; top:50%;
+  transform:translate(-50%,-50%);
+  width:80px; height:28px;
 }
 .sub-handle:active{ background:#A1A1A6; }
 button.sub-handle{ appearance:none; -webkit-appearance:none; }
@@ -3080,10 +3121,46 @@ html[data-theme="dark"] .sub-handle:active{ background:#8E8E93; }
   border-radius:999px !important; font-weight:700 !important;
   font-size:15px !important; margin-top:4px;
 }
-.sub-secondary, #btnCancelDismiss{
+.sub-secondary{
   width:100% !important; min-height:44px !important;
   border-radius:999px !important; margin-top:10px !important;
   font-weight:600 !important;
+}
+/* Handle must stay a thin bar — never a full button */
+#btnCancelDismiss.sub-handle,
+button.sub-handle,
+.sub-handle{
+  width:36px !important;
+  max-width:36px !important;
+  height:5px !important;
+  min-height:5px !important;
+  margin:6px auto 12px !important;
+  padding:0 !important;
+  border-radius:99px !important;
+  border:0 !important;
+  background:#C7C7CC !important;
+  box-shadow:none !important;
+  display:block !important;
+  font-size:0 !important;
+  line-height:0 !important;
+  overflow:visible !important;
+  cursor:pointer !important;
+  position:relative !important;
+  align-self:center !important;
+}
+html[data-theme="dark"] #btnCancelDismiss.sub-handle,
+html[data-theme="dark"] button.sub-handle,
+html[data-theme="dark"] .sub-handle{
+  background:#636366 !important;
+}
+#btnCancelDismiss.sub-handle::after,
+button.sub-handle::after,
+.sub-handle::after{
+  content:"" !important;
+  position:absolute;
+  left:50%; top:50%;
+  transform:translate(-50%,-50%);
+  width:96px; height:36px;
 }
 .sub-fine{
   margin:12px 0 0; font-size:11px; line-height:1.4;
@@ -3943,11 +4020,115 @@ function hidePaywall(){
   el.hidden = true;
   el.classList.remove('show');
 }
+
+/* Swipe-down dismiss — removes CSS animation so transform works */
+function bindSheetSwipeDown(modalId, onClose){
+  var el = document.getElementById(modalId);
+  if(!el) return;
+  var sheet = el.querySelector('.sub-sheet');
+  if(!sheet) return;
+  /* allow rebinding after reopen */
+  if(sheet._swipeReady) return;
+  sheet._swipeReady = true;
+
+  var sy=0, dy=0, dragging=false;
+
+  function killAnim(){
+    sheet.style.animation = 'none';
+    sheet.style.webkitAnimation = 'none';
+  }
+  function applyY(px){
+    dy = Math.max(0, px|0);
+    killAnim();
+    sheet.style.transition = 'none';
+    sheet.style.transform = 'translateY(' + dy + 'px)';
+    sheet.style.webkitTransform = 'translateY(' + dy + 'px)';
+  }
+  function finish(){
+    if(!dragging) return;
+    dragging = false;
+    sheet.style.transition = 'transform .28s ease';
+    sheet.style.webkitTransition = 'transform .28s ease';
+    if(dy > 64){
+      applyY(Math.max(dy, window.innerHeight || 600));
+      setTimeout(function(){
+        try{ onClose(); }catch(e){}
+        sheet.style.transition = '';
+        sheet.style.webkitTransition = '';
+        sheet.style.transform = '';
+        sheet.style.webkitTransform = '';
+        sheet.style.animation = '';
+        sheet.style.webkitAnimation = '';
+        dy = 0;
+      }, 280);
+    } else {
+      sheet.style.transform = 'translateY(0)';
+      sheet.style.webkitTransform = 'translateY(0)';
+      setTimeout(function(){
+        sheet.style.transition = '';
+        sheet.style.webkitTransition = '';
+        sheet.style.transform = '';
+        sheet.style.webkitTransform = '';
+        dy = 0;
+      }, 280);
+    }
+  }
+
+  function startAt(y){
+    dragging = true;
+    sy = y;
+    dy = 0;
+    killAnim();
+    applyY(0);
+  }
+
+  function onTouchStart(e){
+    var t = e.changedTouches ? e.changedTouches[0] : (e.touches ? e.touches[0] : null);
+    if(!t) return;
+    var y = t.clientY;
+    var fromHandle = !!(e.target && e.target.closest && e.target.closest('.sub-handle'));
+    var rect = sheet.getBoundingClientRect();
+    if(!fromHandle && y > rect.top + 110) return;
+    startAt(y);
+  }
+  function onTouchMove(e){
+    if(!dragging) return;
+    var t = e.touches ? e.touches[0] : null;
+    if(!t) return;
+    applyY(t.clientY - sy);
+    if(e.cancelable) e.preventDefault();
+  }
+  function onTouchEnd(){ finish(); }
+
+  sheet.addEventListener('touchstart', onTouchStart, {passive:true, capture:true});
+  sheet.addEventListener('touchmove', onTouchMove, {passive:false, capture:true});
+  sheet.addEventListener('touchend', onTouchEnd, {passive:true, capture:true});
+  sheet.addEventListener('touchcancel', onTouchEnd, {passive:true, capture:true});
+}
+
+function enableSheetDrag(modalId, onClose){
+  try{
+    var el = document.getElementById(modalId);
+    if(!el) return;
+    var sheet = el.querySelector('.sub-sheet');
+    if(sheet){
+      sheet._swipeReady = false; /* force rebind */
+      sheet.style.animation = 'none';
+      sheet.style.transform = '';
+    }
+    bindSheetSwipeDown(modalId, onClose);
+  }catch(e){}
+}
+
+
+
+
 function showCancelModal(){
   var el = document.getElementById('cancelModal');
   if(!el) return;
   el.hidden = false;
   el.classList.add('show');
+  try{ enableSheetDrag('cancelModal', hideCancelModal); }catch(e){}
   try{ document.body.style.overflow = 'hidden'; }catch(e){}
   document.querySelectorAll('#cancelModal [data-i18n]').forEach(function(n){
     var k=n.getAttribute('data-i18n'); if(k) n.textContent=t(k);
@@ -3981,7 +4162,9 @@ function showCancelModal(){
   }
   var dis = document.getElementById('btnCancelDismiss');
   if(dis){
-    dis.onclick = function(e){ e.preventDefault(); hideCancelModal(); };
+    dis.onclick = function(e){ e.preventDefault(); hideCancelModal(); }
+  try{ bindSheetSwipeDown('cancelModal', hideCancelModal); }catch(e){}
+  try{ var h=document.querySelector('#cancelModal .sub-handle'); if(h && !h._clk){ h._clk=1; h.addEventListener('click', function(e){ e.preventDefault(); hideCancelModal(); }); } }catch(e){};
   }
 }
 function openBillingPortal(){
@@ -4603,7 +4786,21 @@ var mq=window.matchMedia?window.matchMedia('(prefers-color-scheme: dark)'):null;
 function applyTheme(mode){
   P.theme=mode; save();
   var isDark=mode==='dark'||(mode==='system'&&mq&&mq.matches);
-  if(isDark) document.documentElement.setAttribute('data-theme','dark'); else document.documentElement.removeAttribute('data-theme');
+  var html=document.documentElement;
+  /* Explicit light/dark — Samsung needs data-theme="light" + color-scheme only light */
+  if(isDark){
+    html.setAttribute('data-theme','dark');
+  }else{
+    html.setAttribute('data-theme','light');
+  }
+  /* color-scheme: stops browser force-dark from inverting light UI */
+  try{
+    html.style.colorScheme = isDark ? 'only dark' : 'only light';
+  }catch(e){}
+  try{
+    var metaCS=document.querySelector('meta[name="color-scheme"]');
+    if(metaCS) metaCS.setAttribute('content', isDark ? 'only dark' : 'only light');
+  }catch(e){}
   document.querySelectorAll('[data-theme-btn]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.themeBtn===mode));});
   /* Sync browser top/bottom chrome with app light/dark */
   var tc=isDark?'#0D0D0F':'#F2F2F7';
@@ -4611,13 +4808,12 @@ function applyTheme(mode){
     var m=document.getElementById('metaThemeColor');
     if(m) m.setAttribute('content',tc);
     document.querySelectorAll('meta[name="theme-color"]').forEach(function(el){
-      if(el.id==='metaThemeColor') return;
+      if(el.id==='metaThemeColor'){ el.setAttribute('content',tc); return; }
       var media=el.getAttribute('media')||'';
-      if(media.indexOf('dark')>=0) el.setAttribute('content', isDark?tc:el.getAttribute('content'));
-      else if(media.indexOf('light')>=0) el.setAttribute('content', !isDark?tc:el.getAttribute('content'));
+      if(media.indexOf('dark')>=0) el.setAttribute('content', isDark?tc:'#0D0D0F');
+      else if(media.indexOf('light')>=0) el.setAttribute('content', !isDark?tc:'#F2F2F7');
       else el.setAttribute('content',tc);
     });
-    /* Always force primary theme-color to current */
     var primary=document.querySelector('meta[name="theme-color"]:not([media])')||document.getElementById('metaThemeColor');
     if(primary) primary.setAttribute('content',tc);
   }catch(e){}
@@ -8675,6 +8871,12 @@ document.addEventListener('click', function(ev){
     }, true);
   }
   function runGateBoot(){
+    try{
+      bindSheetSwipeDown('cancelModal', function(){ try{ hideCancelModal(); }catch(e){} });
+      bindSheetSwipeDown('paywall', function(){ try{ forceHidePaywall(); }catch(e){ try{ hidePaywall(); }catch(x){} } });
+      bindSheetSwipeDown('welcomeTrial', function(){ try{ hideWelcome(); }catch(e){} });
+    }catch(e){}
+
     try{ handleCheckoutReturn(); }catch(e){}
     try{ revalidateLicense(true); }catch(e){}
     try{
