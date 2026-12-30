@@ -2920,7 +2920,7 @@ html[data-design="android"] .calc-grid button{
   border-radius:24px;
   padding:18px 20px 22px;
   box-shadow:0 12px 40px rgba(0,0,0,.22);
-  animation:subSheetIn .32s cubic-bezier(.22,1,.36,1);
+  animation:subSheetIn .32s cubic-bezier(.22,1,.36,1) both;
   position:relative;
   margin:0 auto;
 }
@@ -2943,26 +2943,13 @@ html[data-design="android"] .calc-grid button{
 
 .sub-sheet.dragging{ animation:none !important; transition:none !important; }
 #cancelModal .sub-sheet, #paywall .sub-sheet, #welcomeTrial .sub-sheet{
-  animation: subSheetIn .32s cubic-bezier(.22,1,.36,1);
+  animation: subSheetIn .32s cubic-bezier(.22,1,.36,1) both;
 }
 
 @keyframes subSheetIn{
   from{ opacity:0; transform:translateY(28px); }
   to{ opacity:1; transform:none; }
 }
-
-#cancelModal .sub-sheet,
-#paywall .sub-sheet,
-#welcomeTrial .sub-sheet{
-  will-change: transform;
-  touch-action: none;
-}
-#cancelModal .sub-sheet > *:not(.sub-handle),
-#paywall .sub-sheet > *:not(.sub-handle),
-#welcomeTrial .sub-sheet > *:not(.sub-handle){
-  touch-action: pan-y;
-}
-
 .sub-handle{
   display:block;
   width:36px; height:4px; border-radius:99px;
@@ -4021,105 +4008,95 @@ function hidePaywall(){
   el.classList.remove('show');
 }
 
-/* Swipe-down dismiss — removes CSS animation so transform works */
+/* Swipe down: sheet follows finger, then closes */
 function bindSheetSwipeDown(modalId, onClose){
   var el = document.getElementById(modalId);
-  if(!el) return;
+  if(!el || el._swipeBound) return;
+  el._swipeBound = true;
   var sheet = el.querySelector('.sub-sheet');
   if(!sheet) return;
-  /* allow rebinding after reopen */
-  if(sheet._swipeReady) return;
-  sheet._swipeReady = true;
+  var sy = 0, dy = 0, active = false;
 
-  var sy=0, dy=0, dragging=false;
-
-  function killAnim(){
-    sheet.style.animation = 'none';
-    sheet.style.webkitAnimation = 'none';
+  function setY(y){
+    dy = Math.max(0, y);
+    sheet.style.transform = 'translate3d(0,' + dy + 'px,0)';
+    /* dim backdrop while dragging */
+    var o = Math.max(0.15, 1 - dy / 280);
+    try{ el.style.background = 'rgba(0,0,0,' + (0.45 * o) + ')'; }catch(e){}
   }
-  function applyY(px){
-    dy = Math.max(0, px|0);
-    killAnim();
-    sheet.style.transition = 'none';
-    sheet.style.transform = 'translateY(' + dy + 'px)';
-    sheet.style.webkitTransform = 'translateY(' + dy + 'px)';
+  function resetVisual(){
+    sheet.style.transform = '';
+    sheet.style.transition = '';
+    try{ el.style.background = ''; }catch(e){}
   }
-  function finish(){
-    if(!dragging) return;
-    dragging = false;
-    sheet.style.transition = 'transform .28s ease';
-    sheet.style.webkitTransition = 'transform .28s ease';
-    if(dy > 64){
-      applyY(Math.max(dy, window.innerHeight || 600));
-      setTimeout(function(){
-        try{ onClose(); }catch(e){}
-        sheet.style.transition = '';
-        sheet.style.webkitTransition = '';
-        sheet.style.transform = '';
-        sheet.style.webkitTransform = '';
-        sheet.style.animation = '';
-        sheet.style.webkitAnimation = '';
-        dy = 0;
-      }, 280);
-    } else {
-      sheet.style.transform = 'translateY(0)';
-      sheet.style.webkitTransform = 'translateY(0)';
-      setTimeout(function(){
-        sheet.style.transition = '';
-        sheet.style.webkitTransition = '';
-        sheet.style.transform = '';
-        sheet.style.webkitTransform = '';
-        dy = 0;
-      }, 280);
-    }
-  }
-
-  function startAt(y){
-    dragging = true;
-    sy = y;
+  function onStart(clientY){
+    sy = clientY;
     dy = 0;
-    killAnim();
-    applyY(0);
+    active = true;
+    sheet.style.transition = 'none';
+    sheet.style.willChange = 'transform';
   }
-
-  function onTouchStart(e){
-    var t = e.changedTouches ? e.changedTouches[0] : (e.touches ? e.touches[0] : null);
-    if(!t) return;
-    var y = t.clientY;
-    var fromHandle = !!(e.target && e.target.closest && e.target.closest('.sub-handle'));
-    var rect = sheet.getBoundingClientRect();
-    if(!fromHandle && y > rect.top + 110) return;
-    startAt(y);
+  function onMove(clientY, e){
+    if(!active) return;
+    setY(clientY - sy);
+    if(e && e.cancelable) e.preventDefault();
   }
-  function onTouchMove(e){
-    if(!dragging) return;
-    var t = e.touches ? e.touches[0] : null;
-    if(!t) return;
-    applyY(t.clientY - sy);
-    if(e.cancelable) e.preventDefault();
-  }
-  function onTouchEnd(){ finish(); }
-
-  sheet.addEventListener('touchstart', onTouchStart, {passive:true, capture:true});
-  sheet.addEventListener('touchmove', onTouchMove, {passive:false, capture:true});
-  sheet.addEventListener('touchend', onTouchEnd, {passive:true, capture:true});
-  sheet.addEventListener('touchcancel', onTouchEnd, {passive:true, capture:true});
-}
-
-function enableSheetDrag(modalId, onClose){
-  try{
-    var el = document.getElementById(modalId);
-    if(!el) return;
-    var sheet = el.querySelector('.sub-sheet');
-    if(sheet){
-      sheet._swipeReady = false; /* force rebind */
-      sheet.style.animation = 'none';
-      sheet.style.transform = '';
+  function onEnd(){
+    if(!active) return;
+    active = false;
+    sheet.style.transition = 'transform .28s cubic-bezier(.2,.8,.2,1), opacity .28s ease';
+    if(dy > 70){
+      sheet.style.transform = 'translate3d(0,110%,0)';
+      setTimeout(function(){
+        try{ onClose(); }catch(err){}
+        resetVisual();
+      }, 260);
+    } else {
+      sheet.style.transform = 'translate3d(0,0,0)';
+      setTimeout(resetVisual, 280);
     }
-    bindSheetSwipeDown(modalId, onClose);
-  }catch(e){}
-}
+    dy = 0;
+  }
 
+  /* Drag from handle OR top strip of sheet */
+  function inDragZone(target, clientY){
+    if(target && target.closest && target.closest('.sub-handle, #btnCancelDismiss')) return true;
+    var rect = sheet.getBoundingClientRect();
+    return clientY <= rect.top + 120;
+  }
+
+  sheet.addEventListener('touchstart', function(e){
+    if(!e.touches || !e.touches[0]) return;
+    var t = e.touches[0];
+    if(!inDragZone(e.target, t.clientY)) return;
+    onStart(t.clientY);
+  }, {passive:true});
+
+  sheet.addEventListener('touchmove', function(e){
+    if(!active) return;
+    if(!e.touches || !e.touches[0]) return;
+    onMove(e.touches[0].clientY, e);
+  }, {passive:false});
+
+  sheet.addEventListener('touchend', onEnd, {passive:true});
+  sheet.addEventListener('touchcancel', onEnd, {passive:true});
+
+  /* Also bind directly on handle so it always works */
+  var handle = sheet.querySelector('.sub-handle, #btnCancelDismiss');
+  if(handle && !handle._swipeHandle){
+    handle._swipeHandle = true;
+    handle.addEventListener('touchstart', function(e){
+      if(!e.touches || !e.touches[0]) return;
+      onStart(e.touches[0].clientY);
+    }, {passive:true});
+    handle.addEventListener('touchmove', function(e){
+      if(!active) return;
+      if(!e.touches || !e.touches[0]) return;
+      onMove(e.touches[0].clientY, e);
+    }, {passive:false});
+    handle.addEventListener('touchend', onEnd, {passive:true});
+  }
+}
 
 
 
@@ -4128,7 +4105,6 @@ function showCancelModal(){
   if(!el) return;
   el.hidden = false;
   el.classList.add('show');
-  try{ enableSheetDrag('cancelModal', hideCancelModal); }catch(e){}
   try{ document.body.style.overflow = 'hidden'; }catch(e){}
   document.querySelectorAll('#cancelModal [data-i18n]').forEach(function(n){
     var k=n.getAttribute('data-i18n'); if(k) n.textContent=t(k);
